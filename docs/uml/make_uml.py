@@ -42,13 +42,17 @@ DIAGRAMS = {
     "05-data": ("Data, gacha and save", [
         "data.DragonRepository", "data.GachaService", "data.Profile", "data.SaveManager", "data.CoinPack",
         "model.dragon.OwnedDragon", "model.dragon.DragonSpecies"]),
-    "06-gui": ("GUI (Swing)", [
-        "app.Main", "gui.GameWindow", "gui.GameContext", "gui.ScreenPanel", "gui.MenuPanel",
-        "gui.EggPanel", "gui.TopUpPanel", "gui.CollectionPanel", "gui.TeamSelectPanel", "gui.FieldSelectPanel",
-        "gui.BattlePanel", "gui.HowToPanel", "gui.Arena", "gui.MessageBox", "gui.DragonTile",
-        "gui.DragonDetailPanel", "gui.RetroButton", "gui.RetroPanel", "gui.MatchSetup",
-        "gui.SpriteFactory", "gui.BackgroundFactory", "gui.SoundPlayer", "gui.Theme"]),
+    "06-gui": ("GUI (JavaFX): window and screens", [
+        "app.Main", "fx.FxApp", "fx.GameWindow", "fx.GameContext", "fx.ScreenPane", "fx.MenuScreen",
+        "fx.EggScreen", "fx.TopUpScreen", "fx.CollectionScreen", "fx.DexScreen", "fx.TeamSelectScreen",
+        "fx.FieldSelectScreen", "fx.BattleScreen", "fx.HowToScreen", "fx.MatchSetup", "fx.Dialogs"]),
+    "07-gui-widgets": ("GUI (JavaFX): widgets, drawing and sound", [
+        "fx.RetroButton", "fx.RetroPanel", "fx.TileScroll", "fx.Arena", "fx.MessageBox", "fx.DragonTile",
+        "fx.DexTile", "fx.DragonDetailPane", "fx.SpriteFactory", "fx.BackgroundFactory", "fx.FxImages",
+        "fx.Draw", "fx.Poly", "fx.Raster", "fx.SoundPlayer", "fx.Theme"]),
 }
+
+JAVAFX_PARENTS = {"Application", "Canvas", "StackPane", "Pane", "Button", "ScrollPane"}
 
 PKG = re.compile(r"\b(?:[a-z_][a-z0-9_]*\.)+(?=[A-Z])")
 
@@ -176,6 +180,7 @@ def node(c):
 for key, (title, names) in DIAGRAMS.items():
     classes = [parse(n) for n in names]
     known = {c["name"] for c in classes}
+    library = set()
     dot = ['digraph G {\n  rankdir=BT; nodesep=0.35; ranksep=0.6; labelloc=t; fontsize=20;\n',
            f'  label="{title}";\n',
            '  node [shape=plain, fontname="DejaVu Sans", fontsize=10];\n  edge [fontname="DejaVu Sans", fontsize=9];\n']
@@ -184,7 +189,10 @@ for key, (title, names) in DIAGRAMS.items():
     drawn = set()
     for c in classes:
         for rel, parent in c["parents"]:
-            if parent in known:
+            if parent in JAVAFX_PARENTS and parent not in library:
+                dot.append(f'  {parent} [shape=box, style=filled, fillcolor="#e6e6e6", label="{parent}\\n(JavaFX)"];\n')
+                library.add(parent)
+            if parent in known or parent in library:
                 style = 'arrowhead=empty' + (', style=dashed' if rel == "implements" else '')
                 dot.append(f'  {c["name"]} -> {parent} [{style}];\n')
                 drawn.add((c["name"], parent))
