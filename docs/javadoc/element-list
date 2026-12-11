@@ -2,7 +2,7 @@ httyd.app
 httyd.battle
 httyd.bot
 httyd.data
-httyd.gui
+httyd.fx
 httyd.model
 httyd.model.dragon
 httyd.model.field
