@@ -44,7 +44,7 @@ public class FieldSelectScreen extends ScreenPane {
      */
     public FieldSelectScreen(GameWindow window, GameContext context) {
         super(window, context);
-        content.setTop(header("Choose Battlefield", "Back", window::showTeamSelect));
+        content.setTop(header("Choose Battlefield", "Back", () -> window.showTeamSelect()));
 
         GridPane cardGrid = new GridPane();
         cardGrid.setHgap(12);
@@ -152,7 +152,7 @@ public class FieldSelectScreen extends ScreenPane {
             g.fillRect(0, 0, w, h);
             g.setFill(hover ? Theme.mix(Theme.PAPER, Color.WHITE, 0.5) : Theme.PAPER);
             g.fillRect(4, 4, w - 8, h - 8);
-            g.drawImage(BackgroundFactory.backdrop(type), 8, 8, w - 16, 94);
+            BackgroundFactory.draw(g, type, 8, 8, w - 16, 94);
             g.setStroke(Theme.INK);
             g.setLineWidth(1);
             g.strokeRect(7.5, 7.5, w - 15, 95);

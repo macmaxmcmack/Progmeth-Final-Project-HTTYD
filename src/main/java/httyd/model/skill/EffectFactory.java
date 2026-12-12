@@ -24,7 +24,7 @@ public final class EffectFactory {
      */
     public static List<MoveEffect> parseList(String spec) {
         List<MoveEffect> result = new ArrayList<>();
-        if (spec == null || spec.isBlank() || spec.trim().equalsIgnoreCase("NONE")) {
+        if (spec == null || spec.trim().isEmpty() || spec.trim().equalsIgnoreCase("NONE")) {
             return result;
         }
         for (String token : spec.split("\\+")) {
@@ -36,32 +36,47 @@ public final class EffectFactory {
     private static MoveEffect parseOne(String token) {
         String[] p = token.split(":");
         String code = p[0].toUpperCase();
-        return switch (code) {
-            case "PIERCE" -> new PierceEffect(num(p, 1, 0) / 100.0);
-            case "CRIT" -> new CritEffect(true, 0);
-            case "CRITBONUS" -> new CritEffect(false, num(p, 1, 0) / 100.0);
-            case "HITS" -> new MultiHitEffect((int) num(p, 1, 1));
-            case "SUREHIT" -> new SureHitEffect();
-            case "BURN" -> new DotEffect(DotType.BURN, num(p, 1, 5), (int) num(p, 2, 2));
-            case "POISON" -> new DotEffect(DotType.POISON, num(p, 1, 5), (int) num(p, 2, 2));
-            case "ATK_DOWN" -> new StatDebuffEffect(Stat.ATK, num(p, 1, 15),
-                    (int) num(p, 2, GameRules.DEFAULT_DEBUFF_TURNS));
-            case "DEF_DOWN" -> new StatDebuffEffect(Stat.DEF, num(p, 1, 15),
-                    (int) num(p, 2, GameRules.DEFAULT_DEBUFF_TURNS));
-            case "SPD_DOWN" -> new StatDebuffEffect(Stat.SPD, num(p, 1, 15),
-                    (int) num(p, 2, GameRules.DEFAULT_DEBUFF_TURNS));
-            case "SELF_FLAT" -> new SelfBuffEffect(Stat.valueOf(p[1].toUpperCase()),
-                    (int) num(p, 2, 0), 0, (int) num(p, 3, -1));
-            case "SELF_PCT" -> new SelfBuffEffect(Stat.valueOf(p[1].toUpperCase()),
-                    0, num(p, 2, 0), (int) num(p, 3, 2));
-            case "HEAL" -> new HealSelfEffect(num(p, 1, 10));
-            case "DODGE" -> new DodgeBuffEffect(num(p, 1, 10), (int) num(p, 2, 2));
-            default -> throw new IllegalArgumentException("Unknown move effect: " + token);
-        };
+        switch (code) {
+            case "PIERCE":
+                return new PierceEffect(num(p, 1, 0) / 100.0);
+            case "CRIT":
+                return new CritEffect(true, 0);
+            case "CRITBONUS":
+                return new CritEffect(false, num(p, 1, 0) / 100.0);
+            case "HITS":
+                return new MultiHitEffect((int) num(p, 1, 1));
+            case "SUREHIT":
+                return new SureHitEffect();
+            case "BURN":
+                return new DotEffect(DotType.BURN, num(p, 1, 5), (int) num(p, 2, 2));
+            case "POISON":
+                return new DotEffect(DotType.POISON, num(p, 1, 5), (int) num(p, 2, 2));
+            case "ATK_DOWN":
+                return new StatDebuffEffect(Stat.ATK, num(p, 1, 15),
+                        (int) num(p, 2, GameRules.DEFAULT_DEBUFF_TURNS));
+            case "DEF_DOWN":
+                return new StatDebuffEffect(Stat.DEF, num(p, 1, 15),
+                        (int) num(p, 2, GameRules.DEFAULT_DEBUFF_TURNS));
+            case "SPD_DOWN":
+                return new StatDebuffEffect(Stat.SPD, num(p, 1, 15),
+                        (int) num(p, 2, GameRules.DEFAULT_DEBUFF_TURNS));
+            case "SELF_FLAT":
+                return new SelfBuffEffect(Stat.valueOf(p[1].toUpperCase()),
+                        (int) num(p, 2, 0), 0, (int) num(p, 3, -1));
+            case "SELF_PCT":
+                return new SelfBuffEffect(Stat.valueOf(p[1].toUpperCase()),
+                        0, num(p, 2, 0), (int) num(p, 3, 2));
+            case "HEAL":
+                return new HealSelfEffect(num(p, 1, 10));
+            case "DODGE":
+                return new DodgeBuffEffect(num(p, 1, 10), (int) num(p, 2, 2));
+            default:
+                throw new IllegalArgumentException("Unknown move effect: " + token);
+        }
     }
 
     private static double num(String[] parts, int index, double fallback) {
-        if (index >= parts.length || parts[index].isBlank()) {
+        if (index >= parts.length || parts[index].trim().isEmpty()) {
             return fallback;
         }
         return Double.parseDouble(parts[index]);

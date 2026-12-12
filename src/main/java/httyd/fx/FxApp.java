@@ -1,11 +1,8 @@
 package httyd.fx;
 
-import javafx.animation.PauseTransition;
 import javafx.application.Application;
 import javafx.application.Platform;
-import javafx.scene.image.WritableImage;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 
 /**
  * JavaFX application class: creates the shared game objects and opens the window.
@@ -20,21 +17,25 @@ public final class FxApp extends Application {
         stage.show();
 
         if (getParameters().getRaw().contains("--smoke")) {
-            PauseTransition wait = new PauseTransition(Duration.millis(800));
-            wait.setOnFinished(e -> {
-                WritableImage shot = stage.getScene().getRoot().snapshot(null, null);
-                boolean ok = shot.getWidth() > 0 && shot.getHeight() > 0;
-                System.out.println("smoke test " + (ok ? "OK" : "FAILED") + " " + shot.getWidth() + "x" + shot.getHeight());
-                Platform.exit();
-                System.exit(ok ? 0 : 1);
+            // used by the automatic build: wait a moment on another thread, then check the window and quit
+            Thread checker = new Thread(() -> {
+                try {
+                    Thread.sleep(800);
+                } catch (InterruptedException e) {
+                    return;
+                }
+                Platform.runLater(() -> {
+                    boolean ok = stage.isShowing() && stage.getScene().getWidth() > 0;
+                    System.out.println("smoke test " + (ok ? "OK" : "FAILED"));
+                    System.exit(ok ? 0 : 1);
+                });
             });
-            wait.play();
+            checker.start();
         }
     }
 
     @Override
     public void stop() {
-        // sound threads are not daemons, so end the program explicitly
         System.exit(0);
     }
 }

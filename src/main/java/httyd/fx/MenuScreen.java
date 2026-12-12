@@ -6,6 +6,7 @@ import httyd.model.field.BattlefieldType;
 import javafx.animation.AnimationTimer;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
@@ -37,10 +38,9 @@ public final class MenuScreen extends ScreenPane {
     public MenuScreen(GameWindow window, GameContext context) {
         super(window, context, false);
 
-        ImageView backdrop = new ImageView(BackgroundFactory.backdrop(BattlefieldType.THUNDERSTORM_PEAK));
-        backdrop.setFitWidth(GameWindow.WIDTH);
-        backdrop.setFitHeight(GameWindow.HEIGHT);
-        backdrop.setSmooth(false);
+        Canvas backdrop = new Canvas(GameWindow.WIDTH, GameWindow.HEIGHT);
+        BackgroundFactory.draw(backdrop.getGraphicsContext2D(), BattlefieldType.THUNDERSTORM_PEAK,
+                0, 0, GameWindow.WIDTH, GameWindow.HEIGHT);
         Rectangle dim = new Rectangle(GameWindow.WIDTH, GameWindow.HEIGHT, Color.rgb(10, 14, 30, 120 / 255.0));
 
         flyers.setMouseTransparent(true);
@@ -131,8 +131,11 @@ public final class MenuScreen extends ScreenPane {
                     context.getRepository().byId("bewilderbeast"),
                     context.getRepository().byId("stormfly")};
             for (int i = 0; i < showcase.length; i++) {
-                Image img = SpriteFactory.dragon(showcase[i], i != 1, i == 2 ? 3 : 6);
+                Image img = SpriteFactory.dragon(showcase[i], i == 2 ? 3 : 6);
                 ImageView view = new ImageView(img);
+                if (i == 1) {
+                    view.setScaleX(-1); // mirror the middle dragon so it faces the others
+                }
                 view.setSmooth(false);
                 view.setLayoutX(XS[i] - img.getWidth() / 2);
                 view.setLayoutY(YS[i]);

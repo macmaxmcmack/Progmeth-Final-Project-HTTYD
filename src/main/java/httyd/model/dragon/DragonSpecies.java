@@ -86,12 +86,16 @@ public final class DragonSpecies {
      * @return the base value
      */
     public int getBase(Stat stat) {
-        return switch (stat) {
-            case HP -> baseHp;
-            case ATK -> baseAtk;
-            case DEF -> baseDef;
-            case SPD -> baseSpd;
-        };
+        switch (stat) {
+            case HP:
+                return baseHp;
+            case ATK:
+                return baseAtk;
+            case DEF:
+                return baseDef;
+            default: // SPD
+                return baseSpd;
+        }
     }
 
     /** @return the base critical chance from 0 to 1 */
@@ -111,11 +115,14 @@ public final class DragonSpecies {
      * @return the move
      */
     public Move getMove(MoveKind kind) {
-        return switch (kind) {
-            case TYPELESS -> typeless;
-            case SIGNATURE -> signature;
-            case ULTIMATE -> ultimate;
-        };
+        switch (kind) {
+            case TYPELESS:
+                return typeless;
+            case SIGNATURE:
+                return signature;
+            default: // ULTIMATE
+                return ultimate;
+        }
     }
 
     /** @return the English name of the passive */
@@ -131,11 +138,10 @@ public final class DragonSpecies {
     /**
      * Creates a fresh passive object for one battle.
      *
-     * @param strength 1.0 normally, 1.5 for a 3-star dragon
      * @return a new passive
      */
-    public PassiveSkill createPassive(double strength) {
-        return PassiveFactory.create(passiveSpec, passiveName, passiveDescription, strength);
+    public PassiveSkill createPassive() {
+        return PassiveFactory.create(passiveSpec, passiveName, passiveDescription);
     }
 
     @Override

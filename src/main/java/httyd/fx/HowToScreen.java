@@ -74,7 +74,7 @@ public class HowToScreen extends ScreenPane {
         scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
         scroll.setFitToWidth(true);
         scroll.setBackground(new Background(new BackgroundFill(Theme.PAPER, CornerRadii.EMPTY, Insets.EMPTY)));
-        scroll.setStyle("-fx-background-color: #" + String.format("%06X", 0xF6EFD9) + ";");
+        scroll.setStyle("-fx-background: #F6EFD9; -fx-background-color: #F6EFD9;");
         scroll.setBorder(new Border(new BorderStroke(Theme.INK, BorderStrokeStyle.SOLID, CornerRadii.EMPTY,
                 new BorderWidths(4))));
         label.setBackground(new Background(new BackgroundFill(Theme.PAPER, CornerRadii.EMPTY, Insets.EMPTY)));

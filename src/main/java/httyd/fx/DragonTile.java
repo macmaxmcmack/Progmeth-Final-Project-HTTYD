@@ -85,7 +85,7 @@ public class DragonTile extends Canvas {
         g.setFill(classColor);
         g.fillRect(3, 3, w - 6, 6);
 
-        Image sprite = SpriteFactory.dragon(dragon.getSpecies(), true, 2);
+        Image sprite = SpriteFactory.dragon(dragon.getSpecies(), 2);
         g.drawImage(sprite, Math.round((w - sprite.getWidth()) / 2), 12);
 
         g.setFill(Theme.INK);

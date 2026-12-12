@@ -1,6 +1,6 @@
 package httyd.fx;
 
-import java.io.InputStream;
+import java.net.URL;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
@@ -72,17 +72,16 @@ public final class Theme {
         return Font.font(MONO, FontWeight.BOLD, size);
     }
 
-    private static synchronized void loadFonts() {
+    private static void loadFonts() {
         if (loaded) {
             return;
         }
         loaded = true;
         for (String file : new String[] {"DejaVuSans.ttf", "DejaVuSans-Bold.ttf", "DejaVuSansMono-Bold.ttf"}) {
-            try (InputStream in = Theme.class.getResourceAsStream("/fonts/" + file)) {
-                if (in != null) {
-                    Font.loadFont(in, 12);
-                }
-            } catch (java.io.IOException e) {
+            URL url = ClassLoader.getSystemResource("fonts/" + file);
+            if (url != null) {
+                Font.loadFont(url.toString(), 12);
+            } else {
                 System.err.println("Could not load font " + file);
             }
         }

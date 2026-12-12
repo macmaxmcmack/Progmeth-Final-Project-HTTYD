@@ -7,17 +7,11 @@ import httyd.model.dragon.Tier;
 import httyd.model.skill.EffectFactory;
 import httyd.model.skill.Move;
 import httyd.model.skill.MoveKind;
-import java.io.BufferedReader;
-import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.UncheckedIOException;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.NoSuchElementException;
+import java.util.Scanner;
 
 /**
  * The database of all dragon species, loaded from {@code /data/dragons.csv} inside the jar.
@@ -27,7 +21,7 @@ public class DragonRepository {
     private static final String DEFAULT_RESOURCE = "/data/dragons.csv";
     private static final int COLUMNS = 23;
 
-    private final Map<String, DragonSpecies> species = new LinkedHashMap<>();
+    private final List<DragonSpecies> species = new ArrayList<>();
 
     private DragonRepository() {
     }
@@ -39,31 +33,35 @@ public class DragonRepository {
      * @throws IllegalStateException if the resource is missing or malformed
      */
     public static DragonRepository loadDefault() {
-        try (InputStream in = DragonRepository.class.getResourceAsStream(DEFAULT_RESOURCE)) {
-            if (in == null) {
-                throw new IllegalStateException("missing resource " + DEFAULT_RESOURCE);
-            }
-            return load(new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8)));
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
+        InputStream in = DragonRepository.class.getResourceAsStream(DEFAULT_RESOURCE);
+        if (in == null) {
+            throw new IllegalStateException("missing resource " + DEFAULT_RESOURCE);
+        }
+        Scanner scanner = new Scanner(in, "UTF-8");
+        try {
+            return load(scanner);
+        } finally {
+            scanner.close();
         }
     }
 
     /**
-     * Loads a database from any reader (used by tests).
+     * Loads a database from any text source (used by tests).
      *
-     * @param reader the CSV text with a header line, columns separated by {@code |}
+     * @param scanner the CSV text with a header line, columns separated by {@code |}
      * @return the repository
-     * @throws IOException              if reading fails
      * @throws IllegalArgumentException if a line is malformed
      */
-    public static DragonRepository load(BufferedReader reader) throws IOException {
+    public static DragonRepository load(Scanner scanner) {
         DragonRepository repo = new DragonRepository();
-        String line = reader.readLine();
+        if (scanner.hasNextLine()) {
+            scanner.nextLine(); // skip the header
+        }
         int lineNumber = 1;
-        while ((line = reader.readLine()) != null) {
+        while (scanner.hasNextLine()) {
+            String line = scanner.nextLine();
             lineNumber++;
-            if (line.isBlank()) {
+            if (line.trim().isEmpty()) {
                 continue;
             }
             String[] c = line.split("\\|", -1);
@@ -72,14 +70,14 @@ public class DragonRepository {
                         + " columns but found " + c.length);
             }
             DragonSpecies s = parse(c);
-            repo.species.put(s.getId(), s);
+            repo.species.add(s);
         }
         return repo;
     }
 
     private static DragonSpecies parse(String[] c) {
         Move typeless = new Move(c[10], "A physical attack with no element", MoveKind.TYPELESS,
-                GameRules.TYPELESS_POWER, false, List.of());
+                GameRules.TYPELESS_POWER, false, new ArrayList<>());
         Move signature = new Move(c[11], c[12], MoveKind.SIGNATURE, Double.parseDouble(c[13]),
                 true, EffectFactory.parseList(c[14]));
         Move ultimate = new Move(c[15], c[16], MoveKind.ULTIMATE, Double.parseDouble(c[17]),
@@ -92,7 +90,7 @@ public class DragonRepository {
 
     /** @return all species in database order */
     public List<DragonSpecies> all() {
-        return List.copyOf(species.values());
+        return new ArrayList<>(species);
     }
 
     /** @return the number of species */
@@ -108,11 +106,12 @@ public class DragonRepository {
      * @throws NoSuchElementException if there is no such species
      */
     public DragonSpecies byId(String id) {
-        DragonSpecies s = species.get(id);
-        if (s == null) {
-            throw new NoSuchElementException("unknown dragon: " + id);
+        for (DragonSpecies s : species) {
+            if (s.getId().equals(id)) {
+                return s;
+            }
         }
-        return s;
+        throw new NoSuchElementException("unknown dragon: " + id);
     }
 
     /**
@@ -121,7 +120,7 @@ public class DragonRepository {
      */
     public List<DragonSpecies> byClass(DragonClass dragonClass) {
         List<DragonSpecies> result = new ArrayList<>();
-        for (DragonSpecies s : species.values()) {
+        for (DragonSpecies s : species) {
             if (s.getDragonClass() == dragonClass) {
                 result.add(s);
             }

@@ -9,6 +9,7 @@ import httyd.model.dragon.DragonClass;
 import httyd.model.dragon.Stat;
 import httyd.model.field.Battlefield;
 import httyd.model.field.BattlefieldType;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
@@ -72,7 +73,9 @@ class BattlefieldTest {
 
     @Test
     void drawPicksOneOfThreeCandidates() {
-        List<BattlefieldType> picks = List.of(BattlefieldType.DEEP_CAVE, BattlefieldType.OPEN_OCEAN);
+        List<BattlefieldType> picks = new ArrayList<>();
+        picks.add(BattlefieldType.DEEP_CAVE);
+        picks.add(BattlefieldType.OPEN_OCEAN);
         for (int seed = 0; seed < 20; seed++) {
             BattlefieldType result = Battlefield.draw(picks, BattlefieldType.PLAINS, new Random(seed));
             assertTrue(picks.contains(result) || result == BattlefieldType.PLAINS);

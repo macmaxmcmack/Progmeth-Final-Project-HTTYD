@@ -4,7 +4,7 @@ import httyd.battle.AttackContext;
 import httyd.battle.DotType;
 
 /** Applies a damage-over-time status (Burn or Poison) to the target. */
-public class DotEffect implements MoveEffect {
+public class DotEffect extends BaseMoveEffect {
     private final DotType type;
     private final double percentOfMaxHp;
     private final int turns;

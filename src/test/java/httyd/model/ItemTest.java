@@ -75,8 +75,8 @@ class ItemTest {
         assertEquals(5, ItemType.values().length);
         for (ItemType type : ItemType.values()) {
             Item item = type.create();
-            assertFalse(item.getDisplayName().isBlank());
-            assertFalse(item.getDescription().isBlank());
+            assertFalse(item.getDisplayName().trim().isEmpty());
+            assertFalse(item.getDescription().trim().isEmpty());
         }
     }
 }

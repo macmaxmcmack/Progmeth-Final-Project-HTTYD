@@ -132,7 +132,7 @@ class CombatantTest {
         strike.spendShot();
         strike.spendShot();
         strike.spendShot();
-        assertThrows(IllegalStateException.class, strike::spendShot);
+        assertThrows(IllegalStateException.class, () -> strike.spendShot());
     }
 
     @Test

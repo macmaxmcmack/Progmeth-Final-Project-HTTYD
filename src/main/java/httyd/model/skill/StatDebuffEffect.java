@@ -4,7 +4,7 @@ import httyd.battle.AttackContext;
 import httyd.model.dragon.Stat;
 
 /** Reduces a stat of the target for a few of its turns. */
-public class StatDebuffEffect implements MoveEffect {
+public class StatDebuffEffect extends BaseMoveEffect {
     private final Stat stat;
     private final double percent;
     private final int turns;

@@ -205,7 +205,7 @@ public class EggScreen extends ScreenPane {
         g.fillRect(x + 4, y + 4, w - 8, CELL_H - 8);
         g.setFill(Theme.rgb(d.getSpecies().getDragonClass().getColorRgb()));
         g.fillRect(x + 4, y + 4, w - 8, 6);
-        Image sprite = SpriteFactory.dragon(d.getSpecies(), true, 3);
+        Image sprite = SpriteFactory.dragon(d.getSpecies(), 3);
         g.drawImage(sprite, Math.round(x + (w - sprite.getWidth()) / 2), y + 14);
         g.setFill(Theme.INK);
         g.setFont(Theme.font(14, true));
@@ -241,18 +241,18 @@ public class EggScreen extends ScreenPane {
 
         if (phase == Phase.IDLE || phase == Phase.SHAKING) {
             int crack = phase == Phase.SHAKING ? lastCrack : 0;
-            Image egg = SpriteFactory.egg(10, crack);
             double amplitude = phase == Phase.SHAKING ? 4 + 14.0 * Math.min(1, elapsed / (double) SHAKE_MILLIS) : 0;
             double dx = Math.round(Math.sin(now / (phase == Phase.SHAKING ? 28.0 : 400.0)) * amplitude);
             double dy = phase == Phase.IDLE ? Math.round(Math.sin(now / 300.0) * 6) : 0;
-            g.drawImage(egg, Math.round(cx - egg.getWidth() / 2 + dx), Math.round(cy - egg.getHeight() / 2 + dy));
+            // the egg is 22 x 28 units, drawn 10 times bigger
+            SpriteFactory.drawEgg(g, Math.round(cx - 110 + dx), Math.round(cy - 140 + dy), 10, crack);
         } else if (phase == Phase.FLASH) {
             double alpha = Math.max(0, 1 - elapsed / (double) FLASH_MILLIS);
             g.setFill(Color.rgb(255, 255, 255, alpha));
             g.fillRect(4, 4, w - 8, h - 8);
         } else if (hatched.size() == 1) {
             OwnedDragon one = hatched.get(0);
-            Image sprite = SpriteFactory.dragon(one.getSpecies(), true, 7);
+            Image sprite = SpriteFactory.dragon(one.getSpecies(), 7);
             double bob = Math.round(Math.sin(now / 250.0) * 5);
             g.drawImage(sprite, Math.round(cx - sprite.getWidth() / 2), Math.round(cy - sprite.getHeight() / 2 + bob));
             g.setFont(Theme.font(30, true));

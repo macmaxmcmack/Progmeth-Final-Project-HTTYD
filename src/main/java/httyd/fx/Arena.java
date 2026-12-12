@@ -247,7 +247,7 @@ public class Arena extends Canvas {
         g.setImageSmoothing(false);
         double w = WIDTH;
         double h = HEIGHT;
-        g.drawImage(BackgroundFactory.backdrop(field), 0, 0, w, h);
+        BackgroundFactory.draw(g, field, 0, 0, w, h);
 
         // opponent first so the player's bigger dragon is drawn in front
         drawSprite(g, Side.OPPONENT);
@@ -287,7 +287,7 @@ public class Arena extends Canvas {
             return;
         }
         boolean isPlayer = side == Side.PLAYER;
-        Image img = SpriteFactory.dragon(c.getSpecies(), isPlayer, isPlayer ? PLAYER_SCALE : OPPONENT_SCALE);
+        Image img = SpriteFactory.dragon(c.getSpecies(), isPlayer ? PLAYER_SCALE : OPPONENT_SCALE);
         double[] pos = spritePosition(side);
         double dir = isPlayer ? 1 : -1;
         double dx = 0;
@@ -318,7 +318,8 @@ public class Arena extends Canvas {
         boolean hidden = blink[i] > 0 && ((int) (blink[i] * 14)) % 2 == 0;
         if (!hidden) {
             g.setGlobalAlpha(alpha);
-            g.drawImage(img, Math.floor(pos[0] - img.getWidth() / 2.0 + dx), Math.floor(pos[1] - img.getHeight() + dy));
+            // the player's dragon faces right, the opponent's faces left
+            Draw.image(g, img, Math.floor(pos[0] - img.getWidth() / 2.0 + dx), Math.floor(pos[1] - img.getHeight() + dy), isPlayer);
             g.setGlobalAlpha(1);
         }
     }

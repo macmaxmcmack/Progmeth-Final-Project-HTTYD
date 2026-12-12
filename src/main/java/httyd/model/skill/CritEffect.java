@@ -3,7 +3,7 @@ package httyd.model.skill;
 import httyd.battle.AttackContext;
 
 /** Raises the critical chance of the move, or guarantees a critical hit. */
-public class CritEffect implements MoveEffect {
+public class CritEffect extends BaseMoveEffect {
     private final boolean guaranteed;
     private final double bonus;
 

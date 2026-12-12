@@ -3,7 +3,7 @@ package httyd.model.skill;
 import httyd.battle.AttackContext;
 
 /** Gives the user extra dodge chance for a number of its own turns. */
-public class DodgeBuffEffect implements MoveEffect {
+public class DodgeBuffEffect extends BaseMoveEffect {
     private final double percent;
     private final int turns;
 

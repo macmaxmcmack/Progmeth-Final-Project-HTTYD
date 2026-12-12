@@ -4,6 +4,7 @@ import httyd.battle.BattleLog;
 import httyd.battle.Combatant;
 import httyd.battle.DotType;
 import httyd.model.dragon.Stat;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -21,8 +22,8 @@ public final class Passives {
         private final int turns;
 
         /** @param turns number of own turns the bonus lasts, 0 for the whole battle */
-        public DodgeUp(String n, String d, double s, double percent, int turns) {
-            super(n, d, s);
+        public DodgeUp(String n, String d, double percent, int turns) {
+            super(n, d);
             this.percent = percent;
             this.turns = turns;
         }
@@ -32,7 +33,7 @@ public final class Passives {
             if (turns > 0 && self.getOwnTurns() >= turns) {
                 return 0;
             }
-            return percent * getStrength();
+            return percent;
         }
     }
 
@@ -40,14 +41,14 @@ public final class Passives {
     public static class ReflectDamage extends AbstractPassive {
         private final double percent;
 
-        public ReflectDamage(String n, String d, double s, double percent) {
-            super(n, d, s);
+        public ReflectDamage(String n, String d, double percent) {
+            super(n, d);
             this.percent = percent;
         }
 
         @Override
         public void onAttacked(Combatant self, Combatant attacker, int damage, MoveKind kind, BattleLog log) {
-            int back = (int) Math.round(damage * percent * getStrength() / 100.0);
+            int back = (int) Math.round(damage * percent / 100.0);
             if (back > 0) {
                 log.reflect(self, attacker, attacker.takeDamage(back));
             }
@@ -58,8 +59,8 @@ public final class Passives {
     public static class ReflectAttack extends AbstractPassive {
         private final double percent;
 
-        public ReflectAttack(String n, String d, double s, double percent) {
-            super(n, d, s);
+        public ReflectAttack(String n, String d, double percent) {
+            super(n, d);
             this.percent = percent;
         }
 
@@ -68,7 +69,7 @@ public final class Passives {
             if (kind != MoveKind.TYPELESS) {
                 return;
             }
-            int back = (int) Math.round(self.getBaseStat(Stat.ATK) * percent * getStrength() / 100.0);
+            int back = (int) Math.round(self.getBaseStat(Stat.ATK) * percent / 100.0);
             if (back > 0) {
                 log.reflect(self, attacker, attacker.takeDamage(back));
             }
@@ -79,14 +80,14 @@ public final class Passives {
     public static class Conductor extends AbstractPassive {
         private final int flat;
 
-        public Conductor(String n, String d, double s, int flat) {
-            super(n, d, s);
+        public Conductor(String n, String d, int flat) {
+            super(n, d);
             this.flat = flat;
         }
 
         @Override
         public void onAttacked(Combatant self, Combatant attacker, int damage, MoveKind kind, BattleLog log) {
-            self.addModifier(Stat.ATK, 0, (int) Math.round(flat * getStrength()), 1, false);
+            self.addModifier(Stat.ATK, 0, flat, 1, false);
             log.status(self, self.getName() + " charges lightning! Attack increased");
         }
     }
@@ -95,14 +96,14 @@ public final class Passives {
     public static class CritResist extends AbstractPassive {
         private final double percent;
 
-        public CritResist(String n, String d, double s, double percent) {
-            super(n, d, s);
+        public CritResist(String n, String d, double percent) {
+            super(n, d);
             this.percent = percent;
         }
 
         @Override
         public double incomingDamageMultiplier(MoveKind kind, boolean crit) {
-            return crit ? 1.0 - percent * getStrength() / 100.0 : 1.0;
+            return crit ? 1.0 - percent / 100.0 : 1.0;
         }
     }
 
@@ -111,15 +112,15 @@ public final class Passives {
         private final Stat stat;
         private final double percent;
 
-        public Aura(String n, String d, double s, Stat stat, double percent) {
-            super(n, d, s);
+        public Aura(String n, String d, Stat stat, double percent) {
+            super(n, d);
             this.stat = stat;
             this.percent = percent;
         }
 
         @Override
         public double statMultiplierOnOpponent(Stat other) {
-            return other == stat ? 1.0 - percent * getStrength() / 100.0 : 1.0;
+            return other == stat ? 1.0 - percent / 100.0 : 1.0;
         }
     }
 
@@ -129,8 +130,8 @@ public final class Passives {
         private final int maxStacks;
         private int stacks;
 
-        public SparksJet(String n, String d, double s, int flat, int maxStacks) {
-            super(n, d, s);
+        public SparksJet(String n, String d, int flat, int maxStacks) {
+            super(n, d);
             this.flat = flat;
             this.maxStacks = maxStacks;
         }
@@ -139,7 +140,7 @@ public final class Passives {
         public void onMoveUsed(Combatant self, MoveKind kind, BattleLog log) {
             if (kind == MoveKind.SIGNATURE && stacks < maxStacks) {
                 stacks++;
-                self.addModifier(Stat.SPD, 0, (int) Math.round(flat * getStrength()), -1, true);
+                self.addModifier(Stat.SPD, 0, flat, -1, true);
                 log.status(self, self.getName() + " Speed increased");
             }
         }
@@ -151,15 +152,15 @@ public final class Passives {
         private final int maxTotal;
         private int total;
 
-        public DefStack(String n, String d, double s, int flat, int maxTotal) {
-            super(n, d, s);
+        public DefStack(String n, String d, int flat, int maxTotal) {
+            super(n, d);
             this.flat = flat;
             this.maxTotal = maxTotal;
         }
 
         @Override
         public void onAttacked(Combatant self, Combatant attacker, int damage, MoveKind kind, BattleLog log) {
-            int gain = (int) Math.round(flat * getStrength());
+            int gain = flat;
             if (total + gain <= maxTotal + 1) {
                 total += gain;
                 self.addModifier(Stat.DEF, 0, gain, -1, true);
@@ -171,14 +172,14 @@ public final class Passives {
     public static class DamageReduction extends AbstractPassive {
         private final double percent;
 
-        public DamageReduction(String n, String d, double s, double percent) {
-            super(n, d, s);
+        public DamageReduction(String n, String d, double percent) {
+            super(n, d);
             this.percent = percent;
         }
 
         @Override
         public double incomingDamageMultiplier(MoveKind kind, boolean crit) {
-            return 1.0 - percent * getStrength() / 100.0;
+            return 1.0 - percent / 100.0;
         }
     }
 
@@ -188,15 +189,15 @@ public final class Passives {
         private boolean usedSignatureLastTurn = true;
         private boolean actedBefore;
 
-        public LazySlumber(String n, String d, double s, double percent) {
-            super(n, d, s);
+        public LazySlumber(String n, String d, double percent) {
+            super(n, d);
             this.percent = percent;
         }
 
         @Override
         public void onTurnStart(Combatant self, BattleLog log) {
             if (actedBefore && !usedSignatureLastTurn) {
-                int amount = self.heal((int) Math.round(self.getMaxHp() * percent * getStrength() / 100.0));
+                int amount = self.heal((int) Math.round(self.getMaxHp() * percent / 100.0));
                 if (amount > 0) {
                     log.heal(self, amount);
                 }
@@ -215,8 +216,8 @@ public final class Passives {
 
     /** The owner's attacks can never be dodged. */
     public static class NeverDodged extends AbstractPassive {
-        public NeverDodged(String n, String d, double s) {
-            super(n, d, s);
+        public NeverDodged(String n, String d) {
+            super(n, d);
         }
 
         @Override
@@ -230,8 +231,8 @@ public final class Passives {
         private final int flat;
         private final double thresholdPercent;
 
-        public LowHpDefense(String n, String d, double s, int flat, double thresholdPercent) {
-            super(n, d, s);
+        public LowHpDefense(String n, String d, int flat, double thresholdPercent) {
+            super(n, d);
             this.flat = flat;
             this.thresholdPercent = thresholdPercent;
         }
@@ -239,7 +240,7 @@ public final class Passives {
         @Override
         public double flatStatBonus(Combatant self, Combatant foe, Stat stat) {
             boolean low = self.getCurrentHp() * 100.0 < self.getMaxHp() * thresholdPercent;
-            return stat == Stat.DEF && low ? flat * getStrength() : 0;
+            return stat == Stat.DEF && low ? flat : 0;
         }
     }
 
@@ -247,8 +248,8 @@ public final class Passives {
     public static class FasterAttack extends AbstractPassive {
         private final int flat;
 
-        public FasterAttack(String n, String d, double s, int flat) {
-            super(n, d, s);
+        public FasterAttack(String n, String d, int flat) {
+            super(n, d);
             this.flat = flat;
         }
 
@@ -256,7 +257,7 @@ public final class Passives {
         public double flatStatBonus(Combatant self, Combatant foe, Stat stat) {
             if (stat == Stat.ATK && foe != null
                     && self.getBaseStat(Stat.SPD) > foe.getBaseStat(Stat.SPD)) {
-                return flat * getStrength();
+                return flat;
             }
             return 0;
         }
@@ -266,14 +267,14 @@ public final class Passives {
     public static class TypelessCrit extends AbstractPassive {
         private final double percent;
 
-        public TypelessCrit(String n, String d, double s, double percent) {
-            super(n, d, s);
+        public TypelessCrit(String n, String d, double percent) {
+            super(n, d);
             this.percent = percent;
         }
 
         @Override
         public double critChanceBonus(MoveKind kind) {
-            return kind == MoveKind.TYPELESS ? percent * getStrength() / 100.0 : 0;
+            return kind == MoveKind.TYPELESS ? percent / 100.0 : 0;
         }
     }
 
@@ -281,8 +282,8 @@ public final class Passives {
     public static class DebuffImmunity extends AbstractPassive {
         private final Stat stat;
 
-        public DebuffImmunity(String n, String d, double s, Stat stat) {
-            super(n, d, s);
+        public DebuffImmunity(String n, String d, Stat stat) {
+            super(n, d);
             this.stat = stat;
         }
 
@@ -297,18 +298,19 @@ public final class Passives {
         private final double percent;
         private final int turns;
 
-        public PoisonSignature(String n, String d, double s, double percent, int turns) {
-            super(n, d, s);
+        public PoisonSignature(String n, String d, double percent, int turns) {
+            super(n, d);
             this.percent = percent;
             this.turns = turns;
         }
 
         @Override
         public List<MoveEffect> extraEffects(MoveKind kind) {
+            List<MoveEffect> result = new ArrayList<>();
             if (kind == MoveKind.SIGNATURE) {
-                return List.of(new DotEffect(DotType.POISON, percent * getStrength(), turns));
+                result.add(new DotEffect(DotType.POISON, percent, turns));
             }
-            return List.of();
+            return result;
         }
     }
 
@@ -317,15 +319,15 @@ public final class Passives {
         private final Stat stat;
         private final int flat;
 
-        public FlatBonus(String n, String d, double s, Stat stat, int flat) {
-            super(n, d, s);
+        public FlatBonus(String n, String d, Stat stat, int flat) {
+            super(n, d);
             this.stat = stat;
             this.flat = flat;
         }
 
         @Override
         public double flatStatBonus(Combatant self, Combatant foe, Stat other) {
-            return other == stat ? flat * getStrength() : 0;
+            return other == stat ? flat : 0;
         }
     }
 
@@ -333,14 +335,14 @@ public final class Passives {
     public static class DamageUp extends AbstractPassive {
         private final double percent;
 
-        public DamageUp(String n, String d, double s, double percent) {
-            super(n, d, s);
+        public DamageUp(String n, String d, double percent) {
+            super(n, d);
             this.percent = percent;
         }
 
         @Override
         public double outgoingDamageMultiplier(MoveKind kind) {
-            return 1.0 + percent * getStrength() / 100.0;
+            return 1.0 + percent / 100.0;
         }
     }
 
@@ -348,8 +350,8 @@ public final class Passives {
     public static class SurviveOnce extends AbstractPassive {
         private boolean used;
 
-        public SurviveOnce(String n, String d, double s) {
-            super(n, d, s);
+        public SurviveOnce(String n, String d) {
+            super(n, d);
         }
 
         @Override
@@ -365,7 +367,7 @@ public final class Passives {
     /** A passive that does nothing; used when the database has no passive for a dragon. */
     public static class NoPassive extends AbstractPassive {
         public NoPassive() {
-            super("-", "No special ability", 1.0);
+            super("-", "No special ability");
         }
     }
 }

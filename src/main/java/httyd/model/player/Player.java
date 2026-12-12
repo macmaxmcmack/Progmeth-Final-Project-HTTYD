@@ -29,7 +29,7 @@ public class Player {
             throw new IllegalArgumentException("a bag holds at most " + GameRules.BAG_SIZE + " items");
         }
         this.name = name;
-        this.team = List.copyOf(team);
+        this.team = new ArrayList<>(team);
         this.bag = new ArrayList<>(bag);
     }
 

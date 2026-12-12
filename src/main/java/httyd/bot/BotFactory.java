@@ -43,16 +43,22 @@ public final class BotFactory {
             }
             team.add(new OwnedDragon(id++, species));
         }
-        List<ItemType> types = new ArrayList<>(List.of(ItemType.values()));
+        List<ItemType> types = new ArrayList<>();
+        for (ItemType type : ItemType.values()) {
+            types.add(type);
+        }
         List<Item> bag = new ArrayList<>();
         for (int i = 0; i < 2; i++) {
             bag.add(types.remove(random.nextInt(types.size())).create());
         }
-        BotStrategy strategy = switch (difficulty) {
-            case EASY -> new RandomBotStrategy();
-            case NORMAL -> new GreedyBotStrategy();
-            case HARD -> new SmartBotStrategy();
-        };
+        BotStrategy strategy;
+        if (difficulty == Difficulty.EASY) {
+            strategy = new RandomBotStrategy();
+        } else if (difficulty == Difficulty.NORMAL) {
+            strategy = new GreedyBotStrategy();
+        } else {
+            strategy = new SmartBotStrategy();
+        }
         return new BotPlayer(strategy.getName(), team, bag, strategy, difficulty);
     }
 

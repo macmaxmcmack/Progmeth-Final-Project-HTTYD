@@ -26,7 +26,8 @@ final class TileScroll extends ScrollPane {
         setPrefWidth(DragonTile.WIDTH * COLUMNS + 10 * (COLUMNS + 1) + 24);
         // a click on the empty part must not scroll or select anything
         setPannable(false);
-        getStyleClass().add("tile-scroll");
+        // -fx-background is the colour the inside of the scroll pane uses
+        setStyle("-fx-background: transparent; -fx-background-color: transparent;");
     }
 
     void setTiles(List<? extends Node> tiles) {

@@ -140,17 +140,15 @@ class PassiveTest {
     }
 
     @Test
-    void titanWingMakesPassiveFiftyPercentStronger() {
-        PassiveSkill normal = PassiveFactory.create("REDUCE_ALL:10", "n", "d", 1.0);
-        PassiveSkill titan = PassiveFactory.create("REDUCE_ALL:10", "n", "d", 1.5);
-        assertEquals(0.90, normal.incomingDamageMultiplier(MoveKind.TYPELESS, false), 1e-9);
-        assertEquals(0.85, titan.incomingDamageMultiplier(MoveKind.TYPELESS, false), 1e-9);
+    void damageReductionLowersIncomingDamage() {
+        PassiveSkill passive = PassiveFactory.create("REDUCE_ALL:10", "n", "d");
+        assertEquals(0.90, passive.incomingDamageMultiplier(MoveKind.TYPELESS, false), 1e-9);
     }
 
     @Test
     void unknownPassiveThrowsAndNoneIsHarmless() {
-        assertThrows(IllegalArgumentException.class, () -> PassiveFactory.create("FLY", "n", "d", 1.0));
-        PassiveSkill none = PassiveFactory.create("NONE", "n", "d", 1.0);
+        assertThrows(IllegalArgumentException.class, () -> PassiveFactory.create("FLY", "n", "d"));
+        PassiveSkill none = PassiveFactory.create("NONE", "n", "d");
         assertEquals(0.0, none.dodgeBonus(foe), 1e-9);
     }
 }

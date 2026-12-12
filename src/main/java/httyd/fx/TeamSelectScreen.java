@@ -286,7 +286,7 @@ public class TeamSelectScreen extends ScreenPane {
                 g.setFill(Theme.PAPER_DARK);
                 g.fillText("Empty - click a dragon on the left", 44, 38);
             } else {
-                Image sprite = SpriteFactory.dragon(dragon.getSpecies(), true, 1);
+                Image sprite = SpriteFactory.dragon(dragon.getSpecies(), 1);
                 g.drawImage(sprite, 36, 12);
                 g.setFill(Theme.INK);
                 g.setFont(Theme.font(15, true));

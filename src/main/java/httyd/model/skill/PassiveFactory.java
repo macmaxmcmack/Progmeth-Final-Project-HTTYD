@@ -18,40 +18,57 @@ public final class PassiveFactory {
      * @param spec        the specification text
      * @param name        English name
      * @param description description
-     * @param strength    1.0 normally, 1.5 for a 3-star dragon
      * @return a new passive instance
      * @throws IllegalArgumentException if the code is unknown
      */
-    public static PassiveSkill create(String spec, String name, String description, double strength) {
-        if (spec == null || spec.isBlank() || spec.equalsIgnoreCase("NONE")) {
+    public static PassiveSkill create(String spec, String name, String description) {
+        if (spec == null || spec.trim().isEmpty() || spec.equalsIgnoreCase("NONE")) {
             return new Passives.NoPassive();
         }
         String[] p = spec.split(":");
         String n = name;
         String d = description;
-        double s = strength;
-        return switch (p[0].toUpperCase()) {
-            case "DODGE" -> new Passives.DodgeUp(n, d, s, num(p, 1), (int) num(p, 2));
-            case "REFLECT_DMG" -> new Passives.ReflectDamage(n, d, s, num(p, 1));
-            case "REFLECT_ATK" -> new Passives.ReflectAttack(n, d, s, num(p, 1));
-            case "CONDUCTOR" -> new Passives.Conductor(n, d, s, (int) num(p, 1));
-            case "CRIT_RESIST" -> new Passives.CritResist(n, d, s, num(p, 1));
-            case "AURA" -> new Passives.Aura(n, d, s, Stat.valueOf(p[1].toUpperCase()), num(p, 2));
-            case "SPARKS" -> new Passives.SparksJet(n, d, s, (int) num(p, 1), (int) num(p, 2));
-            case "DEF_STACK" -> new Passives.DefStack(n, d, s, (int) num(p, 1), (int) num(p, 2));
-            case "REDUCE_ALL" -> new Passives.DamageReduction(n, d, s, num(p, 1));
-            case "LAZY" -> new Passives.LazySlumber(n, d, s, num(p, 1));
-            case "NEVER_DODGED" -> new Passives.NeverDodged(n, d, s);
-            case "LOWHP_DEF" -> new Passives.LowHpDefense(n, d, s, (int) num(p, 1), num(p, 2));
-            case "FASTER_ATK" -> new Passives.FasterAttack(n, d, s, (int) num(p, 1));
-            case "TYPELESS_CRIT" -> new Passives.TypelessCrit(n, d, s, num(p, 1));
-            case "IMMUNE" -> new Passives.DebuffImmunity(n, d, s, Stat.valueOf(p[1].toUpperCase()));
-            case "POISON_SIG" -> new Passives.PoisonSignature(n, d, s, num(p, 1), (int) num(p, 2));
-            case "FLAT" -> new Passives.FlatBonus(n, d, s, Stat.valueOf(p[1].toUpperCase()), (int) num(p, 2));
-            case "DMG_UP" -> new Passives.DamageUp(n, d, s, num(p, 1));
-            case "SURVIVE" -> new Passives.SurviveOnce(n, d, s);
-            default -> throw new IllegalArgumentException("Unknown passive: " + spec);
-        };
+        String code = p[0].toUpperCase();
+        if (code.equals("DODGE")) {
+            return new Passives.DodgeUp(n, d, num(p, 1), (int) num(p, 2));
+        } else if (code.equals("REFLECT_DMG")) {
+            return new Passives.ReflectDamage(n, d, num(p, 1));
+        } else if (code.equals("REFLECT_ATK")) {
+            return new Passives.ReflectAttack(n, d, num(p, 1));
+        } else if (code.equals("CONDUCTOR")) {
+            return new Passives.Conductor(n, d, (int) num(p, 1));
+        } else if (code.equals("CRIT_RESIST")) {
+            return new Passives.CritResist(n, d, num(p, 1));
+        } else if (code.equals("AURA")) {
+            return new Passives.Aura(n, d, Stat.valueOf(p[1].toUpperCase()), num(p, 2));
+        } else if (code.equals("SPARKS")) {
+            return new Passives.SparksJet(n, d, (int) num(p, 1), (int) num(p, 2));
+        } else if (code.equals("DEF_STACK")) {
+            return new Passives.DefStack(n, d, (int) num(p, 1), (int) num(p, 2));
+        } else if (code.equals("REDUCE_ALL")) {
+            return new Passives.DamageReduction(n, d, num(p, 1));
+        } else if (code.equals("LAZY")) {
+            return new Passives.LazySlumber(n, d, num(p, 1));
+        } else if (code.equals("NEVER_DODGED")) {
+            return new Passives.NeverDodged(n, d);
+        } else if (code.equals("LOWHP_DEF")) {
+            return new Passives.LowHpDefense(n, d, (int) num(p, 1), num(p, 2));
+        } else if (code.equals("FASTER_ATK")) {
+            return new Passives.FasterAttack(n, d, (int) num(p, 1));
+        } else if (code.equals("TYPELESS_CRIT")) {
+            return new Passives.TypelessCrit(n, d, num(p, 1));
+        } else if (code.equals("IMMUNE")) {
+            return new Passives.DebuffImmunity(n, d, Stat.valueOf(p[1].toUpperCase()));
+        } else if (code.equals("POISON_SIG")) {
+            return new Passives.PoisonSignature(n, d, num(p, 1), (int) num(p, 2));
+        } else if (code.equals("FLAT")) {
+            return new Passives.FlatBonus(n, d, Stat.valueOf(p[1].toUpperCase()), (int) num(p, 2));
+        } else if (code.equals("DMG_UP")) {
+            return new Passives.DamageUp(n, d, num(p, 1));
+        } else if (code.equals("SURVIVE")) {
+            return new Passives.SurviveOnce(n, d);
+        }
+        throw new IllegalArgumentException("Unknown passive: " + spec);
     }
 
     private static double num(String[] parts, int index) {

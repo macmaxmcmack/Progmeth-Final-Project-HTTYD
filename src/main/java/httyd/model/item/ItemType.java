@@ -14,12 +14,17 @@ public enum ItemType {
 
     /** @return a new item of this type */
     public Item create() {
-        return switch (this) {
-            case ARCTIC_CHAR -> new HealItem("Fresh Arctic Char", "Fresh Arctic Char", 30);
-            case FIRE_GEL -> new ReloadItem("Monstrous Fire Gel", "Monstrous Fire Gel", 3);
-            case DRAGON_ROOT -> new BuffItem("Dragon Root Extract", "Dragon Root Extract", Stat.ATK, 20, 2);
-            case IRON_DUST -> new BuffItem("Gronckle Iron Dust", "Gronckle Iron Dust", Stat.DEF, 25, 2);
-            case DRAGON_NIP -> new CleanseItem("Dragon Nip", "Dragon Nip");
-        };
+        switch (this) {
+            case ARCTIC_CHAR:
+                return new HealItem("Fresh Arctic Char", "Fresh Arctic Char", 30);
+            case FIRE_GEL:
+                return new ReloadItem("Monstrous Fire Gel", "Monstrous Fire Gel", 3);
+            case DRAGON_ROOT:
+                return new BuffItem("Dragon Root Extract", "Dragon Root Extract", Stat.ATK, 20, 2);
+            case IRON_DUST:
+                return new BuffItem("Gronckle Iron Dust", "Gronckle Iron Dust", Stat.DEF, 25, 2);
+            default: // DRAGON_NIP
+                return new CleanseItem("Dragon Nip", "Dragon Nip");
+        }
     }
 }

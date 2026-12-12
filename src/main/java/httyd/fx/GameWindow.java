@@ -50,7 +50,6 @@ public final class GameWindow {
         Rectangle2D screen = Screen.getPrimary().getVisualBounds();
         double fit = Math.min(1.0, Math.min((screen.getHeight() - 70) / HEIGHT, (screen.getWidth() - 20) / WIDTH));
         Scene scene = new Scene(viewport, WIDTH * fit, HEIGHT * fit);
-        scene.getStylesheets().add(GameWindow.class.getResource("/fx/retro.css").toExternalForm());
         Runnable rescale = () -> {
             double s = Math.min(scene.getWidth() / WIDTH, scene.getHeight() / HEIGHT);
             area.setScaleX(s);

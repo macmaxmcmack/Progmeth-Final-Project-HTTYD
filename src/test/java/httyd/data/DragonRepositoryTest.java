@@ -9,11 +9,9 @@ import httyd.model.dragon.DragonClass;
 import httyd.model.dragon.DragonSpecies;
 import httyd.model.dragon.Stat;
 import httyd.model.skill.MoveKind;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.StringReader;
 import java.util.HashSet;
 import java.util.NoSuchElementException;
+import java.util.Scanner;
 import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -62,11 +60,11 @@ class DragonRepositoryTest {
     void everyDragonHasThreeMovesAndAWorkingPassive() {
         for (DragonSpecies s : repo.all()) {
             for (MoveKind kind : MoveKind.values()) {
-                assertFalse(s.getMove(kind).getName().isBlank(), s.getName() + " " + kind);
+                assertFalse(s.getMove(kind).getName().trim().isEmpty(), s.getName() + " " + kind);
             }
             assertEquals(MoveKind.ULTIMATE, s.getMove(MoveKind.ULTIMATE).getKind());
-            assertFalse(s.createPassive(1.0).getName().isBlank());
-            assertFalse(s.getPassiveDescription().isBlank());
+            assertFalse(s.createPassive().getName().trim().isEmpty());
+            assertFalse(s.getPassiveDescription().trim().isEmpty());
         }
     }
 
@@ -94,13 +92,13 @@ class DragonRepositoryTest {
 
     @Test
     void malformedLineIsRejected() {
-        BufferedReader reader = new BufferedReader(new StringReader("header\nonly|three|columns\n"));
+        Scanner reader = new Scanner("header\nonly|three|columns\n");
         assertThrows(IllegalArgumentException.class, () -> DragonRepository.load(reader));
     }
 
     @Test
-    void emptyFileGivesEmptyRepository() throws IOException {
-        DragonRepository empty = DragonRepository.load(new BufferedReader(new StringReader("header\n")));
+    void emptyFileGivesEmptyRepository() {
+        DragonRepository empty = DragonRepository.load(new Scanner("header\n"));
         assertEquals(0, empty.size());
     }
 }

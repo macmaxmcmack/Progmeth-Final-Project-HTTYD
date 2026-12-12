@@ -323,6 +323,6 @@ class BattleEngineTest {
     void cannotStartTwice() {
         BattleEngine engine = start(TestData.player("A", plain("a", DragonClass.STRIKE)),
                 TestData.player("B", plain("b", DragonClass.STOKER)), new StubRandom());
-        assertThrows(IllegalStateException.class, engine::start);
+        assertThrows(IllegalStateException.class, () -> engine.start());
     }
 }

@@ -6,8 +6,8 @@ import httyd.model.dragon.Stat;
 import java.util.List;
 
 /**
- * Strategy interface for the unique passive ability of a dragon. All hooks have neutral
- * default implementations so a concrete passive only overrides what it needs.
+ * Strategy interface for the unique passive ability of a dragon. {@link AbstractPassive} gives
+ * every hook a neutral body, so a concrete passive only overrides what it needs.
  */
 public interface PassiveSkill {
 
@@ -23,8 +23,7 @@ public interface PassiveSkill {
      * @param self the dragon owning the passive
      * @param log  the battle log
      */
-    default void onSwitchIn(Combatant self, BattleLog log) {
-    }
+    void onSwitchIn(Combatant self, BattleLog log);
 
     /**
      * Called at the start of the owner's turn.
@@ -32,13 +31,10 @@ public interface PassiveSkill {
      * @param self the dragon owning the passive
      * @param log  the battle log
      */
-    default void onTurnStart(Combatant self, BattleLog log) {
-    }
+    void onTurnStart(Combatant self, BattleLog log);
 
     /** @return extra dodge chance in percent */
-    default double dodgeBonus(Combatant self) {
-        return 0;
-    }
+    double dodgeBonus(Combatant self);
 
     /**
      * Flat bonus added to one of the owner's stats.
@@ -48,9 +44,7 @@ public interface PassiveSkill {
      * @param stat the stat being calculated
      * @return the flat bonus
      */
-    default double flatStatBonus(Combatant self, Combatant foe, Stat stat) {
-        return 0;
-    }
+    double flatStatBonus(Combatant self, Combatant foe, Stat stat);
 
     /**
      * Multiplier this passive applies to a stat of the opposing dragon (an aura).
@@ -58,47 +52,35 @@ public interface PassiveSkill {
      * @param stat the stat of the opponent
      * @return a multiplier, 1.0 for none
      */
-    default double statMultiplierOnOpponent(Stat stat) {
-        return 1.0;
-    }
+    double statMultiplierOnOpponent(Stat stat);
 
     /**
      * @param kind the kind of move the owner uses
      * @return damage multiplier for the owner's attacks
      */
-    default double outgoingDamageMultiplier(MoveKind kind) {
-        return 1.0;
-    }
+    double outgoingDamageMultiplier(MoveKind kind);
 
     /**
      * @param kind the kind of move hitting the owner
      * @param crit true if the hit is critical
      * @return damage multiplier for the damage the owner receives
      */
-    default double incomingDamageMultiplier(MoveKind kind, boolean crit) {
-        return 1.0;
-    }
+    double incomingDamageMultiplier(MoveKind kind, boolean crit);
 
     /**
      * @param kind the kind of move the owner uses
      * @return extra critical chance from 0 to 1
      */
-    default double critChanceBonus(MoveKind kind) {
-        return 0;
-    }
+    double critChanceBonus(MoveKind kind);
 
     /** @return true if the owner's attacks can never be dodged */
-    default boolean attacksIgnoreDodge() {
-        return false;
-    }
+    boolean attacksIgnoreDodge();
 
     /**
      * @param stat the stat that would be reduced
      * @return true if the owner cannot be debuffed on that stat
      */
-    default boolean immuneToDebuff(Stat stat) {
-        return false;
-    }
+    boolean immuneToDebuff(Stat stat);
 
     /**
      * Extra effects added to every move of a kind.
@@ -106,9 +88,7 @@ public interface PassiveSkill {
      * @param kind the kind of move the owner uses
      * @return additional effects, possibly empty
      */
-    default List<MoveEffect> extraEffects(MoveKind kind) {
-        return List.of();
-    }
+    List<MoveEffect> extraEffects(MoveKind kind);
 
     /**
      * Called after the owner used a move.
@@ -117,8 +97,7 @@ public interface PassiveSkill {
      * @param kind the move kind
      * @param log  the battle log
      */
-    default void onMoveUsed(Combatant self, MoveKind kind, BattleLog log) {
-    }
+    void onMoveUsed(Combatant self, MoveKind kind, BattleLog log);
 
     /**
      * Called after the owner received damage.
@@ -129,8 +108,7 @@ public interface PassiveSkill {
      * @param kind     the kind of move
      * @param log      the battle log
      */
-    default void onAttacked(Combatant self, Combatant attacker, int damage, MoveKind kind, BattleLog log) {
-    }
+    void onAttacked(Combatant self, Combatant attacker, int damage, MoveKind kind, BattleLog log);
 
     /**
      * Asks whether the owner survives a lethal hit with 1 HP.
@@ -138,7 +116,5 @@ public interface PassiveSkill {
      * @param self the owner
      * @return true if the owner is saved (and the passive is consumed)
      */
-    default boolean preventFaint(Combatant self) {
-        return false;
-    }
+    boolean preventFaint(Combatant self);
 }

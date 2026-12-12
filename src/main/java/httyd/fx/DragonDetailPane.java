@@ -70,7 +70,7 @@ public class DragonDetailPane extends Canvas {
         // header band with the sprite
         g.setFill(Theme.mix(classColor, Theme.PAPER, 0.55));
         g.fillRect(4, 4, W - 8, 150);
-        Image sprite = SpriteFactory.dragon(species, true, 3);
+        Image sprite = SpriteFactory.dragon(species, 3);
         g.drawImage(sprite, 14, 156 - sprite.getHeight());
 
         double x = 170;

@@ -74,7 +74,11 @@ class FullMatchSimulationTest {
         for (int i = 0; i < bag; i++) {
             result.add(new BattleAction.UseItem(i));
         }
-        result.removeIf(action -> !engine.canPerform(Side.PLAYER, action));
+        for (int i = result.size() - 1; i >= 0; i--) {
+            if (!engine.canPerform(Side.PLAYER, result.get(i))) {
+                result.remove(i);
+            }
+        }
         assertTrue(!result.isEmpty(), "the typeless attack is always legal");
         return result;
     }

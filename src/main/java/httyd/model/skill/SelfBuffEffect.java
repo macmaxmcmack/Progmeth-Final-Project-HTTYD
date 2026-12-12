@@ -4,7 +4,7 @@ import httyd.battle.AttackContext;
 import httyd.model.dragon.Stat;
 
 /** Raises a stat of the user, either permanently (turns &lt; 0) or for a number of turns. */
-public class SelfBuffEffect implements MoveEffect {
+public class SelfBuffEffect extends BaseMoveEffect {
     private final Stat stat;
     private final int flat;
     private final double percent;

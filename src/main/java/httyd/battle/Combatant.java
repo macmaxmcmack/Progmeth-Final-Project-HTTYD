@@ -8,9 +8,8 @@ import httyd.model.dragon.Stat;
 import httyd.model.field.Battlefield;
 import httyd.model.skill.PassiveSkill;
 import java.util.ArrayList;
-import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * A dragon during a battle: the owned dragon plus all temporary state (HP, shots, charge,
@@ -51,7 +50,7 @@ public class Combatant {
     private int ownTurns;
     private final List<StatModifier> modifiers = new ArrayList<>();
     private final List<DodgeBonus> dodgeBonuses = new ArrayList<>();
-    private final Map<DotType, Dot> dots = new EnumMap<>(DotType.class);
+    private final HashMap<DotType, Dot> dots = new HashMap<>();
 
     /**
      * @param side   the side the dragon fights for
@@ -60,7 +59,7 @@ public class Combatant {
     public Combatant(Side side, OwnedDragon source) {
         this.side = side;
         this.source = source;
-        this.passive = source.getSpecies().createPassive(1.0);
+        this.passive = source.getSpecies().createPassive();
         this.maxHp = source.getBattleHp();
         this.currentHp = maxHp;
         this.maxShots = source.getShotLimit();
@@ -217,7 +216,13 @@ public class Combatant {
         }
         int duration = turns;
         if (turns > 0) {
-            modifiers.removeIf(m -> m.getStat() == stat && !m.isPermanent() && m.isDebuff() == debuff);
+            // remove the older timed modifier of the same stat and direction
+            for (int i = modifiers.size() - 1; i >= 0; i--) {
+                StatModifier m = modifiers.get(i);
+                if (m.getStat() == stat && !m.isPermanent() && m.isDebuff() == debuff) {
+                    modifiers.remove(i);
+                }
+            }
             if (selfApplied) {
                 duration = turns + 1;
             }
@@ -226,9 +231,9 @@ public class Combatant {
         return true;
     }
 
-    /** @return an unmodifiable view of the active modifiers (for the GUI) */
+    /** @return a copy of the active modifiers (for the GUI) */
     public List<StatModifier> getModifiers() {
-        return List.copyOf(modifiers);
+        return new ArrayList<>(modifiers);
     }
 
     /**
@@ -238,7 +243,7 @@ public class Combatant {
      * @param turns   own turns
      */
     public void addDodgeBonus(double percent, int turns) {
-        dodgeBonuses.removeIf(b -> true);
+        dodgeBonuses.clear();
         dodgeBonuses.add(new DodgeBonus(percent, turns + 1));
     }
 
@@ -272,7 +277,15 @@ public class Combatant {
 
     /** @return true if there is a damage-over-time status or a stat debuff to remove */
     public boolean hasCleansableStatus() {
-        return !dots.isEmpty() || modifiers.stream().anyMatch(StatModifier::isDebuff);
+        if (!dots.isEmpty()) {
+            return true;
+        }
+        for (StatModifier m : modifiers) {
+            if (m.isDebuff()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -283,9 +296,13 @@ public class Combatant {
     public boolean cleanse() {
         boolean any = !dots.isEmpty();
         dots.clear();
-        int before = modifiers.size();
-        modifiers.removeIf(StatModifier::isDebuff);
-        return any || modifiers.size() != before;
+        for (int i = modifiers.size() - 1; i >= 0; i--) {
+            if (modifiers.get(i).isDebuff()) {
+                modifiers.remove(i);
+                any = true;
+            }
+        }
+        return any;
     }
 
     /**
@@ -332,22 +349,36 @@ public class Combatant {
      * @param log the battle log
      */
     public void endOwnTurn(BattleLog log) {
-        for (Map.Entry<DotType, Dot> entry : new ArrayList<>(dots.entrySet())) {
+        for (DotType type : DotType.values()) {
+            Dot dot = dots.get(type);
+            if (dot == null) {
+                continue;
+            }
             if (isFainted()) {
                 break;
             }
-            Dot dot = entry.getValue();
             int amount = Math.max(1, (int) Math.round(maxHp * dot.fraction));
             int dealt = takeDamage(amount);
             log.add(EventType.DAMAGE, side,
-                    getName() + " takes " + dealt + " damage from " + entry.getKey().getDisplayName(), dealt);
+                    getName() + " takes " + dealt + " damage from " + type.getDisplayName(), dealt);
             dot.turnsLeft--;
             if (dot.turnsLeft <= 0) {
-                dots.remove(entry.getKey());
+                dots.remove(type);
             }
         }
-        modifiers.removeIf(StatModifier::tick);
-        dodgeBonuses.removeIf(b -> --b.turnsLeft <= 0);
+        // count down the timed effects and drop the ones that ran out
+        for (int i = modifiers.size() - 1; i >= 0; i--) {
+            if (modifiers.get(i).tick()) {
+                modifiers.remove(i);
+            }
+        }
+        for (int i = dodgeBonuses.size() - 1; i >= 0; i--) {
+            DodgeBonus b = dodgeBonuses.get(i);
+            b.turnsLeft--;
+            if (b.turnsLeft <= 0) {
+                dodgeBonuses.remove(i);
+            }
+        }
         ownTurns++;
     }
 }
