@@ -69,17 +69,12 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#register(java.lang.String,httyd.fx.ScreenPane)" tabindex="0">register(String, ScreenPane)</a></li>
-<li><a href="#show(java.lang.String)" tabindex="0">show(String)</a></li>
 <li><a href="#showMenu()" tabindex="0">showMenu()</a></li>
 <li><a href="#showEgg()" tabindex="0">showEgg()</a></li>
-<li><a href="#showDex()" tabindex="0">showDex()</a></li>
-<li><a href="#showOdds()" tabindex="0">showOdds()</a></li>
 <li><a href="#showCollection()" tabindex="0">showCollection()</a></li>
 <li><a href="#showTeamSelect()" tabindex="0">showTeamSelect()</a></li>
 <li><a href="#showFieldSelect(httyd.fx.MatchSetup)" tabindex="0">showFieldSelect(MatchSetup)</a></li>
 <li><a href="#startBattle(httyd.fx.MatchSetup,httyd.battle.BattleSession,httyd.model.field.BattlefieldType)" tabindex="0">startBattle(MatchSetup, BattleSession, BattlefieldType)</a></li>
-<li><a href="#showTopUp()" tabindex="0">showTopUp()</a></li>
 <li><a href="#showHowTo()" tabindex="0">showHowTo()</a></li>
 <li><a href="#quit()" tabindex="0">quit()</a></li>
 <li><a href="#getStage()" tabindex="0">getStage()</a></li>
@@ -101,8 +96,8 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">GameWindow</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The main window. The game is laid out in a fixed 1024 x 720 area that is scaled to fit the window,
-so it fits small laptop screens and stays sharp on big ones. All screens live in a map and are
-swapped into that area.</div>
+so it fits small laptop screens and stays sharp on big ones. Each screen is created once and
+swapped into that area when it is needed.</div>
 </div>
 </section>
 <section class="summary">
@@ -163,50 +158,29 @@ swapped into that area.</div>
 <div class="block">Closes the game.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#register(java.lang.String,httyd.fx.ScreenPane)" class="member-name-link">register</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
- <a href="ScreenPane.html" title="class in httyd.fx">ScreenPane</a>&nbsp;screen)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Adds (or replaces) a screen.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#show(java.lang.String)" class="member-name-link">show</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Swaps a screen into the game area.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showCollection()" class="member-name-link">showCollection</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Shows the collection screen.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showDex()" class="member-name-link">showDex</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showEgg()" class="member-name-link">showEgg</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Shows the index of every dragon in the game.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showEgg()" class="member-name-link">showEgg</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Shows the egg hatching screen.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showFieldSelect(httyd.fx.MatchSetup)" class="member-name-link">showFieldSelect</a><wbr>(<a href="MatchSetup.html" title="class in httyd.fx">MatchSetup</a>&nbsp;setup)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showFieldSelect(httyd.fx.MatchSetup)" class="member-name-link">showFieldSelect</a><wbr>(<a href="MatchSetup.html" title="class in httyd.fx">MatchSetup</a>&nbsp;setup)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Shows the battlefield selection screen.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showHowTo()" class="member-name-link">showHowTo</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showHowTo()" class="member-name-link">showHowTo</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Shows the how-to-play screen.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showMenu()" class="member-name-link">showMenu</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Shows the main menu and starts the music.</div>
-</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showOdds()" class="member-name-link">showOdds</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showMenu()" class="member-name-link">showMenu</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Shows the drop rates of the egg.</div>
+<div class="block">Shows the main menu and starts the music.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showTeamSelect()" class="member-name-link">showTeamSelect</a>()</code></div>
@@ -214,15 +188,10 @@ swapped into that area.</div>
 <div class="block">Shows the team selection screen.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showTopUp()" class="member-name-link">showTopUp</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Shows the free demo coin shop.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startBattle(httyd.fx.MatchSetup,httyd.battle.BattleSession,httyd.model.field.BattlefieldType)" class="member-name-link">startBattle</a><wbr>(<a href="MatchSetup.html" title="class in httyd.fx">MatchSetup</a>&nbsp;setup,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startBattle(httyd.fx.MatchSetup,httyd.battle.BattleSession,httyd.model.field.BattlefieldType)" class="member-name-link">startBattle</a><wbr>(<a href="MatchSetup.html" title="class in httyd.fx">MatchSetup</a>&nbsp;setup,
  <a href="../battle/BattleSession.html" title="class in httyd.battle">BattleSession</a>&nbsp;session,
  <a href="../model/field/BattlefieldType.html" title="enum class in httyd.model.field">BattlefieldType</a>&nbsp;field)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Starts a battle.</div>
 </div>
 </div>
@@ -307,34 +276,6 @@ swapped into that area.</div>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="register(java.lang.String,httyd.fx.ScreenPane)">
-<h3>register</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">register</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
- <a href="ScreenPane.html" title="class in httyd.fx">ScreenPane</a>&nbsp;screen)</span></div>
-<div class="block">Adds (or replaces) a screen.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>name</code> - the name used by <a href="#show(java.lang.String)"><code>show(String)</code></a></dd>
-<dd><code>screen</code> - the screen</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="show(java.lang.String)">
-<h3>show</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">show</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
-<div class="block">Swaps a screen into the game area.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>name</code> - the name of the screen</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="showMenu()">
 <h3>showMenu</h3>
 <div class="horizontal-scroll">
@@ -349,24 +290,6 @@ swapped into that area.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">showEgg</span>()</div>
 <div class="block">Shows the egg hatching screen.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="showDex()">
-<h3>showDex</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">showDex</span>()</div>
-<div class="block">Shows the index of every dragon in the game.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="showOdds()">
-<h3>showOdds</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">showOdds</span>()</div>
-<div class="block">Shows the drop rates of the egg.</div>
 </div>
 </section>
 </li>
@@ -415,15 +338,6 @@ swapped into that area.</div>
 <dd><code>session</code> - the prepared battle</dd>
 <dd><code>field</code> - the battlefield that was drawn</dd>
 </dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="showTopUp()">
-<h3>showTopUp</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">showTopUp</span>()</div>
-<div class="block">Shows the free demo coin shop.</div>
 </div>
 </section>
 </li>

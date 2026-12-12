@@ -63,7 +63,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#backdrop(httyd.model.field.BattlefieldType)" tabindex="0">backdrop(BattlefieldType)</a></li>
+<li><a href="#draw(javafx.scene.canvas.GraphicsContext,httyd.model.field.BattlefieldType,double,double,double,double)" tabindex="0">draw(GraphicsContext, BattlefieldType, double, double, double, double)</a></li>
 </ol>
 </li>
 </ol>
@@ -81,8 +81,8 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">BackgroundFactory</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Draws the pixel-art backdrops of the seven battlefields. They are drawn small (240x135) and
-stretched without blur, which gives the old-console look.</div>
+<div class="block">Draws the backdrops of the seven battlefields with simple shapes on a <code>GraphicsContext</code>.
+Every backdrop is designed on a small 240 x 135 grid and then scaled to the size asked for.</div>
 </div>
 </section>
 <section class="summary">
@@ -99,12 +99,12 @@ stretched without blur, which gives the old-console look.</div>
 <div class="col-first even-row-color"><code>static final int</code></div>
 <div class="col-second even-row-color"><code><a href="#BASE_H" class="member-name-link">BASE_H</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Height of the small image before stretching.</div>
+<div class="block">Height of the design grid.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final int</code></div>
 <div class="col-second odd-row-color"><code><a href="#BASE_W" class="member-name-link">BASE_W</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Width of the small image before stretching.</div>
+<div class="block">Width of the design grid.</div>
 </div>
 </div>
 </section>
@@ -120,10 +120,15 @@ stretched without blur, which gives the old-console look.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static javafx.scene.image.Image</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#backdrop(httyd.model.field.BattlefieldType)" class="member-name-link">backdrop</a><wbr>(<a href="../model/field/BattlefieldType.html" title="enum class in httyd.model.field">BattlefieldType</a>&nbsp;type)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#draw(javafx.scene.canvas.GraphicsContext,httyd.model.field.BattlefieldType,double,double,double,double)" class="member-name-link">draw</a><wbr>(javafx.scene.canvas.GraphicsContext&nbsp;g,
+ <a href="../model/field/BattlefieldType.html" title="enum class in httyd.model.field">BattlefieldType</a>&nbsp;type,
+ double&nbsp;x,
+ double&nbsp;y,
+ double&nbsp;w,
+ double&nbsp;h)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Returns the small backdrop of a battlefield.</div>
+<div class="block">Draws the backdrop of a battlefield into a rectangle.</div>
 </div>
 </div>
 </div>
@@ -147,7 +152,7 @@ stretched without blur, which gives the old-console look.</div>
 <h3>BASE_W</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">BASE_W</span></div>
-<div class="block">Width of the small image before stretching.</div>
+<div class="block">Width of the design grid.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -164,7 +169,7 @@ stretched without blur, which gives the old-console look.</div>
 <h3>BASE_H</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">BASE_H</span></div>
-<div class="block">Height of the small image before stretching.</div>
+<div class="block">Height of the design grid.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -185,16 +190,24 @@ stretched without blur, which gives the old-console look.</div>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="backdrop(httyd.model.field.BattlefieldType)">
-<h3>backdrop</h3>
+<section class="detail" id="draw(javafx.scene.canvas.GraphicsContext,httyd.model.field.BattlefieldType,double,double,double,double)">
+<h3>draw</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">javafx.scene.image.Image</span>&nbsp;<span class="element-name">backdrop</span><wbr><span class="parameters">(<a href="../model/field/BattlefieldType.html" title="enum class in httyd.model.field">BattlefieldType</a>&nbsp;type)</span></div>
-<div class="block">Returns the small backdrop of a battlefield.</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">draw</span><wbr><span class="parameters">(javafx.scene.canvas.GraphicsContext&nbsp;g,
+ <a href="../model/field/BattlefieldType.html" title="enum class in httyd.model.field">BattlefieldType</a>&nbsp;type,
+ double&nbsp;x,
+ double&nbsp;y,
+ double&nbsp;w,
+ double&nbsp;h)</span></div>
+<div class="block">Draws the backdrop of a battlefield into a rectangle.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
+<dd><code>g</code> - where to draw</dd>
 <dd><code>type</code> - the battlefield</dd>
-<dt>Returns:</dt>
-<dd>an image of <a href="#BASE_W"><code>BASE_W</code></a> x <a href="#BASE_H"><code>BASE_H</code></a></dd>
+<dd><code>x</code> - left edge</dd>
+<dd><code>y</code> - top edge</dd>
+<dd><code>w</code> - width</dd>
+<dd><code>h</code> - height</dd>
 </dl>
 </div>
 </section>

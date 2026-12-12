@@ -57,7 +57,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(java.nio.file.Path,httyd.data.DragonRepository)" tabindex="0">SaveManager(Path, DragonRepository)</a></li>
+<li><a href="#%3Cinit%3E(java.io.File,httyd.data.DragonRepository)" tabindex="0">SaveManager(File, DragonRepository)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -96,7 +96,7 @@ folder, so the game can run from any folder.</div>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.nio.file.Path,httyd.data.DragonRepository)" class="member-name-link">SaveManager</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.io.File,httyd.data.DragonRepository)" class="member-name-link">SaveManager</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;file,
  <a href="DragonRepository.html" title="class in httyd.data">DragonRepository</a>&nbsp;repository)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 </div>
@@ -113,10 +113,10 @@ folder, so the game can run from any folder.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a></code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#defaultFile()" class="member-name-link">defaultFile</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="Profile.html" title="class in httyd.data">Profile</a>&gt;</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Profile.html" title="class in httyd.data">Profile</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#load()" class="member-name-link">load</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Reads the profile.</div>
@@ -144,10 +144,10 @@ folder, so the game can run from any folder.</div>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(java.nio.file.Path,httyd.data.DragonRepository)">
+<section class="detail" id="&lt;init&gt;(java.io.File,httyd.data.DragonRepository)">
 <h3>SaveManager</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">SaveManager</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">SaveManager</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;file,
  <a href="DragonRepository.html" title="class in httyd.data">DragonRepository</a>&nbsp;repository)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -169,7 +169,7 @@ folder, so the game can run from any folder.</div>
 <section class="detail" id="defaultFile()">
 <h3>defaultFile</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a></span>&nbsp;<span class="element-name">defaultFile</span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a></span>&nbsp;<span class="element-name">defaultFile</span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the default save location <code>~/.httyd-battle/save.txt</code></dd>
@@ -197,11 +197,11 @@ folder, so the game can run from any folder.</div>
 <section class="detail" id="load()">
 <h3>load</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="Profile.html" title="class in httyd.data">Profile</a>&gt;</span>&nbsp;<span class="element-name">load</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Profile.html" title="class in httyd.data">Profile</a></span>&nbsp;<span class="element-name">load</span>()</div>
 <div class="block">Reads the profile.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the profile, or empty if there is no usable save file</dd>
+<dd>the profile, or <code>null</code> if there is no usable save file</dd>
 </dl>
 </div>
 </section>

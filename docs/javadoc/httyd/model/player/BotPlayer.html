@@ -64,7 +64,6 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#getStrategy()" tabindex="0">getStrategy()</a></li>
 <li><a href="#getDifficulty()" tabindex="0">getDifficulty()</a></li>
-<li><a href="#isTimed()" tabindex="0">isTimed()</a></li>
 <li><a href="#isBot()" tabindex="0">isBot()</a></li>
 </ol>
 </li>
@@ -85,8 +84,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">BotPlayer</span>
 <span class="extends-implements">extends <a href="Player.html" title="class in httyd.model.player">Player</a></span></div>
-<div class="block">A computer opponent. It is a <a href="Player.html" title="class in httyd.model.player"><code>Player</code></a> whose decisions come from a <a href="../../bot/BotStrategy.html" title="interface in httyd.bot"><code>BotStrategy</code></a>.
-The bot does not use the turn clock.</div>
+<div class="block">A computer opponent. It is a <a href="Player.html" title="class in httyd.model.player"><code>Player</code></a> whose decisions come from a <a href="../../bot/BotStrategy.html" title="interface in httyd.bot"><code>BotStrategy</code></a>.</div>
 </div>
 </section>
 <section class="summary">
@@ -128,9 +126,6 @@ The bot does not use the turn clock.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isBot()" class="member-name-link">isBot</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isTimed()" class="member-name-link">isTimed</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -199,20 +194,6 @@ The bot does not use the turn clock.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the difficulty</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="isTimed()">
-<h3>isTimed</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isTimed</span>()</div>
-<dl class="notes">
-<dt>Overrides:</dt>
-<dd><code><a href="Player.html#isTimed()">isTimed</a></code>&nbsp;in class&nbsp;<code><a href="Player.html" title="class in httyd.model.player">Player</a></code></dd>
-<dt>Returns:</dt>
-<dd>true if the turn clock applies to this participant</dd>
 </dl>
 </div>
 </section>

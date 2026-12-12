@@ -71,13 +71,14 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <dl class="notes">
 <dt>All Known Implementing Classes:</dt>
-<dd><code><a href="CritEffect.html" title="class in httyd.model.skill">CritEffect</a>, <a href="DodgeBuffEffect.html" title="class in httyd.model.skill">DodgeBuffEffect</a>, <a href="DotEffect.html" title="class in httyd.model.skill">DotEffect</a>, <a href="HealSelfEffect.html" title="class in httyd.model.skill">HealSelfEffect</a>, <a href="MultiHitEffect.html" title="class in httyd.model.skill">MultiHitEffect</a>, <a href="PierceEffect.html" title="class in httyd.model.skill">PierceEffect</a>, <a href="SelfBuffEffect.html" title="class in httyd.model.skill">SelfBuffEffect</a>, <a href="StatDebuffEffect.html" title="class in httyd.model.skill">StatDebuffEffect</a>, <a href="SureHitEffect.html" title="class in httyd.model.skill">SureHitEffect</a></code></dd>
+<dd><code><a href="BaseMoveEffect.html" title="class in httyd.model.skill">BaseMoveEffect</a>, <a href="CritEffect.html" title="class in httyd.model.skill">CritEffect</a>, <a href="DodgeBuffEffect.html" title="class in httyd.model.skill">DodgeBuffEffect</a>, <a href="DotEffect.html" title="class in httyd.model.skill">DotEffect</a>, <a href="HealSelfEffect.html" title="class in httyd.model.skill">HealSelfEffect</a>, <a href="MultiHitEffect.html" title="class in httyd.model.skill">MultiHitEffect</a>, <a href="PierceEffect.html" title="class in httyd.model.skill">PierceEffect</a>, <a href="SelfBuffEffect.html" title="class in httyd.model.skill">SelfBuffEffect</a>, <a href="StatDebuffEffect.html" title="class in httyd.model.skill">StatDebuffEffect</a>, <a href="SureHitEffect.html" title="class in httyd.model.skill">SureHitEffect</a></code></dd>
 </dl>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">MoveEffect</span></div>
-<div class="block">Strategy interface for the extra behaviour of a move. Every effect overrides only the hooks
-it needs, so the battle engine never has to know about concrete effects.</div>
+<div class="block">Strategy interface for the extra behaviour of a move. <a href="BaseMoveEffect.html" title="class in httyd.model.skill"><code>BaseMoveEffect</code></a> gives every hook
+an empty body, so a concrete effect overrides only the hooks it needs and the battle engine
+never has to know about concrete effects.</div>
 </div>
 </section>
 <section class="summary">
@@ -87,25 +88,25 @@ it needs, so the battle engine never has to know about concrete effects.</div>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab5" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab5', 3)" class="table-tab">Default Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#afterHit(httyd.battle.AttackContext)" class="member-name-link">afterHit</a><wbr>(<a href="../../battle/AttackContext.html" title="class in httyd.battle">AttackContext</a>&nbsp;ctx)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#afterHit(httyd.battle.AttackContext)" class="member-name-link">afterHit</a><wbr>(<a href="../../battle/AttackContext.html" title="class in httyd.battle">AttackContext</a>&nbsp;ctx)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Called after the damage was dealt, only when the attack was not dodged.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#modifyAttack(httyd.battle.AttackContext)" class="member-name-link">modifyAttack</a><wbr>(<a href="../../battle/AttackContext.html" title="class in httyd.battle">AttackContext</a>&nbsp;ctx)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#modifyAttack(httyd.battle.AttackContext)" class="member-name-link">modifyAttack</a><wbr>(<a href="../../battle/AttackContext.html" title="class in httyd.battle">AttackContext</a>&nbsp;ctx)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Called before the damage is calculated.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#onUse(httyd.battle.AttackContext)" class="member-name-link">onUse</a><wbr>(<a href="../../battle/AttackContext.html" title="class in httyd.battle">AttackContext</a>&nbsp;ctx)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onUse(httyd.battle.AttackContext)" class="member-name-link">onUse</a><wbr>(<a href="../../battle/AttackContext.html" title="class in httyd.battle">AttackContext</a>&nbsp;ctx)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Called once when the move is used, whether or not it hits.</div>
 </div>
 </div>
@@ -126,7 +127,7 @@ it needs, so the battle engine never has to know about concrete effects.</div>
 <section class="detail" id="modifyAttack(httyd.battle.AttackContext)">
 <h3>modifyAttack</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">modifyAttack</span><wbr><span class="parameters">(<a href="../../battle/AttackContext.html" title="class in httyd.battle">AttackContext</a>&nbsp;ctx)</span></div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">modifyAttack</span><wbr><span class="parameters">(<a href="../../battle/AttackContext.html" title="class in httyd.battle">AttackContext</a>&nbsp;ctx)</span></div>
 <div class="block">Called before the damage is calculated. Effects can change the parameters of the attack
 (pierce, critical chance, number of hits...).</div>
 <dl class="notes">
@@ -140,7 +141,7 @@ it needs, so the battle engine never has to know about concrete effects.</div>
 <section class="detail" id="onUse(httyd.battle.AttackContext)">
 <h3>onUse</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onUse</span><wbr><span class="parameters">(<a href="../../battle/AttackContext.html" title="class in httyd.battle">AttackContext</a>&nbsp;ctx)</span></div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">onUse</span><wbr><span class="parameters">(<a href="../../battle/AttackContext.html" title="class in httyd.battle">AttackContext</a>&nbsp;ctx)</span></div>
 <div class="block">Called once when the move is used, whether or not it hits. Used for self effects.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -153,7 +154,7 @@ it needs, so the battle engine never has to know about concrete effects.</div>
 <section class="detail" id="afterHit(httyd.battle.AttackContext)">
 <h3>afterHit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">afterHit</span><wbr><span class="parameters">(<a href="../../battle/AttackContext.html" title="class in httyd.battle">AttackContext</a>&nbsp;ctx)</span></div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">afterHit</span><wbr><span class="parameters">(<a href="../../battle/AttackContext.html" title="class in httyd.battle">AttackContext</a>&nbsp;ctx)</span></div>
 <div class="block">Called after the damage was dealt, only when the attack was not dodged.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

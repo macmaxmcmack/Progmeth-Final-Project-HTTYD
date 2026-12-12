@@ -65,7 +65,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#setDragon(httyd.model.dragon.OwnedDragon)" tabindex="0">setDragon(OwnedDragon)</a></li>
-<li><a href="#setSpecies(httyd.model.dragon.DragonSpecies,double,int)" tabindex="0">setSpecies(DragonSpecies, double, int)</a></li>
 <li><a href="#setHint(java.lang.String)" tabindex="0">setHint(String)</a></li>
 </ol>
 </li>
@@ -92,8 +91,8 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">DragonDetailPane</span>
 <span class="extends-implements">extends javafx.scene.canvas.Canvas</span></div>
-<div class="block">The full information card of one dragon: picture, class, grade, nature, stats with their IV bonus,
-passive skill and the three moves.</div>
+<div class="block">The full information card of one dragon: picture, class, tier, stats, passive skill and the
+three moves.</div>
 </div>
 </section>
 <section class="summary">
@@ -149,13 +148,6 @@ passive skill and the three moves.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHint(java.lang.String)" class="member-name-link">setHint</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;hint)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSpecies(httyd.model.dragon.DragonSpecies,double,int)" class="member-name-link">setSpecies</a><wbr>(<a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>&nbsp;species,
- double&nbsp;dropChance,
- int&nbsp;ownedCount)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Shows a species instead of one owned dragon: base stats, moves and how often an egg gives it.</div>
-</div>
 </div>
 </div>
 </div>
@@ -210,23 +202,6 @@ passive skill and the three moves.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>dragon</code> - the dragon to show, or <code>null</code> to show the hint text</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="setSpecies(httyd.model.dragon.DragonSpecies,double,int)">
-<h3>setSpecies</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setSpecies</span><wbr><span class="parameters">(<a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>&nbsp;species,
- double&nbsp;dropChance,
- int&nbsp;ownedCount)</span></div>
-<div class="block">Shows a species instead of one owned dragon: base stats, moves and how often an egg gives it.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>species</code> - the species, or <code>null</code> to show the hint text</dd>
-<dd><code>dropChance</code> - the chance of this species in one egg, as a fraction</dd>
-<dd><code>ownedCount</code> - how many of this species the player owns</dd>
 </dl>
 </div>
 </section>

@@ -53,37 +53,22 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
-<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
-<li><a href="#field-detail" tabindex="0">Field Details</a>
-<ol class="toc-list">
-<li><a href="#IV_MIN" tabindex="0">IV_MIN</a></li>
-<li><a href="#IV_MAX" tabindex="0">IV_MAX</a></li>
-<li><a href="#ALPHA_BONUS" tabindex="0">ALPHA_BONUS</a></li>
-</ol>
-</li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(int,httyd.model.dragon.DragonSpecies,int,int,int,int,httyd.model.dragon.Nature,boolean,int)" tabindex="0">OwnedDragon(int, DragonSpecies, int, int, int, int, Nature, boolean, int)</a></li>
+<li><a href="#%3Cinit%3E(int,httyd.model.dragon.DragonSpecies)" tabindex="0">OwnedDragon(int, DragonSpecies)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#getId()" tabindex="0">getId()</a></li>
 <li><a href="#getSpecies()" tabindex="0">getSpecies()</a></li>
-<li><a href="#getNature()" tabindex="0">getNature()</a></li>
-<li><a href="#isAlpha()" tabindex="0">isAlpha()</a></li>
-<li><a href="#getStar()" tabindex="0">getStar()</a></li>
-<li><a href="#isTitanWing()" tabindex="0">isTitanWing()</a></li>
-<li><a href="#starUp()" tabindex="0">starUp()</a></li>
-<li><a href="#getIv(httyd.model.dragon.Stat)" tabindex="0">getIv(Stat)</a></li>
-<li><a href="#getGrade()" tabindex="0">getGrade()</a></li>
 <li><a href="#getStat(httyd.model.dragon.Stat)" tabindex="0">getStat(Stat)</a></li>
 <li><a href="#getBattleHp()" tabindex="0">getBattleHp()</a></li>
 <li><a href="#getShotLimit()" tabindex="0">getShotLimit()</a></li>
-<li><a href="#getPassiveStrength()" tabindex="0">getPassiveStrength()</a></li>
 <li><a href="#toSaveString()" tabindex="0">toSaveString()</a></li>
+<li><a href="#compareTo(httyd.model.dragon.OwnedDragon)" tabindex="0">compareTo(OwnedDragon)</a></li>
 <li><a href="#toString()" tabindex="0">toString()</a></li>
 </ol>
 </li>
@@ -98,44 +83,21 @@ loadScripts(document, 'script');</script>
 <div class="inheritance">httyd.model.dragon.OwnedDragon</div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>All Implemented Interfaces:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Comparable.html" title="class or interface in java.lang" class="external-link">Comparable</a>&lt;<a href="OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a>&gt;</code></dd>
+</dl>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">OwnedDragon</span>
-<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">A dragon that belongs to the player: one species plus its own rolled stats (IV), nature,
-star level and Alpha flag. It is the persistent part; the temporary battle state lives in
-<code>httyd.battle.Combatant</code>.</div>
+<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
+implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Comparable.html" title="class or interface in java.lang" class="external-link">Comparable</a>&lt;<a href="OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a>&gt;</span></div>
+<div class="block">A dragon that belongs to the player: one species plus a unique id. It is the persistent part;
+the temporary battle state lives in <code>httyd.battle.Combatant</code>.</div>
 </div>
 </section>
 <section class="summary">
 <ul class="summary-list">
-<!-- =========== FIELD SUMMARY =========== -->
-<li>
-<section class="field-summary" id="field-summary">
-<h2>Field Summary</h2>
-<div class="caption"><span>Fields</span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Field</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static final int</code></div>
-<div class="col-second even-row-color"><code><a href="#ALPHA_BONUS" class="member-name-link">ALPHA_BONUS</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Bonus given to every stat of an Alpha dragon.</div>
-</div>
-<div class="col-first odd-row-color"><code>static final int</code></div>
-<div class="col-second odd-row-color"><code><a href="#IV_MAX" class="member-name-link">IV_MAX</a></code></div>
-<div class="col-last odd-row-color">
-<div class="block">Highest possible stat deviation of a roll.</div>
-</div>
-<div class="col-first even-row-color"><code>static final int</code></div>
-<div class="col-second even-row-color"><code><a href="#IV_MIN" class="member-name-link">IV_MIN</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Lowest possible stat deviation of a roll.</div>
-</div>
-</div>
-</section>
-</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -144,15 +106,8 @@ star level and Alpha flag. It is the persistent part; the temporary battle state
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(int,httyd.model.dragon.DragonSpecies,int,int,int,int,httyd.model.dragon.Nature,boolean,int)" class="member-name-link">OwnedDragon</a><wbr>(int&nbsp;id,
- <a href="DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>&nbsp;species,
- int&nbsp;ivHp,
- int&nbsp;ivAtk,
- int&nbsp;ivDef,
- int&nbsp;ivSpd,
- <a href="Nature.html" title="enum class in httyd.model.dragon">Nature</a>&nbsp;nature,
- boolean&nbsp;alpha,
- int&nbsp;star)</code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(int,httyd.model.dragon.DragonSpecies)" class="member-name-link">OwnedDragon</a><wbr>(int&nbsp;id,
+ <a href="DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>&nbsp;species)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates an owned dragon.</div>
 </div>
@@ -171,58 +126,35 @@ star level and Alpha flag. It is the persistent part; the temporary battle state
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBattleHp()" class="member-name-link">getBattleHp</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Grade.html" title="enum class in httyd.model.dragon">Grade</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGrade()" class="member-name-link">getGrade</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#compareTo(httyd.model.dragon.OwnedDragon)" class="member-name-link">compareTo</a><wbr>(<a href="OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a>&nbsp;other)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sort order of the collection: the rarest tier first, then by species name, then by id.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBattleHp()" class="member-name-link">getBattleHp</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getId()" class="member-name-link">getId</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getIv(httyd.model.dragon.Stat)" class="member-name-link">getIv</a><wbr>(<a href="Stat.html" title="enum class in httyd.model.dragon">Stat</a>&nbsp;stat)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the stat deviation of the roll.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Nature.html" title="enum class in httyd.model.dragon">Nature</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNature()" class="member-name-link">getNature</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPassiveStrength()" class="member-name-link">getPassiveStrength</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getShotLimit()" class="member-name-link">getShotLimit</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getShotLimit()" class="member-name-link">getShotLimit</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSpecies()" class="member-name-link">getSpecies</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStar()" class="member-name-link">getStar</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSpecies()" class="member-name-link">getSpecies</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStat(httyd.model.dragon.Stat)" class="member-name-link">getStat</a><wbr>(<a href="Stat.html" title="enum class in httyd.model.dragon">Stat</a>&nbsp;stat)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the final value of a stat shown in the collection (HP before the battle scale).</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isAlpha()" class="member-name-link">isAlpha</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isTitanWing()" class="member-name-link">isTitanWing</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#starUp()" class="member-name-link">starUp</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Raises the star level by one (dupe fusion).</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toSaveString()" class="member-name-link">toSaveString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Serialises this dragon into one line of the save file.</div>
+<div class="block">Returns the value of a stat (HP before the battle scale).</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toSaveString()" class="member-name-link">toSaveString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Serialises this dragon into one line of the save file.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -235,95 +167,22 @@ star level and Alpha flag. It is the persistent part; the temporary battle state
 </section>
 <section class="details">
 <ul class="details-list">
-<!-- ============ FIELD DETAIL =========== -->
-<li>
-<section class="field-details" id="field-detail">
-<h2>Field Details</h2>
-<ul class="member-list">
-<li>
-<section class="detail" id="IV_MIN">
-<h3>IV_MIN</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">IV_MIN</span></div>
-<div class="block">Lowest possible stat deviation of a roll.</div>
-<dl class="notes">
-<dt>See Also:</dt>
-<dd>
-<ul class="tag-list">
-<li><a href="../../../constant-values.html#httyd.model.dragon.OwnedDragon.IV_MIN">Constant Field Values</a></li>
-</ul>
-</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="IV_MAX">
-<h3>IV_MAX</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">IV_MAX</span></div>
-<div class="block">Highest possible stat deviation of a roll.</div>
-<dl class="notes">
-<dt>See Also:</dt>
-<dd>
-<ul class="tag-list">
-<li><a href="../../../constant-values.html#httyd.model.dragon.OwnedDragon.IV_MAX">Constant Field Values</a></li>
-</ul>
-</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="ALPHA_BONUS">
-<h3>ALPHA_BONUS</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">ALPHA_BONUS</span></div>
-<div class="block">Bonus given to every stat of an Alpha dragon.</div>
-<dl class="notes">
-<dt>See Also:</dt>
-<dd>
-<ul class="tag-list">
-<li><a href="../../../constant-values.html#httyd.model.dragon.OwnedDragon.ALPHA_BONUS">Constant Field Values</a></li>
-</ul>
-</dd>
-</dl>
-</div>
-</section>
-</li>
-</ul>
-</section>
-</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(int,httyd.model.dragon.DragonSpecies,int,int,int,int,httyd.model.dragon.Nature,boolean,int)">
+<section class="detail" id="&lt;init&gt;(int,httyd.model.dragon.DragonSpecies)">
 <h3>OwnedDragon</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">OwnedDragon</span><wbr><span class="parameters">(int&nbsp;id,
- <a href="DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>&nbsp;species,
- int&nbsp;ivHp,
- int&nbsp;ivAtk,
- int&nbsp;ivDef,
- int&nbsp;ivSpd,
- <a href="Nature.html" title="enum class in httyd.model.dragon">Nature</a>&nbsp;nature,
- boolean&nbsp;alpha,
- int&nbsp;star)</span></div>
+ <a href="DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>&nbsp;species)</span></div>
 <div class="block">Creates an owned dragon.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>id</code> - unique id within the collection</dd>
 <dd><code>species</code> - the species</dd>
-<dd><code>ivHp</code> - HP deviation</dd>
-<dd><code>ivAtk</code> - ATK deviation</dd>
-<dd><code>ivDef</code> - DEF deviation</dd>
-<dd><code>ivSpd</code> - SPD deviation</dd>
-<dd><code>nature</code> - the nature</dd>
-<dd><code>alpha</code> - true for an Alpha dragon</dd>
-<dd><code>star</code> - star level from 1 to <a href="../GameRules.html#MAX_STAR"><code>GameRules.MAX_STAR</code></a></dd>
 </dl>
 </div>
 </section>
@@ -361,104 +220,16 @@ star level and Alpha flag. It is the persistent part; the temporary battle state
 </section>
 </li>
 <li>
-<section class="detail" id="getNature()">
-<h3>getNature</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Nature.html" title="enum class in httyd.model.dragon">Nature</a></span>&nbsp;<span class="element-name">getNature</span>()</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the nature</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="isAlpha()">
-<h3>isAlpha</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isAlpha</span>()</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>true if this is an Alpha dragon</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getStar()">
-<h3>getStar</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getStar</span>()</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the star level</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="isTitanWing()">
-<h3>isTitanWing</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isTitanWing</span>()</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>true if this dragon has the 3-star Titan Wing form</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="starUp()">
-<h3>starUp</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">starUp</span>()</div>
-<div class="block">Raises the star level by one (dupe fusion).</div>
-<dl class="notes">
-<dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if already at the maximum star level</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getIv(httyd.model.dragon.Stat)">
-<h3>getIv</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getIv</span><wbr><span class="parameters">(<a href="Stat.html" title="enum class in httyd.model.dragon">Stat</a>&nbsp;stat)</span></div>
-<div class="block">Returns the stat deviation of the roll.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>stat</code> - the stat</dd>
-<dt>Returns:</dt>
-<dd>the deviation from -3 to +4</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getGrade()">
-<h3>getGrade</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Grade.html" title="enum class in httyd.model.dragon">Grade</a></span>&nbsp;<span class="element-name">getGrade</span>()</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the grade derived from the four deviations</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="getStat(httyd.model.dragon.Stat)">
 <h3>getStat</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getStat</span><wbr><span class="parameters">(<a href="Stat.html" title="enum class in httyd.model.dragon">Stat</a>&nbsp;stat)</span></div>
-<div class="block">Returns the final value of a stat shown in the collection (HP before the battle scale).</div>
+<div class="block">Returns the value of a stat (HP before the battle scale).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>stat</code> - the stat</dd>
 <dt>Returns:</dt>
-<dd>the final stat value</dd>
+<dd>the stat value</dd>
 </dl>
 </div>
 </section>
@@ -482,19 +253,7 @@ star level and Alpha flag. It is the persistent part; the temporary battle state
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getShotLimit</span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the number of Signature shots including the 2-star bonus</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getPassiveStrength()">
-<h3>getPassiveStrength</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getPassiveStrength</span>()</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the passive strength factor (1.5 for a Titan Wing)</dd>
+<dd>the number of Signature shots</dd>
 </dl>
 </div>
 </section>
@@ -507,7 +266,24 @@ star level and Alpha flag. It is the persistent part; the temporary battle state
 <div class="block">Serialises this dragon into one line of the save file.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>text such as <code>3,toothless,2,-1,4,0,FIERCE,0,1</code></dd>
+<dd>text such as <code>3,toothless</code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="compareTo(httyd.model.dragon.OwnedDragon)">
+<h3>compareTo</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">compareTo</span><wbr><span class="parameters">(<a href="OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a>&nbsp;other)</span></div>
+<div class="block">Sort order of the collection: the rarest tier first, then by species name, then by id.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Comparable.html#compareTo(T)" title="class or interface in java.lang" class="external-link">compareTo</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Comparable.html" title="class or interface in java.lang" class="external-link">Comparable</a>&lt;<a href="OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a>&gt;</code></dd>
+<dt>Parameters:</dt>
+<dd><code>other</code> - the dragon to compare with</dd>
+<dt>Returns:</dt>
+<dd>negative if this dragon comes first, positive if it comes after</dd>
 </dl>
 </div>
 </section>

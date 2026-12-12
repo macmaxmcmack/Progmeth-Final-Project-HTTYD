@@ -85,10 +85,9 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">SoundPlayer</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Plays the sound effects and the background music. All sounds are synthesised in memory
-(simple chiptune tones), so no audio files are needed. If a file <code>/sounds/&lt;name&gt;.wav</code>
-exists in the resources it is used instead. If the computer has no sound device the game
-simply stays silent.</div>
+<div class="block">Plays the sound effects and the background music from the WAV files in
+<code>src/main/resources/sounds/</code>. If a file is missing or the computer has no sound device,
+the game simply stays silent.</div>
 </div>
 </section>
 <section class="summary">
@@ -120,7 +119,7 @@ simply stays silent.</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">SoundPlayer</a>()</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates the player and prepares all sounds.</div>
+<div class="block">Creates the player and loads all sounds.</div>
 </div>
 </div>
 </section>
@@ -181,7 +180,7 @@ simply stays silent.</div>
 <h3>SoundPlayer</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">SoundPlayer</span>()</div>
-<div class="block">Creates the player and prepares all sounds.</div>
+<div class="block">Creates the player and loads all sounds.</div>
 </div>
 </section>
 </li>

@@ -58,7 +58,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(java.lang.String,java.lang.String,double,httyd.model.dragon.Stat)" tabindex="0">DebuffImmunity(String, String, double, Stat)</a></li>
+<li><a href="#%3Cinit%3E(java.lang.String,java.lang.String,httyd.model.dragon.Stat)" tabindex="0">DebuffImmunity(String, String, Stat)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -104,9 +104,8 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,java.lang.String,double,httyd.model.dragon.Stat)" class="member-name-link">DebuffImmunity</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;n,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,java.lang.String,httyd.model.dragon.Stat)" class="member-name-link">DebuffImmunity</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;n,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;d,
- double&nbsp;s,
  <a href="../dragon/Stat.html" title="enum class in httyd.model.dragon">Stat</a>&nbsp;stat)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 </div>
@@ -131,13 +130,10 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-httyd.model.skill.AbstractPassive">Methods inherited from class&nbsp;<a href="AbstractPassive.html#method-summary" title="class in httyd.model.skill">AbstractPassive</a></h3>
-<code><a href="AbstractPassive.html#getDescription()" title="getDescription()">getDescription</a>, <a href="AbstractPassive.html#getName()" title="getName()">getName</a>, <a href="AbstractPassive.html#getStrength()" title="getStrength()">getStrength</a></code></div>
+<code><a href="AbstractPassive.html#attacksIgnoreDodge()" title="attacksIgnoreDodge()">attacksIgnoreDodge</a>, <a href="AbstractPassive.html#critChanceBonus(httyd.model.skill.MoveKind)" title="critChanceBonus(MoveKind)">critChanceBonus</a>, <a href="AbstractPassive.html#dodgeBonus(httyd.battle.Combatant)" title="dodgeBonus(Combatant)">dodgeBonus</a>, <a href="AbstractPassive.html#extraEffects(httyd.model.skill.MoveKind)" title="extraEffects(MoveKind)">extraEffects</a>, <a href="AbstractPassive.html#flatStatBonus(httyd.battle.Combatant,httyd.battle.Combatant,httyd.model.dragon.Stat)" title="flatStatBonus(Combatant, Combatant, Stat)">flatStatBonus</a>, <a href="AbstractPassive.html#getDescription()" title="getDescription()">getDescription</a>, <a href="AbstractPassive.html#getName()" title="getName()">getName</a>, <a href="AbstractPassive.html#incomingDamageMultiplier(httyd.model.skill.MoveKind,boolean)" title="incomingDamageMultiplier(MoveKind, boolean)">incomingDamageMultiplier</a>, <a href="AbstractPassive.html#onAttacked(httyd.battle.Combatant,httyd.battle.Combatant,int,httyd.model.skill.MoveKind,httyd.battle.BattleLog)" title="onAttacked(Combatant, Combatant, int, MoveKind, BattleLog)">onAttacked</a>, <a href="AbstractPassive.html#onMoveUsed(httyd.battle.Combatant,httyd.model.skill.MoveKind,httyd.battle.BattleLog)" title="onMoveUsed(Combatant, MoveKind, BattleLog)">onMoveUsed</a>, <a href="AbstractPassive.html#onSwitchIn(httyd.battle.Combatant,httyd.battle.BattleLog)" title="onSwitchIn(Combatant, BattleLog)">onSwitchIn</a>, <a href="AbstractPassive.html#onTurnStart(httyd.battle.Combatant,httyd.battle.BattleLog)" title="onTurnStart(Combatant, BattleLog)">onTurnStart</a>, <a href="AbstractPassive.html#outgoingDamageMultiplier(httyd.model.skill.MoveKind)" title="outgoingDamageMultiplier(MoveKind)">outgoingDamageMultiplier</a>, <a href="AbstractPassive.html#preventFaint(httyd.battle.Combatant)" title="preventFaint(Combatant)">preventFaint</a>, <a href="AbstractPassive.html#statMultiplierOnOpponent(httyd.model.dragon.Stat)" title="statMultiplierOnOpponent(Stat)">statMultiplierOnOpponent</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#method-summary" title="class or interface in java.lang" class="external-link">Object</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
-<div class="inherited-list">
-<h3 id="methods-inherited-from-class-httyd.model.skill.PassiveSkill">Methods inherited from interface&nbsp;<a href="PassiveSkill.html#method-summary" title="interface in httyd.model.skill">PassiveSkill</a></h3>
-<code><a href="PassiveSkill.html#attacksIgnoreDodge()" title="attacksIgnoreDodge()">attacksIgnoreDodge</a>, <a href="PassiveSkill.html#critChanceBonus(httyd.model.skill.MoveKind)" title="critChanceBonus(MoveKind)">critChanceBonus</a>, <a href="PassiveSkill.html#dodgeBonus(httyd.battle.Combatant)" title="dodgeBonus(Combatant)">dodgeBonus</a>, <a href="PassiveSkill.html#extraEffects(httyd.model.skill.MoveKind)" title="extraEffects(MoveKind)">extraEffects</a>, <a href="PassiveSkill.html#flatStatBonus(httyd.battle.Combatant,httyd.battle.Combatant,httyd.model.dragon.Stat)" title="flatStatBonus(Combatant, Combatant, Stat)">flatStatBonus</a>, <a href="PassiveSkill.html#incomingDamageMultiplier(httyd.model.skill.MoveKind,boolean)" title="incomingDamageMultiplier(MoveKind, boolean)">incomingDamageMultiplier</a>, <a href="PassiveSkill.html#onAttacked(httyd.battle.Combatant,httyd.battle.Combatant,int,httyd.model.skill.MoveKind,httyd.battle.BattleLog)" title="onAttacked(Combatant, Combatant, int, MoveKind, BattleLog)">onAttacked</a>, <a href="PassiveSkill.html#onMoveUsed(httyd.battle.Combatant,httyd.model.skill.MoveKind,httyd.battle.BattleLog)" title="onMoveUsed(Combatant, MoveKind, BattleLog)">onMoveUsed</a>, <a href="PassiveSkill.html#onSwitchIn(httyd.battle.Combatant,httyd.battle.BattleLog)" title="onSwitchIn(Combatant, BattleLog)">onSwitchIn</a>, <a href="PassiveSkill.html#onTurnStart(httyd.battle.Combatant,httyd.battle.BattleLog)" title="onTurnStart(Combatant, BattleLog)">onTurnStart</a>, <a href="PassiveSkill.html#outgoingDamageMultiplier(httyd.model.skill.MoveKind)" title="outgoingDamageMultiplier(MoveKind)">outgoingDamageMultiplier</a>, <a href="PassiveSkill.html#preventFaint(httyd.battle.Combatant)" title="preventFaint(Combatant)">preventFaint</a>, <a href="PassiveSkill.html#statMultiplierOnOpponent(httyd.model.dragon.Stat)" title="statMultiplierOnOpponent(Stat)">statMultiplierOnOpponent</a></code></div>
 </section>
 </li>
 </ul>
@@ -150,12 +146,11 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(java.lang.String,java.lang.String,double,httyd.model.dragon.Stat)">
+<section class="detail" id="&lt;init&gt;(java.lang.String,java.lang.String,httyd.model.dragon.Stat)">
 <h3>DebuffImmunity</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">DebuffImmunity</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;n,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;d,
- double&nbsp;s,
  <a href="../dragon/Stat.html" title="enum class in httyd.model.dragon">Stat</a>&nbsp;stat)</span></div>
 </div>
 </section>
@@ -174,6 +169,10 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">immuneToDebuff</span><wbr><span class="parameters">(<a href="../dragon/Stat.html" title="enum class in httyd.model.dragon">Stat</a>&nbsp;other)</span></div>
 <dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="PassiveSkill.html#immuneToDebuff(httyd.model.dragon.Stat)">immuneToDebuff</a></code>&nbsp;in interface&nbsp;<code><a href="PassiveSkill.html" title="interface in httyd.model.skill">PassiveSkill</a></code></dd>
+<dt>Overrides:</dt>
+<dd><code><a href="AbstractPassive.html#immuneToDebuff(httyd.model.dragon.Stat)">immuneToDebuff</a></code>&nbsp;in class&nbsp;<code><a href="AbstractPassive.html" title="class in httyd.model.skill">AbstractPassive</a></code></dd>
 <dt>Parameters:</dt>
 <dd><code>other</code> - the stat that would be reduced</dd>
 <dt>Returns:</dt>

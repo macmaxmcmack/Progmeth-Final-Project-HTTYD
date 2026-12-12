@@ -2,7 +2,7 @@
 
 Generated from `src/main/resources/data/dragons.csv` by `docs/tools/make_dragon_reference.py`. Edit the CSV, not this page.
 
-28 dragons. Tiers: S (rarest), A, B, C (most common). Shots = how many Signature moves a dragon can fire before it must rest. Stats are the base values from the CSV (in battle, HP is multiplied by 3 and each dragon also gets random IVs and a Nature). The code in backticks is the move-effect spec read by the game.
+28 dragons. Tiers: S (rarest), A, B, C (most common). Shots = how many Signature moves a dragon can fire before it must rest. Stats are the base values from the CSV (in battle, HP is multiplied by 3). The code in backticks is the move-effect spec read by the game.
 
 ## Overview
 

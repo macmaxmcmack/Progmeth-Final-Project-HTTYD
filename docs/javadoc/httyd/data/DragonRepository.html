@@ -57,7 +57,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#loadDefault()" tabindex="0">loadDefault()</a></li>
-<li><a href="#load(java.io.BufferedReader)" tabindex="0">load(BufferedReader)</a></li>
+<li><a href="#load(java.util.Scanner)" tabindex="0">load(Scanner)</a></li>
 <li><a href="#all()" tabindex="0">all()</a></li>
 <li><a href="#size()" tabindex="0">size()</a></li>
 <li><a href="#byId(java.lang.String)" tabindex="0">byId(String)</a></li>
@@ -108,9 +108,9 @@ Reading from the classpath (not from a file path) is what lets the exported jar 
 <div class="block">Finds a species by id.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="DragonRepository.html" title="class in httyd.data">DragonRepository</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#load(java.io.BufferedReader)" class="member-name-link">load</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/BufferedReader.html" title="class or interface in java.io" class="external-link">BufferedReader</a>&nbsp;reader)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#load(java.util.Scanner)" class="member-name-link">load</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html" title="class or interface in java.util" class="external-link">Scanner</a>&nbsp;scanner)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Loads a database from any reader (used by tests).</div>
+<div class="block">Loads a database from any text source (used by tests).</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="DragonRepository.html" title="class in httyd.data">DragonRepository</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loadDefault()" class="member-name-link">loadDefault</a>()</code></div>
@@ -153,19 +153,17 @@ Reading from the classpath (not from a file path) is what lets the exported jar 
 </section>
 </li>
 <li>
-<section class="detail" id="load(java.io.BufferedReader)">
+<section class="detail" id="load(java.util.Scanner)">
 <h3>load</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DragonRepository.html" title="class in httyd.data">DragonRepository</a></span>&nbsp;<span class="element-name">load</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/BufferedReader.html" title="class or interface in java.io" class="external-link">BufferedReader</a>&nbsp;reader)</span>
-                             throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
-<div class="block">Loads a database from any reader (used by tests).</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DragonRepository.html" title="class in httyd.data">DragonRepository</a></span>&nbsp;<span class="element-name">load</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html" title="class or interface in java.util" class="external-link">Scanner</a>&nbsp;scanner)</span></div>
+<div class="block">Loads a database from any text source (used by tests).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>reader</code> - the CSV text with a header line, columns separated by <code>|</code></dd>
+<dd><code>scanner</code> - the CSV text with a header line, columns separated by <code>|</code></dd>
 <dt>Returns:</dt>
 <dd>the repository</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - if reading fails</dd>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if a line is malformed</dd>
 </dl>
 </div>

@@ -62,10 +62,8 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#odds()" tabindex="0">odds()</a></li>
 <li><a href="#pickSpecies(int)" tabindex="0">pickSpecies(int)</a></li>
 <li><a href="#rollDragon(int)" tabindex="0">rollDragon(int)</a></li>
-<li><a href="#rollDragon(int,httyd.model.dragon.DragonSpecies)" tabindex="0">rollDragon(int, DragonSpecies)</a></li>
 </ol>
 </li>
 </ol>
@@ -83,8 +81,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">GachaService</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">The dragon egg: rolls a species by rarity, then the stat deviations (IV), a nature and the
-chance of an Alpha dragon.</div>
+<div class="block">The dragon egg: rolls a species by rarity.</div>
 </div>
 </section>
 <section class="summary">
@@ -114,26 +111,15 @@ chance of an Alpha dragon.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#odds()" class="member-name-link">odds</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pickSpecies(int)" class="member-name-link">pickSpecies</a><wbr>(int&nbsp;rarityPercent)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Gives the chance of every species in a normal egg.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pickSpecies(int)" class="member-name-link">pickSpecies</a><wbr>(int&nbsp;rarityPercent)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Picks a species.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/dragon/OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rollDragon(int)" class="member-name-link">rollDragon</a><wbr>(int&nbsp;id)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Rolls a whole dragon from an egg.</div>
-</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/dragon/OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rollDragon(int,httyd.model.dragon.DragonSpecies)" class="member-name-link">rollDragon</a><wbr>(int&nbsp;id,
- <a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>&nbsp;species)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rollDragon(int)" class="member-name-link">rollDragon</a><wbr>(int&nbsp;id)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Rolls the variation (IV, nature, Alpha) for a chosen species.</div>
+<div class="block">Hatches a dragon from an egg.</div>
 </div>
 </div>
 </div>
@@ -175,20 +161,6 @@ chance of an Alpha dragon.</div>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="odds()">
-<h3>odds</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&gt;</span>&nbsp;<span class="element-name">odds</span>()</div>
-<div class="block">Gives the chance of every species in a normal egg. These are the same numbers that
-<a href="#pickSpecies(int)"><code>pickSpecies(int)</code></a> uses, so what the player reads is what the egg does.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the chance of each species as a fraction (all values add up to 1), in repository order</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="pickSpecies(int)">
 <h3>pickSpecies</h3>
 <div class="horizontal-scroll">
@@ -208,29 +180,12 @@ chance of an Alpha dragon.</div>
 <h3>rollDragon</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/dragon/OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a></span>&nbsp;<span class="element-name">rollDragon</span><wbr><span class="parameters">(int&nbsp;id)</span></div>
-<div class="block">Rolls a whole dragon from an egg.</div>
+<div class="block">Hatches a dragon from an egg.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>id</code> - the id for the new dragon</dd>
 <dt>Returns:</dt>
-<dd>the new dragon at 1 star</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="rollDragon(int,httyd.model.dragon.DragonSpecies)">
-<h3>rollDragon</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/dragon/OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a></span>&nbsp;<span class="element-name">rollDragon</span><wbr><span class="parameters">(int&nbsp;id,
- <a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>&nbsp;species)</span></div>
-<div class="block">Rolls the variation (IV, nature, Alpha) for a chosen species.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>id</code> - the id for the new dragon</dd>
-<dd><code>species</code> - the species</dd>
-<dt>Returns:</dt>
-<dd>the new dragon at 1 star</dd>
+<dd>the new dragon</dd>
 </dl>
 </div>
 </section>

@@ -11,70 +11,53 @@ Run `java -jar httyd-battle.jar` (JDK 21 or newer). The main menu appears. The g
 |---|---|
 | Battle a Bot | Choose a team, choose battlefields, then fight |
 | Hatch a Dragon Egg | Spend 50 coins on a random new dragon |
-| Dragon Collection | View your dragons and fuse duplicates for stars |
-| Top Up Coins | Free demo shop: get coins instantly, no real money |
+| Dragon Collection | View your dragons, their stats, moves and passive skill |
 | How to Play | In-game summary of the rules |
 | Sound: On / Off | Toggle sound |
 | Quit | Close the game |
 
 ## 2. Hatching eggs
 
-Press "Open Egg". The egg shakes and cracks. Each dragon gets a random:
+Press **Open Egg (50)** for one egg, or **Open 5 Eggs (250)** for five. The egg shakes, cracks and reveals a dragon.
+The species is random by tier:
 
-- **Species**, by tier (C 45% / B 30% / A 18% / S 7%)
-- **IV** for HP, Attack, Defense and Speed (-3 to +4 each), which gives a **grade**: B (Common), A (Good) or SSS (Perfect)
-- **Nature**, for example Fierce (+Atk / -Def)
-- A 5% chance to be an **Alpha** (+5 to every stat)
-
-![Egg opened](screenshots/04_egg_revealed.png)
-
-If you cannot afford an egg, the button changes to "Not enough coins - Top Up" and takes you to the shop.
-
-## 3. Top Up Coins
-
-Open **Top Up Coins** from the main menu. Four packs are shown:
-
-| Pack | Coins |
+| Tier | Chance |
 |---|---|
-| Coin Pouch | +100 |
-| Coin Bag | +500 |
-| Treasure Chest | +1,000 |
-| Dragon Hoard | +5,000 |
+| C (most common) | 45% |
+| B | 30% |
+| A | 18% |
+| S (rarest) | 7% |
 
-Press **GET FREE** on a pack and the coins are added to your balance straight away (the counter animates up and a
-"+N" appears). You can press as often as you like. This is a demo shop, so **no real money is charged or needed**.
-The balance stops at 999,999 coins.
+Every dragon of a species has the same stats. Coins come from battles: a win pays 60, a draw 25 and a loss 20.
 
-![Top up screen](screenshots/10c_topup_claimed.png)
+![Egg screen](screenshots/02_egg.png)
 
-## 4. Collection and fusion
+## 3. Dragon collection
 
-Click a dragon to see its stats, moves and passive. If you own **two or more of the same species**, the
-"Fuse with a duplicate" button becomes available: pick the dragon to sacrifice (it is removed) and the main
-dragon gains +1 star.
+Your dragons are listed rarest first (S, A, B, C), then by name. Click one to see its class, tier,
+HP / Attack / Defense / Speed, its three moves and its passive skill.
 
-- 2 stars: HP +5% and +1 shot for the signature move
-- 3 stars: **Titan Wing**, the passive becomes 50% stronger
+![Collection](screenshots/03_collection.png)
 
-![Fusion mode](screenshots/05b_fusion_mode.png)
-
-## 5. Preparing a battle
+## 4. Preparing a battle
 
 1. **Pick 3 dragons** (click the cards). Dragon 1 fights first; use Up / Down to reorder.
 2. **Trainer items**, up to 2: Fresh Arctic Char (heals), Monstrous Fire Gel (reloads shots), Dragon Root Extract (+Atk),
    Gronckle Iron Dust (+Def), Dragon Nip (cleanses status effects).
 3. **Bot difficulty**: Easy / Normal / Hard. Harder bots field rarer dragons and play smarter.
 4. **Choose 2 battlefields** out of 7. The bot picks 1, and the game draws 1 of the 3 as the real battlefield.
+   A battlefield makes some dragon classes stronger and others weaker.
 
-![Team selection](screenshots/07_team_chosen.png)
-![Field selection](screenshots/09_fields_chosen.png)
+![Team selection](screenshots/04_team.png)
+![Field selection](screenshots/05_fields.png)
 
-## 6. The battle screen
+## 5. The battle screen
 
-![Battle](screenshots/12_battle_choose.png)
+![Battle](screenshots/06_battle.png)
 
-- The top-left box is the bot and the bottom-right box is you. Each shows HP, shots, ultimate charge and status effects (burn, poison, buffs, debuffs).
-- The clock in the top-right corner gives **60 seconds per turn** and **4 minutes per match**. Running out of time loses the match (the clock pauses during animations).
+- The top-left box is the bot and the bottom-right box is you. Each shows HP, shots, ultimate charge and status
+  effects (burn, poison, buffs, debuffs).
+- You and the bot take turns. There is no time limit.
 
 | Button | Effect |
 |---|---|
@@ -86,27 +69,29 @@ dragon gains +1 star.
 | Forfeit | Lose immediately |
 
 When a dragon faints, pick the next one. "Skip >>" skips animations, and clicking the message box advances the text.
+At the end you can press **Play Again** or **Main Menu**. Progress is saved automatically.
 
-![Result](screenshots/15_battle_result.png)
-
-**Rewards:** win 60 coins, draw 25, loss 20. Progress is saved automatically.
-
-## 7. Rules and formulas
+## 6. Rules and formulas
 
 - Damage = Atk x 100 / (100 + Def) x move power x type multiplier (x1.25 / x0.8) x critical (x1.5)
+- In battle a dragon's HP is its base HP x 3
 - Dodge chance = Speed difference / 4 percent (max 25%, 40% including bonuses)
 - The faster dragon acts first
+- Burn and poison take 5-8% of max HP per turn for 2 turns
 - If the match is still going after 140 actions, the side with more HP remaining wins
+- If both last dragons faint at the same time, the match is a draw
 
 ### Type chart
 
 Strike > Boulder, Tidal | Boulder > Sharp, Mystery | Sharp > Stoker, Strike | Stoker > Tracker, Mystery |
 Tracker > Boulder, Strike | Tidal > Stoker, Tracker | Mystery > Sharp, Tidal
 
-## 8. Troubleshooting
+The list of all 28 dragons is in [dragons-reference.md](dragons-reference.md).
+
+## 7. Troubleshooting
 
 | Problem | Fix |
 |---|---|
 | `UnsupportedClassVersionError` | Your JDK is older than 21. Install JDK 21 or newer |
-| No sound | The machine has no audio device. The game still works |
+| No sound | The machine has no audio device, or sound is switched off in the menu. The game still works |
 | Want to start over | Close the game and delete `~/.httyd-battle/save.txt` |

@@ -57,7 +57,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(httyd.model.player.Player,httyd.model.player.BotPlayer,httyd.model.field.BattlefieldType,java.util.Random,httyd.battle.TimeSource)" tabindex="0">BattleSession(Player, BotPlayer, BattlefieldType, Random, TimeSource)</a></li>
+<li><a href="#%3Cinit%3E(httyd.model.player.Player,httyd.model.player.BotPlayer,httyd.model.field.BattlefieldType,java.util.Random)" tabindex="0">BattleSession(Player, BotPlayer, BattlefieldType, Random)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -100,11 +100,10 @@ asks the session to play the bot's moves one at a time, so it can show each step
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(httyd.model.player.Player,httyd.model.player.BotPlayer,httyd.model.field.BattlefieldType,java.util.Random,httyd.battle.TimeSource)" class="member-name-link">BattleSession</a><wbr>(<a href="../model/player/Player.html" title="class in httyd.model.player">Player</a>&nbsp;player,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(httyd.model.player.Player,httyd.model.player.BotPlayer,httyd.model.field.BattlefieldType,java.util.Random)" class="member-name-link">BattleSession</a><wbr>(<a href="../model/player/Player.html" title="class in httyd.model.player">Player</a>&nbsp;player,
  <a href="../model/player/BotPlayer.html" title="class in httyd.model.player">BotPlayer</a>&nbsp;bot,
  <a href="../model/field/BattlefieldType.html" title="enum class in httyd.model.field">BattlefieldType</a>&nbsp;field,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link">Random</a>&nbsp;random,
- <a href="TimeSource.html" title="interface in httyd.battle">TimeSource</a>&nbsp;time)</code></div>
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link">Random</a>&nbsp;random)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
@@ -132,7 +131,7 @@ asks the session to play the bot's moves one at a time, so it can show each step
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEngine()" class="member-name-link">getEngine</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="BattleEvent.html" title="class in httyd.battle">BattleEvent</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#playerAction(httyd.battle.BattleAction)" class="member-name-link">playerAction</a><wbr>(<a href="BattleAction.html" title="interface in httyd.battle">BattleAction</a>&nbsp;action)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#playerAction(httyd.battle.BattleAction)" class="member-name-link">playerAction</a><wbr>(<a href="BattleAction.html" title="class in httyd.battle">BattleAction</a>&nbsp;action)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Performs the player's action.</div>
 </div>
@@ -165,21 +164,19 @@ asks the session to play the bot's moves one at a time, so it can show each step
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(httyd.model.player.Player,httyd.model.player.BotPlayer,httyd.model.field.BattlefieldType,java.util.Random,httyd.battle.TimeSource)">
+<section class="detail" id="&lt;init&gt;(httyd.model.player.Player,httyd.model.player.BotPlayer,httyd.model.field.BattlefieldType,java.util.Random)">
 <h3>BattleSession</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">BattleSession</span><wbr><span class="parameters">(<a href="../model/player/Player.html" title="class in httyd.model.player">Player</a>&nbsp;player,
  <a href="../model/player/BotPlayer.html" title="class in httyd.model.player">BotPlayer</a>&nbsp;bot,
  <a href="../model/field/BattlefieldType.html" title="enum class in httyd.model.field">BattlefieldType</a>&nbsp;field,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link">Random</a>&nbsp;random,
- <a href="TimeSource.html" title="interface in httyd.battle">TimeSource</a>&nbsp;time)</span></div>
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link">Random</a>&nbsp;random)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>player</code> - the human player</dd>
 <dd><code>bot</code> - the computer opponent</dd>
 <dd><code>field</code> - the battlefield of the match</dd>
 <dd><code>random</code> - the random source</dd>
-<dd><code>time</code> - the time source</dd>
 </dl>
 </div>
 </section>
@@ -220,7 +217,7 @@ asks the session to play the bot's moves one at a time, so it can show each step
 <section class="detail" id="playerAction(httyd.battle.BattleAction)">
 <h3>playerAction</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="BattleEvent.html" title="class in httyd.battle">BattleEvent</a>&gt;</span>&nbsp;<span class="element-name">playerAction</span><wbr><span class="parameters">(<a href="BattleAction.html" title="interface in httyd.battle">BattleAction</a>&nbsp;action)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="BattleEvent.html" title="class in httyd.battle">BattleEvent</a>&gt;</span>&nbsp;<span class="element-name">playerAction</span><wbr><span class="parameters">(<a href="BattleAction.html" title="class in httyd.battle">BattleAction</a>&nbsp;action)</span></div>
 <div class="block">Performs the player's action.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

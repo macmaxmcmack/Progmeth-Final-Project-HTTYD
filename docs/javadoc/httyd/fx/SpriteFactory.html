@@ -53,11 +53,18 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#W" tabindex="0">W</a></li>
+<li><a href="#H" tabindex="0">H</a></li>
+</ol>
+</li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#dragon(httyd.model.dragon.DragonSpecies,boolean,int)" tabindex="0">dragon(DragonSpecies, boolean, int)</a></li>
-<li><a href="#egg(int,int)" tabindex="0">egg(int, int)</a></li>
+<li><a href="#dragon(httyd.model.dragon.DragonSpecies,int)" tabindex="0">dragon(DragonSpecies, int)</a></li>
+<li><a href="#drawEgg(javafx.scene.canvas.GraphicsContext,double,double,double,int)" tabindex="0">drawEgg(GraphicsContext, double, double, double, int)</a></li>
 </ol>
 </li>
 </ol>
@@ -75,14 +82,34 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">SpriteFactory</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Makes the pixel-art pictures of the dragons. Every species gets its own look from a small
-recipe (colour, size, wings, horns, markings) that depends on its class and id, so the 28
-dragons are different without any image files. These are placeholders: to use real pictures
-just put <code>/sprites/&lt;species id&gt;.png</code> in the resources and it will be loaded instead.</div>
+<div class="block">Loads the dragon pictures from <code>src/main/resources/sprites/&lt;species id&gt;.png</code> and draws the
+dragon egg. Every picture faces right; <a href="Draw.html#image(javafx.scene.canvas.GraphicsContext,javafx.scene.image.Image,double,double,boolean)"><code>Draw.image(GraphicsContext, Image, double, double, boolean)</code></a> can mirror it.</div>
 </div>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#H" class="member-name-link">H</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Height of a sprite at scale 1.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#W" class="member-name-link">W</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Width of a sprite at scale 1.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
@@ -95,17 +122,19 @@ just put <code>/sprites/&lt;species id&gt;.png</code> in the resources and it wi
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static javafx.scene.image.Image</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#dragon(httyd.model.dragon.DragonSpecies,boolean,int)" class="member-name-link">dragon</a><wbr>(<a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>&nbsp;species,
- boolean&nbsp;faceRight,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#dragon(httyd.model.dragon.DragonSpecies,int)" class="member-name-link">dragon</a><wbr>(<a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>&nbsp;species,
  int&nbsp;scale)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Returns the picture of a dragon facing left or right.</div>
+<div class="block">Returns the picture of a dragon, facing right.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static javafx.scene.image.Image</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#egg(int,int)" class="member-name-link">egg</a><wbr>(int&nbsp;scale,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#drawEgg(javafx.scene.canvas.GraphicsContext,double,double,double,int)" class="member-name-link">drawEgg</a><wbr>(javafx.scene.canvas.GraphicsContext&nbsp;g,
+ double&nbsp;x,
+ double&nbsp;y,
+ double&nbsp;scale,
  int&nbsp;crack)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Returns the picture of a dragon egg.</div>
+<div class="block">Draws a dragon egg.</div>
 </div>
 </div>
 </div>
@@ -119,43 +148,89 @@ just put <code>/sprites/&lt;species id&gt;.png</code> in the resources and it wi
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="W">
+<h3>W</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">W</span></div>
+<div class="block">Width of a sprite at scale 1.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.fx.SpriteFactory.W">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="H">
+<h3>H</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">H</span></div>
+<div class="block">Height of a sprite at scale 1.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.fx.SpriteFactory.H">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ============ METHOD DETAIL ========== -->
 <li>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="dragon(httyd.model.dragon.DragonSpecies,boolean,int)">
+<section class="detail" id="dragon(httyd.model.dragon.DragonSpecies,int)">
 <h3>dragon</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">javafx.scene.image.Image</span>&nbsp;<span class="element-name">dragon</span><wbr><span class="parameters">(<a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>&nbsp;species,
- boolean&nbsp;faceRight,
  int&nbsp;scale)</span></div>
-<div class="block">Returns the picture of a dragon facing left or right.</div>
+<div class="block">Returns the picture of a dragon, facing right.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>species</code> - the species</dd>
-<dd><code>faceRight</code> - true if the dragon looks to the right</dd>
-<dd><code>scale</code> - pixel scale factor</dd>
+<dd><code>scale</code> - size factor: the picture is <code>48 * scale</code> by <code>36 * scale</code> pixels</dd>
 <dt>Returns:</dt>
 <dd>the picture</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if the picture file is missing</dd>
 </dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="egg(int,int)">
-<h3>egg</h3>
+<section class="detail" id="drawEgg(javafx.scene.canvas.GraphicsContext,double,double,double,int)">
+<h3>drawEgg</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">javafx.scene.image.Image</span>&nbsp;<span class="element-name">egg</span><wbr><span class="parameters">(int&nbsp;scale,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">drawEgg</span><wbr><span class="parameters">(javafx.scene.canvas.GraphicsContext&nbsp;g,
+ double&nbsp;x,
+ double&nbsp;y,
+ double&nbsp;scale,
  int&nbsp;crack)</span></div>
-<div class="block">Returns the picture of a dragon egg.</div>
+<div class="block">Draws a dragon egg.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>scale</code> - pixel scale factor</dd>
+<dd><code>g</code> - where to draw</dd>
+<dd><code>x</code> - left edge</dd>
+<dd><code>y</code> - top edge</dd>
+<dd><code>scale</code> - size factor: the egg is <code>22 * scale</code> by <code>28 * scale</code> pixels</dd>
 <dd><code>crack</code> - how cracked it is, 0 (whole) to 3 (about to hatch)</dd>
-<dt>Returns:</dt>
-<dd>the picture</dd>
 </dl>
 </div>
 </section>

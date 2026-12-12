@@ -56,15 +56,14 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#wrap(java.lang.String,java.util.function.ToDoubleFunction,double)" tabindex="0">wrap(String, ToDoubleFunction, double)</a></li>
+<li><a href="#wrap(java.lang.String,httyd.fx.TextMeasure,double)" tabindex="0">wrap(String, TextMeasure, double)</a></li>
 <li><a href="#width(javafx.scene.text.Font,java.lang.String)" tabindex="0">width(Font, String)</a></li>
 <li><a href="#wrapped(javafx.scene.canvas.GraphicsContext,java.lang.String,double,double,double,double)" tabindex="0">wrapped(GraphicsContext, String, double, double, double, double)</a></li>
 <li><a href="#centered(javafx.scene.canvas.GraphicsContext,java.lang.String,double,double)" tabindex="0">centered(GraphicsContext, String, double, double)</a></li>
 <li><a href="#shadowed(javafx.scene.canvas.GraphicsContext,java.lang.String,double,double,javafx.scene.paint.Color)" tabindex="0">shadowed(GraphicsContext, String, double, double, Color)</a></li>
-<li><a href="#stars(javafx.scene.canvas.GraphicsContext,double,double,int,double,javafx.scene.paint.Color)" tabindex="0">stars(GraphicsContext, double, double, int, double, Color)</a></li>
 <li><a href="#chip(javafx.scene.canvas.GraphicsContext,java.lang.String,double,double,double,javafx.scene.paint.Color,javafx.scene.paint.Color)" tabindex="0">chip(GraphicsContext, String, double, double, double, Color, Color)</a></li>
 <li><a href="#bar(javafx.scene.canvas.GraphicsContext,double,double,double,double,double,javafx.scene.paint.Color)" tabindex="0">bar(GraphicsContext, double, double, double, double, double, Color)</a></li>
-<li><a href="#coin(javafx.scene.canvas.GraphicsContext,double,double,double)" tabindex="0">coin(GraphicsContext, double, double, double)</a></li>
+<li><a href="#image(javafx.scene.canvas.GraphicsContext,javafx.scene.image.Image,double,double,boolean)" tabindex="0">image(GraphicsContext, Image, double, double, boolean)</a></li>
 </ol>
 </li>
 </ol>
@@ -129,12 +128,13 @@ loadScripts(document, 'script');</script>
 <div class="block">Draws a small label with a coloured background, using the current font.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#coin(javafx.scene.canvas.GraphicsContext,double,double,double)" class="member-name-link">coin</a><wbr>(javafx.scene.canvas.GraphicsContext&nbsp;g,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#image(javafx.scene.canvas.GraphicsContext,javafx.scene.image.Image,double,double,boolean)" class="member-name-link">image</a><wbr>(javafx.scene.canvas.GraphicsContext&nbsp;g,
+ javafx.scene.image.Image&nbsp;image,
  double&nbsp;x,
  double&nbsp;y,
- double&nbsp;size)</code></div>
+ boolean&nbsp;faceRight)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Draws a stack-able gold coin seen from a slight angle.</div>
+<div class="block">Draws a picture, mirrored if it should face left.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#shadowed(javafx.scene.canvas.GraphicsContext,java.lang.String,double,double,javafx.scene.paint.Color)" class="member-name-link">shadowed</a><wbr>(javafx.scene.canvas.GraphicsContext&nbsp;g,
@@ -145,38 +145,27 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Draws text with a hard dark shadow.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#stars(javafx.scene.canvas.GraphicsContext,double,double,int,double,javafx.scene.paint.Color)" class="member-name-link">stars</a><wbr>(javafx.scene.canvas.GraphicsContext&nbsp;g,
- double&nbsp;x,
- double&nbsp;y,
- int&nbsp;count,
- double&nbsp;size,
- javafx.scene.paint.Color&nbsp;color)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Draws a row of 5-point stars.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#width(javafx.scene.text.Font,java.lang.String)" class="member-name-link">width</a><wbr>(javafx.scene.text.Font&nbsp;font,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#width(javafx.scene.text.Font,java.lang.String)" class="member-name-link">width</a><wbr>(javafx.scene.text.Font&nbsp;font,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Measures the width of a string in a font.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#wrap(java.lang.String,java.util.function.ToDoubleFunction,double)" class="member-name-link">wrap</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/ToDoubleFunction.html" title="class or interface in java.util.function" class="external-link">ToDoubleFunction</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;measure,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#wrap(java.lang.String,httyd.fx.TextMeasure,double)" class="member-name-link">wrap</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
+ <a href="TextMeasure.html" title="interface in httyd.fx">TextMeasure</a>&nbsp;measure,
  double&nbsp;width)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Splits text into lines that fit a width, breaking at the allowed line break points
-(spaces and hyphens) and at newline characters.</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Splits text into lines that fit a width, breaking between words and at newline characters.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#wrapped(javafx.scene.canvas.GraphicsContext,java.lang.String,double,double,double,double)" class="member-name-link">wrapped</a><wbr>(javafx.scene.canvas.GraphicsContext&nbsp;g,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#wrapped(javafx.scene.canvas.GraphicsContext,java.lang.String,double,double,double,double)" class="member-name-link">wrapped</a><wbr>(javafx.scene.canvas.GraphicsContext&nbsp;g,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
  double&nbsp;x,
  double&nbsp;y,
  double&nbsp;width,
  double&nbsp;lineHeight)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Draws wrapped text with the current font and fill of the context.</div>
 </div>
 </div>
@@ -197,15 +186,14 @@ loadScripts(document, 'script');</script>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="wrap(java.lang.String,java.util.function.ToDoubleFunction,double)">
+<section class="detail" id="wrap(java.lang.String,httyd.fx.TextMeasure,double)">
 <h3>wrap</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">wrap</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/ToDoubleFunction.html" title="class or interface in java.util.function" class="external-link">ToDoubleFunction</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;measure,
+ <a href="TextMeasure.html" title="interface in httyd.fx">TextMeasure</a>&nbsp;measure,
  double&nbsp;width)</span></div>
-<div class="block">Splits text into lines that fit a width, breaking at the allowed line break points
-(spaces and hyphens) and at newline characters. The measuring function is a parameter so the
-method can be tested without a JavaFX toolkit.</div>
+<div class="block">Splits text into lines that fit a width, breaking between words and at newline characters.
+The measure is a parameter so the method can be tested without a real font.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>text</code> - the text</dd>
@@ -300,29 +288,6 @@ method can be tested without a JavaFX toolkit.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="stars(javafx.scene.canvas.GraphicsContext,double,double,int,double,javafx.scene.paint.Color)">
-<h3>stars</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">stars</span><wbr><span class="parameters">(javafx.scene.canvas.GraphicsContext&nbsp;g,
- double&nbsp;x,
- double&nbsp;y,
- int&nbsp;count,
- double&nbsp;size,
- javafx.scene.paint.Color&nbsp;color)</span></div>
-<div class="block">Draws a row of 5-point stars.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>g</code> - the graphics context</dd>
-<dd><code>x</code> - left edge</dd>
-<dd><code>y</code> - top edge</dd>
-<dd><code>count</code> - the number of stars</dd>
-<dd><code>size</code> - the width of one star</dd>
-<dd><code>color</code> - the colour</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="chip(javafx.scene.canvas.GraphicsContext,java.lang.String,double,double,double,javafx.scene.paint.Color,javafx.scene.paint.Color)">
 <h3>chip</h3>
 <div class="horizontal-scroll">
@@ -375,20 +340,22 @@ method can be tested without a JavaFX toolkit.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="coin(javafx.scene.canvas.GraphicsContext,double,double,double)">
-<h3>coin</h3>
+<section class="detail" id="image(javafx.scene.canvas.GraphicsContext,javafx.scene.image.Image,double,double,boolean)">
+<h3>image</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">coin</span><wbr><span class="parameters">(javafx.scene.canvas.GraphicsContext&nbsp;g,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">image</span><wbr><span class="parameters">(javafx.scene.canvas.GraphicsContext&nbsp;g,
+ javafx.scene.image.Image&nbsp;image,
  double&nbsp;x,
  double&nbsp;y,
- double&nbsp;size)</span></div>
-<div class="block">Draws a stack-able gold coin seen from a slight angle.</div>
+ boolean&nbsp;faceRight)</span></div>
+<div class="block">Draws a picture, mirrored if it should face left. The pictures in the resources all face right.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>g</code> - the graphics context</dd>
+<dd><code>image</code> - the picture</dd>
 <dd><code>x</code> - left edge</dd>
 <dd><code>y</code> - top edge</dd>
-<dd><code>size</code> - the width of the coin</dd>
+<dd><code>faceRight</code> - false to mirror the picture</dd>
 </dl>
 </div>
 </section>
