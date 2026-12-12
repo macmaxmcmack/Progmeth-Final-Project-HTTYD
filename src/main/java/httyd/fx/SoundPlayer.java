@@ -128,18 +128,8 @@ public class SoundPlayer {
         return music;
     }
 
-    /** @param music the new music */
-    public void setMusic(AudioClip music) {
-        this.music = music;
-    }
-
     /** @return the musicPlaying */
     public boolean isMusicPlaying() {
         return musicPlaying;
-    }
-
-    /** @param musicPlaying the new musicPlaying */
-    public void setMusicPlaying(boolean musicPlaying) {
-        this.musicPlaying = musicPlaying;
     }
 }

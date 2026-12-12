@@ -80,7 +80,7 @@ Lists of states that carry no data (`EventType`, `BattleEngine.PHASE_...`, `Soun
 - `player.isBot()`: `Player` returns false and `BotPlayer` overrides it to return true.
 
 ### Access modifiers (2)
-- Every field is `private` and has a getter; every field that is not `final` also has a setter. A `final` field is set once in the constructor, so it has only a getter. Other classes never touch a field directly.
+- Every field is `private` and has a getter. Setters exist only where some code really changes the field from outside (for example `Profile.setCoins`); a `final` field is set once in the constructor and never has one. Other classes never touch a field directly.
 - `protected` constructors in `Item`, `AbstractPassive` and `ScreenPane` can only be called by subclasses. `ScreenPane` keeps its fields `private`; its children use `getWindow()`, `getContext()`, `getContent()` and the `protected header(...)` helper.
 - Package-private: `BotSupport` and `TileScroll` are only used inside their own package.
 - `final` classes that cannot change after creation: `DragonSpecies`, `Move`, `OwnedDragon`.

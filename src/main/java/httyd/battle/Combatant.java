@@ -35,11 +35,6 @@ public class Combatant {
         public int getTurnsLeft() {
             return turnsLeft;
         }
-
-        /** @param turnsLeft the new turnsLeft */
-        public void setTurnsLeft(int turnsLeft) {
-            this.turnsLeft = turnsLeft;
-        }
     }
 
     private final Side side;
@@ -367,26 +362,6 @@ public class Combatant {
             }
         }
         ownTurns++;
-    }
-
-    /** @param currentHp the new currentHp */
-    public void setCurrentHp(int currentHp) {
-        this.currentHp = currentHp;
-    }
-
-    /** @param shots the new shots */
-    public void setShots(int shots) {
-        this.shots = shots;
-    }
-
-    /** @param ultimateCharge the new ultimateCharge */
-    public void setUltimateCharge(int ultimateCharge) {
-        this.ultimateCharge = ultimateCharge;
-    }
-
-    /** @param ownTurns the new ownTurns */
-    public void setOwnTurns(int ownTurns) {
-        this.ownTurns = ownTurns;
     }
 
     /** @return the dots */

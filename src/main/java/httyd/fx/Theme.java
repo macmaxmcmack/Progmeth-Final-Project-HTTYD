@@ -138,9 +138,4 @@ public final class Theme {
     public static boolean isLoaded() {
         return loaded;
     }
-
-    /** @param loaded the new loaded */
-    public static void setLoaded(boolean loaded) {
-        Theme.loaded = loaded;
-    }
 }

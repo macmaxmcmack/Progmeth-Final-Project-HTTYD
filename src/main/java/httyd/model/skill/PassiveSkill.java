@@ -43,7 +43,6 @@ public interface PassiveSkill {
 
     /**
      * @param kind the kind of move hitting the owner
-     * @param crit true if the hit is critical
      * @return damage multiplier for the damage the owner receives
      */
     double incomingDamageMultiplier(MoveKind kind);

@@ -201,9 +201,4 @@ public final class GameWindow {
     public ScreenPane getCurrent() {
         return current;
     }
-
-    /** @param current the new current */
-    public void setCurrent(ScreenPane current) {
-        this.current = current;
-    }
 }

@@ -509,38 +509,8 @@ public class BattleEngine {
         return current;
     }
 
-    /** @param current the new current */
-    public void setCurrent(Side current) {
-        this.current = current;
-    }
-
-    /** @param phase the new phase */
-    public void setPhase(int phase) {
-        this.phase = phase;
-    }
-
-    /** @param outcome the new outcome */
-    public void setOutcome(int outcome) {
-        this.outcome = outcome;
-    }
-
-    /** @param endReason the new endReason */
-    public void setEndReason(int endReason) {
-        this.endReason = endReason;
-    }
-
-    /** @param actionCount the new actionCount */
-    public void setActionCount(int actionCount) {
-        this.actionCount = actionCount;
-    }
-
     /** @return the started */
     public boolean isStarted() {
         return started;
-    }
-
-    /** @param started the new started */
-    public void setStarted(boolean started) {
-        this.started = started;
     }
 }

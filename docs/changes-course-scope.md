@@ -37,7 +37,7 @@ The game was cut down so the team can explain every line, and rewritten to use o
 - Roster cut to 3 classes (Strike, Stoker, Tidal) and 14 dragons; 4 battlefields (Plains + one home field per class).
 - Type chart is now a triangle: Strike > Tidal > Stoker > Strike, advantage x1.5, disadvantage x0.67.
 - Removed from battle: dodge buffs, damage reflection, pierce, forced/bonus crits, sure-hit and multi-hit moves.
-- Every field has a getter, and every non-`final` field a setter.
+- Every field has a getter; setters only where something calls them.
 - Old save files still load; the removed fields are ignored.
 
 ## How to regenerate the docs

@@ -651,19 +651,9 @@ public class BattleScreen extends ScreenPane {
         return setup;
     }
 
-    /** @param setup the new setup */
-    public void setSetup(MatchSetup setup) {
-        this.setup = setup;
-    }
-
     /** @return the session */
     public BattleSession getSession() {
         return session;
-    }
-
-    /** @param session the new session */
-    public void setSession(BattleSession session) {
-        this.session = session;
     }
 
     /** @return the engine */
@@ -671,19 +661,9 @@ public class BattleScreen extends ScreenPane {
         return engine;
     }
 
-    /** @param engine the new engine */
-    public void setEngine(BattleEngine engine) {
-        this.engine = engine;
-    }
-
     /** @return the state */
     public int getState() {
         return state;
-    }
-
-    /** @param state the new state */
-    public void setState(int state) {
-        this.state = state;
     }
 
     /** @return the eventActive */
@@ -691,19 +671,9 @@ public class BattleScreen extends ScreenPane {
         return eventActive;
     }
 
-    /** @param eventActive the new eventActive */
-    public void setEventActive(boolean eventActive) {
-        this.eventActive = eventActive;
-    }
-
     /** @return the holdLeft */
     public double getHoldLeft() {
         return holdLeft;
-    }
-
-    /** @param holdLeft the new holdLeft */
-    public void setHoldLeft(double holdLeft) {
-        this.holdLeft = holdLeft;
     }
 
     /** @return the delayLeft */
@@ -711,19 +681,9 @@ public class BattleScreen extends ScreenPane {
         return delayLeft;
     }
 
-    /** @param delayLeft the new delayLeft */
-    public void setDelayLeft(double delayLeft) {
-        this.delayLeft = delayLeft;
-    }
-
     /** @return the afterDelay */
     public Runnable getAfterDelay() {
         return afterDelay;
-    }
-
-    /** @param afterDelay the new afterDelay */
-    public void setAfterDelay(Runnable afterDelay) {
-        this.afterDelay = afterDelay;
     }
 
     /** @return the fastForward */
@@ -731,19 +691,9 @@ public class BattleScreen extends ScreenPane {
         return fastForward;
     }
 
-    /** @param fastForward the new fastForward */
-    public void setFastForward(boolean fastForward) {
-        this.fastForward = fastForward;
-    }
-
     /** @return the rewarded */
     public boolean isRewarded() {
         return rewarded;
-    }
-
-    /** @param rewarded the new rewarded */
-    public void setRewarded(boolean rewarded) {
-        this.rewarded = rewarded;
     }
 
     /** @return the running */
@@ -751,18 +701,8 @@ public class BattleScreen extends ScreenPane {
         return running;
     }
 
-    /** @param running the new running */
-    public void setRunning(boolean running) {
-        this.running = running;
-    }
-
     /** @return the lastTick */
     public long getLastTick() {
         return lastTick;
-    }
-
-    /** @param lastTick the new lastTick */
-    public void setLastTick(long lastTick) {
-        this.lastTick = lastTick;
     }
 }

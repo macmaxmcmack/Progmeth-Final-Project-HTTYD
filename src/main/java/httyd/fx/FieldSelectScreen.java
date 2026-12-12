@@ -176,11 +176,6 @@ public class FieldSelectScreen extends ScreenPane {
         public boolean isHovered() {
             return hovered;
         }
-
-        /** @param hovered the new hovered */
-        public void setHovered(boolean hovered) {
-            this.hovered = hovered;
-        }
     }
 
     /** Fills the last cell of the grid with a short explanation of how the field is drawn. */
@@ -222,10 +217,5 @@ public class FieldSelectScreen extends ScreenPane {
     /** @return the setup */
     public MatchSetup getSetup() {
         return setup;
-    }
-
-    /** @param setup the new setup */
-    public void setSetup(MatchSetup setup) {
-        this.setup = setup;
     }
 }

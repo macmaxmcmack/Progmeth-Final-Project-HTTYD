@@ -466,11 +466,6 @@ public class Arena extends Canvas {
         return engine;
     }
 
-    /** @param engine the new engine */
-    public void setEngine(BattleEngine engine) {
-        this.engine = engine;
-    }
-
     /** @return the field */
     public BattlefieldType getField() {
         return field;
@@ -536,18 +531,8 @@ public class Arena extends Canvas {
         return bannerColor;
     }
 
-    /** @param bannerColor the new bannerColor */
-    public void setBannerColor(Color bannerColor) {
-        this.bannerColor = bannerColor;
-    }
-
     /** @return the bannerAge */
     public double getBannerAge() {
         return bannerAge;
-    }
-
-    /** @param bannerAge the new bannerAge */
-    public void setBannerAge(double bannerAge) {
-        this.bannerAge = bannerAge;
     }
 }

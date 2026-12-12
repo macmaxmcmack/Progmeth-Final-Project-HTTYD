@@ -99,11 +99,6 @@ public final class Passives {
         public int getTotal() {
             return total;
         }
-
-        /** @param total the new total */
-        public void setTotal(int total) {
-            this.total = total;
-        }
     }
 
     /** Reduces all damage the owner receives. */
@@ -308,11 +303,6 @@ public final class Passives {
         /** @return the used */
         public boolean isUsed() {
             return used;
-        }
-
-        /** @param used the new used */
-        public void setUsed(boolean used) {
-            this.used = used;
         }
     }
 

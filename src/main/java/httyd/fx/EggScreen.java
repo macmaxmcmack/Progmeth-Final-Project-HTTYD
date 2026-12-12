@@ -311,19 +311,9 @@ public class EggScreen extends ScreenPane {
         return phase;
     }
 
-    /** @param phase the new phase */
-    public void setPhase(int phase) {
-        this.phase = phase;
-    }
-
     /** @return the phaseStart */
     public long getPhaseStart() {
         return phaseStart;
-    }
-
-    /** @param phaseStart the new phaseStart */
-    public void setPhaseStart(long phaseStart) {
-        this.phaseStart = phaseStart;
     }
 
     /** @return the lastCrack */
@@ -331,19 +321,9 @@ public class EggScreen extends ScreenPane {
         return lastCrack;
     }
 
-    /** @param lastCrack the new lastCrack */
-    public void setLastCrack(int lastCrack) {
-        this.lastCrack = lastCrack;
-    }
-
     /** @return the hatched */
     public List<OwnedDragon> getHatched() {
         return hatched;
-    }
-
-    /** @param hatched the new hatched */
-    public void setHatched(List<OwnedDragon> hatched) {
-        this.hatched = hatched;
     }
 
     /** @return the newSpecies */
@@ -351,18 +331,8 @@ public class EggScreen extends ScreenPane {
         return newSpecies;
     }
 
-    /** @param newSpecies the new newSpecies */
-    public void setNewSpecies(List<DragonSpecies> newSpecies) {
-        this.newSpecies = newSpecies;
-    }
-
     /** @return the selectedIndex */
     public int getSelectedIndex() {
         return selectedIndex;
-    }
-
-    /** @param selectedIndex the new selectedIndex */
-    public void setSelectedIndex(int selectedIndex) {
-        this.selectedIndex = selectedIndex;
     }
 }

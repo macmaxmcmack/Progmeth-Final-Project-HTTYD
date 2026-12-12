@@ -374,9 +374,4 @@ public class TeamSelectScreen extends ScreenPane {
     public Difficulty getDifficulty() {
         return difficulty;
     }
-
-    /** @param difficulty the new difficulty */
-    public void setDifficulty(Difficulty difficulty) {
-        this.difficulty = difficulty;
-    }
 }

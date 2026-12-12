@@ -180,9 +180,4 @@ public final class MenuScreen extends ScreenPane {
     public DragonSpecies[] getShowcase() {
         return showcase;
     }
-
-    /** @param showcase the new showcase */
-    public void setShowcase(DragonSpecies[] showcase) {
-        this.showcase = showcase;
-    }
 }

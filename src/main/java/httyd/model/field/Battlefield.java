@@ -91,14 +91,4 @@ public class Battlefield {
         pool.add(botPick);
         return pool.get(random.nextInt(pool.size()));
     }
-
-    /** @param currentField the new currentField */
-    public void setCurrentField(BattlefieldType currentField) {
-        this.currentField = currentField;
-    }
-
-    /** @param overrideTurnsLeft the new overrideTurnsLeft */
-    public void setOverrideTurnsLeft(int overrideTurnsLeft) {
-        this.overrideTurnsLeft = overrideTurnsLeft;
-    }
 }

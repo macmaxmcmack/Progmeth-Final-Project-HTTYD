@@ -101,13 +101,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#getRandom()" tabindex="0">getRandom()</a></li>
 <li><a href="#getPendingReplacement()" tabindex="0">getPendingReplacement()</a></li>
 <li><a href="#getCurrent()" tabindex="0">getCurrent()</a></li>
-<li><a href="#setCurrent(httyd.battle.Side)" tabindex="0">setCurrent(Side)</a></li>
-<li><a href="#setPhase(int)" tabindex="0">setPhase(int)</a></li>
-<li><a href="#setOutcome(int)" tabindex="0">setOutcome(int)</a></li>
-<li><a href="#setEndReason(int)" tabindex="0">setEndReason(int)</a></li>
-<li><a href="#setActionCount(int)" tabindex="0">setActionCount(int)</a></li>
 <li><a href="#isStarted()" tabindex="0">isStarted()</a></li>
-<li><a href="#setStarted(boolean)" tabindex="0">setStarted(boolean)</a></li>
 </ol>
 </li>
 </ol>
@@ -304,24 +298,6 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#remaining(httyd.battle.Side)" class="member-name-link">remaining</a><wbr>(<a href="Side.html" title="class in httyd.battle">Side</a>&nbsp;side)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setActionCount(int)" class="member-name-link">setActionCount</a><wbr>(int&nbsp;actionCount)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCurrent(httyd.battle.Side)" class="member-name-link">setCurrent</a><wbr>(<a href="Side.html" title="class in httyd.battle">Side</a>&nbsp;current)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setEndReason(int)" class="member-name-link">setEndReason</a><wbr>(int&nbsp;endReason)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setOutcome(int)" class="member-name-link">setOutcome</a><wbr>(int&nbsp;outcome)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPhase(int)" class="member-name-link">setPhase</a><wbr>(int&nbsp;phase)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setStarted(boolean)" class="member-name-link">setStarted</a><wbr>(boolean&nbsp;started)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="BattleEvent.html" title="class in httyd.battle">BattleEvent</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#start()" class="member-name-link">start</a>()</code></div>
@@ -869,66 +845,6 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 </section>
 </li>
 <li>
-<section class="detail" id="setCurrent(httyd.battle.Side)">
-<h3>setCurrent</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setCurrent</span><wbr><span class="parameters">(<a href="Side.html" title="class in httyd.battle">Side</a>&nbsp;current)</span></div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>current</code> - the new current</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="setPhase(int)">
-<h3>setPhase</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setPhase</span><wbr><span class="parameters">(int&nbsp;phase)</span></div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>phase</code> - the new phase</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="setOutcome(int)">
-<h3>setOutcome</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setOutcome</span><wbr><span class="parameters">(int&nbsp;outcome)</span></div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>outcome</code> - the new outcome</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="setEndReason(int)">
-<h3>setEndReason</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setEndReason</span><wbr><span class="parameters">(int&nbsp;endReason)</span></div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>endReason</code> - the new endReason</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="setActionCount(int)">
-<h3>setActionCount</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setActionCount</span><wbr><span class="parameters">(int&nbsp;actionCount)</span></div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>actionCount</code> - the new actionCount</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="isStarted()">
 <h3>isStarted</h3>
 <div class="horizontal-scroll">
@@ -936,18 +852,6 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the started</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="setStarted(boolean)">
-<h3>setStarted</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setStarted</span><wbr><span class="parameters">(boolean&nbsp;started)</span></div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>started</code> - the new started</dd>
 </dl>
 </div>
 </section>

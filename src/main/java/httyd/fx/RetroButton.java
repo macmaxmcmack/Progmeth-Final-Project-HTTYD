@@ -93,9 +93,4 @@ public class RetroButton extends Button {
     public Color getBaseColor() {
         return baseColor;
     }
-
-    /** @param baseColor the new baseColor */
-    public void setBaseColor(Color baseColor) {
-        this.baseColor = baseColor;
-    }
 }

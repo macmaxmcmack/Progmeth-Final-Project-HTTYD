@@ -97,9 +97,4 @@ public class CollectionScreen extends ScreenPane {
     public OwnedDragon getSelected() {
         return selected;
     }
-
-    /** @param selected the new selected */
-    public void setSelected(OwnedDragon selected) {
-        this.selected = selected;
-    }
 }

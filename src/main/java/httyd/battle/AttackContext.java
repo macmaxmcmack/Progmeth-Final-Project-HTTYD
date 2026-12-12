@@ -94,14 +94,4 @@ public class AttackContext {
     void markCrit() {
         anyCrit = true;
     }
-
-    /** @param totalDamage the new totalDamage */
-    public void setTotalDamage(int totalDamage) {
-        this.totalDamage = totalDamage;
-    }
-
-    /** @param anyCrit the new anyCrit */
-    public void setAnyCrit(boolean anyCrit) {
-        this.anyCrit = anyCrit;
-    }
 }

@@ -120,8 +120,6 @@ public class DragonTile extends Canvas {
         return selected;
     }
 
-
-
     /** @return the dimmed */
     public boolean isDimmed() {
         return dimmed;
@@ -135,10 +133,5 @@ public class DragonTile extends Canvas {
     /** @return the hovered */
     public boolean isHovered() {
         return hovered;
-    }
-
-    /** @param hovered the new hovered */
-    public void setHovered(boolean hovered) {
-        this.hovered = hovered;
     }
 }
