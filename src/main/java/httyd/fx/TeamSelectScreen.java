@@ -7,7 +7,6 @@ import httyd.model.item.ItemType;
 import httyd.model.player.Difficulty;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
 import javafx.geometry.Insets;
 import javafx.scene.canvas.Canvas;
@@ -33,8 +32,9 @@ public class TeamSelectScreen extends ScreenPane {
     private final List<Integer> teamIds = new ArrayList<>();
     private final TeamSlot[] slots = new TeamSlot[GameRules.DECK_SIZE];
     private final List<ItemType> items = new ArrayList<>();
-    private final HashMap<ItemType, RetroButton> itemButtons = new HashMap<>();
-    private final HashMap<Difficulty, RetroButton> difficultyButtons = new HashMap<>();
+    // one button per enum constant, at index ordinal()
+    private final RetroButton[] itemButtons = new RetroButton[ItemType.values().length];
+    private final RetroButton[] difficultyButtons = new RetroButton[Difficulty.values().length];
     private final Label itemHint = new Label(" ");
     private final RetroButton nextButton = new RetroButton("Choose Field", Theme.ACCENT);
     private Difficulty difficulty = Difficulty.NORMAL;
@@ -103,7 +103,7 @@ public class TeamSelectScreen extends ScreenPane {
             button.setOnAction(e -> toggleItem(type));
             button.setOnMouseEntered(e -> itemHint.setText(type.create().getDescription()));
             button.setOnMouseExited(e -> itemHint.setText(" "));
-            itemButtons.put(type, button);
+            itemButtons[type.ordinal()] = button;
             panel.add(button, i % 2, i / 2);
             i++;
         }
@@ -121,7 +121,7 @@ public class TeamSelectScreen extends ScreenPane {
                 context.getSound().play(SoundPlayer.Sound.CLICK);
                 refreshState();
             });
-            difficultyButtons.put(d, button);
+            difficultyButtons[d.ordinal()] = button;
             panel.getChildren().add(button);
         }
         return panel;
@@ -189,12 +189,12 @@ public class TeamSelectScreen extends ScreenPane {
         }
         for (ItemType type : ItemType.values()) {
             boolean on = items.contains(type);
-            RetroButton button = itemButtons.get(type);
+            RetroButton button = itemButtons[type.ordinal()];
             button.setColor(on ? Theme.ACCENT : Theme.ACCENT_2);
             button.setDisable(!on && items.size() >= GameRules.BAG_SIZE);
         }
         for (Difficulty d : Difficulty.values()) {
-            difficultyButtons.get(d).setColor(d == difficulty ? Theme.ACCENT : Theme.ACCENT_2);
+            difficultyButtons[d.ordinal()].setColor(d == difficulty ? Theme.ACCENT : Theme.ACCENT_2);
         }
         boolean ready = teamIds.size() == GameRules.DECK_SIZE;
         nextButton.setDisable(!ready);

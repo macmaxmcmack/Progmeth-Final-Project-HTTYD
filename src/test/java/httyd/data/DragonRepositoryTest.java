@@ -9,10 +9,10 @@ import httyd.model.dragon.DragonClass;
 import httyd.model.dragon.DragonSpecies;
 import httyd.model.dragon.Stat;
 import httyd.model.skill.MoveKind;
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
-import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -38,9 +38,10 @@ class DragonRepositoryTest {
 
     @Test
     void idsAreUnique() {
-        Set<String> ids = new HashSet<>();
+        List<String> ids = new ArrayList<>();
         for (DragonSpecies s : repo.all()) {
-            assertTrue(ids.add(s.getId()), "duplicate " + s.getId());
+            assertFalse(ids.contains(s.getId()), "duplicate " + s.getId());
+            ids.add(s.getId());
         }
     }
 

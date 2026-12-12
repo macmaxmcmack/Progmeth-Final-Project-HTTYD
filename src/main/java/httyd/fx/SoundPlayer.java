@@ -1,7 +1,6 @@
 package httyd.fx;
 
 import java.net.URL;
-import java.util.HashMap;
 import javafx.scene.media.AudioClip;
 
 /**
@@ -18,7 +17,8 @@ public class SoundPlayer {
         CLICK, HIT, CRIT, DODGE, HEAL, FAINT, WIN, LOSE, EGG_CRACK, EGG_OPEN, ULTIMATE, STATUS
     }
 
-    private final HashMap<Sound, AudioClip> effects = new HashMap<>();
+    /** One clip per {@link Sound} (index = ordinal()); null if that file could not be loaded. */
+    private final AudioClip[] effects = new AudioClip[Sound.values().length];
     private AudioClip music;
     private boolean musicPlaying;
     private boolean muted;
@@ -26,10 +26,7 @@ public class SoundPlayer {
     /** Creates the player and loads all sounds. */
     public SoundPlayer() {
         for (Sound s : Sound.values()) {
-            AudioClip clip = load(s.name().toLowerCase());
-            if (clip != null) {
-                effects.put(s, clip);
-            }
+            effects[s.ordinal()] = load(s.name().toLowerCase());
         }
         music = load("music");
         if (music != null) {
@@ -74,7 +71,7 @@ public class SoundPlayer {
      * @param sound the effect
      */
     public void play(Sound sound) {
-        AudioClip clip = effects.get(sound);
+        AudioClip clip = effects[sound.ordinal()];
         if (!muted && clip != null) {
             clip.play(EFFECT_VOLUME);
         }

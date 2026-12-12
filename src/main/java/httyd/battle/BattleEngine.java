@@ -11,7 +11,6 @@ import httyd.model.skill.Move;
 import httyd.model.skill.MoveEffect;
 import httyd.model.skill.MoveKind;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Random;
 
@@ -31,9 +30,10 @@ public class BattleEngine {
     /** Why the match ended. */
     public enum EndReason { KNOCKOUT, FORFEIT, TURN_LIMIT }
 
-    private final HashMap<Side, Player> players = new HashMap<>();
-    private final HashMap<Side, List<Combatant>> teams = new HashMap<>();
-    private final HashMap<Side, Integer> activeIndex = new HashMap<>();
+    // index 0 is Side.PLAYER and index 1 is Side.OPPONENT (their ordinal() numbers)
+    private final Player[] players = new Player[2];
+    private final List<List<Combatant>> teams = new ArrayList<>();
+    private final int[] activeIndex = new int[2];
     private final Battlefield field;
     private final BattleLog log = new BattleLog();
     private final Random random;
@@ -55,17 +55,17 @@ public class BattleEngine {
      * @param random    the random source (a seeded one makes the match repeatable)
      */
     public BattleEngine(Player player, Player opponent, BattlefieldType fieldType, Random random) {
-        players.put(Side.PLAYER, player);
-        players.put(Side.OPPONENT, opponent);
+        players[Side.PLAYER.ordinal()] = player;
+        players[Side.OPPONENT.ordinal()] = opponent;
         this.field = new Battlefield(fieldType);
         this.random = random;
         for (Side side : Side.values()) {
             List<Combatant> list = new ArrayList<>();
-            for (OwnedDragon d : players.get(side).getTeam()) {
+            for (OwnedDragon d : players[side.ordinal()].getTeam()) {
                 list.add(new Combatant(side, d));
             }
-            teams.put(side, list);
-            activeIndex.put(side, 0);
+            teams.add(list);
+            activeIndex[side.ordinal()] = 0;
         }
     }
 
@@ -106,7 +106,7 @@ public class BattleEngine {
      * @return the participant of that side
      */
     public Player getPlayer(Side side) {
-        return players.get(side);
+        return players[side.ordinal()];
     }
 
     /**
@@ -114,7 +114,7 @@ public class BattleEngine {
      * @return all three dragons of that side, fainted or not
      */
     public List<Combatant> getTeam(Side side) {
-        return new ArrayList<>(teams.get(side));
+        return new ArrayList<>(teams.get(side.ordinal()));
     }
 
     /**
@@ -122,7 +122,7 @@ public class BattleEngine {
      * @return the dragon on the field
      */
     public Combatant getActive(Side side) {
-        return teams.get(side).get(activeIndex.get(side));
+        return teams.get(side.ordinal()).get(activeIndex[side.ordinal()]);
     }
 
     /**
@@ -131,7 +131,7 @@ public class BattleEngine {
      */
     public int remaining(Side side) {
         int count = 0;
-        for (Combatant c : teams.get(side)) {
+        for (Combatant c : teams.get(side.ordinal())) {
             if (!c.isFainted()) {
                 count++;
             }
@@ -168,7 +168,7 @@ public class BattleEngine {
         }
         if (action instanceof BattleAction.UseItem) {
             int index = ((BattleAction.UseItem) action).getBagIndex();
-            List<Item> bag = players.get(side).getBag();
+            List<Item> bag = players[side.ordinal()].getBag();
             return index >= 0 && index < bag.size() && bag.get(index).isUseful(me);
         }
         // Rest
@@ -229,8 +229,8 @@ public class BattleEngine {
             terrainShifted = attack(me, foe, ((BattleAction.Attack) action).getKind());
         } else if (action instanceof BattleAction.UseItem) {
             int index = ((BattleAction.UseItem) action).getBagIndex();
-            Item item = players.get(actor).getBag().remove(index);
-            log.add(EventType.ITEM, actor, players.get(actor).getName() + " uses " + item.getDisplayName(), 0);
+            Item item = players[actor.ordinal()].getBag().remove(index);
+            log.add(EventType.ITEM, actor, players[actor.ordinal()].getName() + " uses " + item.getDisplayName(), 0);
             item.use(me, log);
         } else {
             int added = me.addShots(GameRules.REST_RELOAD_SHOTS);
@@ -260,7 +260,7 @@ public class BattleEngine {
         if (phase != Phase.WAITING_REPLACEMENT || !pendingReplacement.contains(side)) {
             throw new IllegalStateException(side + " does not need a replacement");
         }
-        if (index < 0 || index >= teams.get(side).size() || teams.get(side).get(index).isFainted()) {
+        if (index < 0 || index >= teams.get(side.ordinal()).size() || teams.get(side.ordinal()).get(index).isFainted()) {
             throw new IllegalArgumentException("that dragon cannot fight");
         }
         sendOut(side, index);
@@ -279,7 +279,7 @@ public class BattleEngine {
      */
     public List<BattleEvent> forfeit(Side side) {
         if (phase != Phase.FINISHED) {
-            log.message(players.get(side).getName() + " gives up");
+            log.message(players[side.ordinal()].getName() + " gives up");
             if (side == Side.PLAYER) {
                 finish(Outcome.OPPONENT_WIN, EndReason.FORFEIT);
             } else {
@@ -297,9 +297,9 @@ public class BattleEngine {
     }
 
     private void sendOut(Side side, int index) {
-        activeIndex.put(side, index);
-        Combatant dragon = teams.get(side).get(index);
-        log.add(EventType.SWITCH_IN, side, players.get(side).getName() + " sends out " + dragon.getName() + "!", index);
+        activeIndex[side.ordinal()] = index;
+        Combatant dragon = teams.get(side.ordinal()).get(index);
+        log.add(EventType.SWITCH_IN, side, players[side.ordinal()].getName() + " sends out " + dragon.getName() + "!", index);
         dragon.getPassive().onSwitchIn(dragon, log);
     }
 
@@ -450,7 +450,7 @@ public class BattleEngine {
 
     private double hpRatio(Side side) {
         double sum = 0;
-        for (Combatant c : teams.get(side)) {
+        for (Combatant c : teams.get(side.ordinal())) {
             sum += (double) c.getCurrentHp() / c.getMaxHp();
         }
         return sum;

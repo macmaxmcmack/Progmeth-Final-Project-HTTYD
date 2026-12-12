@@ -4,7 +4,7 @@ import static httyd.fx.Theme.rgb;
 
 import httyd.model.dragon.DragonSpecies;
 import java.net.URL;
-import java.util.HashMap;
+import java.util.ArrayList;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.shape.ArcType;
@@ -18,7 +18,9 @@ public final class SpriteFactory {
     public static final int W = 48;
     /** Height of a sprite at scale 1. */
     public static final int H = 36;
-    private static final HashMap<String, Image> CACHE = new HashMap<>();
+    // pictures loaded so far: CACHE_IMAGES.get(i) belongs to CACHE_KEYS.get(i)
+    private static final ArrayList<String> CACHE_KEYS = new ArrayList<>();
+    private static final ArrayList<Image> CACHE_IMAGES = new ArrayList<>();
 
     private SpriteFactory() {
     }
@@ -33,16 +35,18 @@ public final class SpriteFactory {
      */
     public static Image dragon(DragonSpecies species, int scale) {
         String key = species.getId() + "@" + scale;
-        Image image = CACHE.get(key);
-        if (image == null) {
-            URL url = ClassLoader.getSystemResource("sprites/" + species.getId() + ".png");
-            if (url == null) {
-                throw new IllegalStateException("missing picture for " + species.getId());
-            }
-            // the last argument false keeps the pixels sharp when the picture is enlarged
-            image = new Image(url.toString(), W * scale, H * scale, false, false);
-            CACHE.put(key, image);
+        int index = CACHE_KEYS.indexOf(key);
+        if (index >= 0) {
+            return CACHE_IMAGES.get(index);
         }
+        URL url = ClassLoader.getSystemResource("sprites/" + species.getId() + ".png");
+        if (url == null) {
+            throw new IllegalStateException("missing picture for " + species.getId());
+        }
+        // the last argument false keeps the pixels sharp when the picture is enlarged
+        Image image = new Image(url.toString(), W * scale, H * scale, false, false);
+        CACHE_KEYS.add(key);
+        CACHE_IMAGES.add(image);
         return image;
     }
 

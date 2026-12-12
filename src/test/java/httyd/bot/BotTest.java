@@ -13,9 +13,9 @@ import httyd.model.dragon.DragonSpecies;
 import httyd.model.field.BattlefieldType;
 import httyd.model.player.BotPlayer;
 import httyd.model.player.Difficulty;
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
-import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -34,9 +34,11 @@ class BotTest {
         for (Difficulty d : Difficulty.values()) {
             for (int i = 0; i < 50; i++) {
                 BotPlayer bot = BotFactory.create(d, repo, random);
-                Set<String> ids = new HashSet<>();
+                List<String> ids = new ArrayList<>();
                 for (httyd.model.dragon.OwnedDragon o : bot.getTeam()) {
-                    ids.add(o.getSpecies().getId());
+                    if (!ids.contains(o.getSpecies().getId())) {
+                        ids.add(o.getSpecies().getId());
+                    }
                 }
                 assertEquals(3, ids.size());
                 assertEquals(2, bot.getBag().size());

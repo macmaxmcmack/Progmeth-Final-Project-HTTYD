@@ -8,7 +8,6 @@ import httyd.model.dragon.Stat;
 import httyd.model.field.Battlefield;
 import httyd.model.skill.PassiveSkill;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -50,7 +49,8 @@ public class Combatant {
     private int ownTurns;
     private final List<StatModifier> modifiers = new ArrayList<>();
     private final List<DodgeBonus> dodgeBonuses = new ArrayList<>();
-    private final HashMap<DotType, Dot> dots = new HashMap<>();
+    /** One slot per {@link DotType} (index = ordinal()); null means the dragon does not have it. */
+    private final Dot[] dots = new Dot[DotType.values().length];
 
     /**
      * @param side   the side the dragon fights for
@@ -264,7 +264,7 @@ public class Combatant {
      * @param turns    own turns
      */
     public void applyDot(DotType type, double fraction, int turns) {
-        dots.put(type, new Dot(fraction, turns));
+        dots[type.ordinal()] = new Dot(fraction, turns);
     }
 
     /**
@@ -272,12 +272,21 @@ public class Combatant {
      * @return true if the dragon currently has this status
      */
     public boolean hasDot(DotType type) {
-        return dots.containsKey(type);
+        return dots[type.ordinal()] != null;
+    }
+
+    private boolean hasAnyDot() {
+        for (Dot dot : dots) {
+            if (dot != null) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** @return true if there is a damage-over-time status or a stat debuff to remove */
     public boolean hasCleansableStatus() {
-        if (!dots.isEmpty()) {
+        if (hasAnyDot()) {
             return true;
         }
         for (StatModifier m : modifiers) {
@@ -294,8 +303,10 @@ public class Combatant {
      * @return true if anything was removed
      */
     public boolean cleanse() {
-        boolean any = !dots.isEmpty();
-        dots.clear();
+        boolean any = hasAnyDot();
+        for (int i = 0; i < dots.length; i++) {
+            dots[i] = null;
+        }
         for (int i = modifiers.size() - 1; i >= 0; i--) {
             if (modifiers.get(i).isDebuff()) {
                 modifiers.remove(i);
@@ -350,7 +361,7 @@ public class Combatant {
      */
     public void endOwnTurn(BattleLog log) {
         for (DotType type : DotType.values()) {
-            Dot dot = dots.get(type);
+            Dot dot = dots[type.ordinal()];
             if (dot == null) {
                 continue;
             }
@@ -363,7 +374,7 @@ public class Combatant {
                     getName() + " takes " + dealt + " damage from " + type.getDisplayName(), dealt);
             dot.turnsLeft--;
             if (dot.turnsLeft <= 0) {
-                dots.remove(type);
+                dots[type.ordinal()] = null;
             }
         }
         // count down the timed effects and drop the ones that ran out
