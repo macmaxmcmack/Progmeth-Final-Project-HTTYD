@@ -1,8 +1,8 @@
 package httyd.fx;
 
+import httyd.data.Profile;
 import httyd.model.dragon.DragonSpecies;
 import httyd.model.field.BattlefieldType;
-import java.util.List;
 import javafx.animation.AnimationTimer;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -28,7 +28,7 @@ public final class MenuScreen extends ScreenPane {
     private final Pane flyers = new Pane();
     private final ImageView[] dragons = new ImageView[3];
     private final AnimationTimer animation;
-    private List<DragonSpecies> showcase;
+    private DragonSpecies[] showcase;
 
     /**
      * @param window  the game window
@@ -63,16 +63,15 @@ public final class MenuScreen extends ScreenPane {
         heading.setPadding(new Insets(150, 0, 0, 0));
 
         VBox buttons = new VBox(0,
-                button("Battle a Bot", Theme.ACCENT, window::showTeamSelect),
-                button("Hatch a Dragon Egg", Theme.GOLD.darker(), window::showEgg),
-                button("Dragon Collection", Theme.ACCENT_2, window::showCollection),
-                button("Top Up Coins", Theme.rgb(0x3E9B5A), window::showTopUp),
-                button("How to Play", Theme.rgb(0x5A6FD6), window::showHowTo));
+                button("Battle a Bot", Theme.ACCENT, () -> window.showTeamSelect()),
+                button("Hatch a Dragon Egg", Theme.GOLD.darker(), () -> window.showEgg()),
+                button("Dragon Collection", Theme.ACCENT_2, () -> window.showCollection()),
+                button("How to Play", Theme.rgb(0x5A6FD6), () -> window.showHowTo()));
         soundButton.setFixedSize(300, 44);
         soundButton.setOnAction(e -> toggleSound());
         VBox.setMargin(soundButton, new Insets(10, 0, 10, 0));
         buttons.getChildren().add(soundButton);
-        buttons.getChildren().add(button("Quit", Theme.rgb(0x7A4A4A), window::quit));
+        buttons.getChildren().add(button("Quit", Theme.rgb(0x7A4A4A), () -> window.quit()));
         buttons.setAlignment(Pos.BOTTOM_CENTER);
         buttons.setPickOnBounds(false);
         buttons.setPadding(new Insets(0, 0, 40, 0));
@@ -118,7 +117,7 @@ public final class MenuScreen extends ScreenPane {
 
     private void refreshTexts() {
         soundButton.setText(context.getSound().isMuted() ? "Sound: Off" : "Sound: On");
-        var profile = context.getProfile();
+        Profile profile = context.getProfile();
         info.setText("Coins " + profile.getCoins() + "   |   Wins " + profile.getWins()
                 + "  Losses " + profile.getLosses() + "  Draws " + profile.getDraws()
                 + "   |   Dragons " + profile.getDragons().size());
@@ -128,11 +127,11 @@ public final class MenuScreen extends ScreenPane {
     public void onShow() {
         refreshTexts();
         if (showcase == null) {
-            showcase = List.of(context.getRepository().byId("toothless"),
+            showcase = new DragonSpecies[] {context.getRepository().byId("toothless"),
                     context.getRepository().byId("bewilderbeast"),
-                    context.getRepository().byId("stormfly"));
-            for (int i = 0; i < showcase.size(); i++) {
-                Image img = SpriteFactory.dragon(showcase.get(i), i != 1, i == 2 ? 3 : 6);
+                    context.getRepository().byId("stormfly")};
+            for (int i = 0; i < showcase.length; i++) {
+                Image img = SpriteFactory.dragon(showcase[i], i != 1, i == 2 ? 3 : 6);
                 ImageView view = new ImageView(img);
                 view.setSmooth(false);
                 view.setLayoutX(XS[i] - img.getWidth() / 2);

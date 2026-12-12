@@ -2,7 +2,6 @@ package httyd.support;
 
 import httyd.model.dragon.DragonClass;
 import httyd.model.dragon.DragonSpecies;
-import httyd.model.dragon.Nature;
 import httyd.model.dragon.OwnedDragon;
 import httyd.model.dragon.Tier;
 import httyd.model.item.Item;
@@ -33,9 +32,9 @@ public final class TestData {
         return species(id, cls, 100, 100, 100, 100, 0.0, 3, "NONE", "NONE", "NONE");
     }
 
-    /** Wraps a species into a neutral owned dragon (no IV, calm nature, 1 star). */
+    /** Wraps a species into an owned dragon. */
     public static OwnedDragon owned(int id, DragonSpecies species) {
-        return new OwnedDragon(id, species, 0, 0, 0, 0, Nature.CALM, false, 1);
+        return new OwnedDragon(id, species);
     }
 
     /** Builds a player whose three dragons are the given species. */

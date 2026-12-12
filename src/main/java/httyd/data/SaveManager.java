@@ -1,28 +1,25 @@
 package httyd.data;
 
-import httyd.model.dragon.Nature;
 import httyd.model.dragon.OwnedDragon;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileWriter;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.Scanner;
 
 /**
  * Saves and loads the {@link Profile} as a small text file. The file lives in the user's home
  * folder, so the game can run from any folder.
  */
 public class SaveManager {
-    private final Path file;
+    private final File file;
     private final DragonRepository repository;
 
     /**
      * @param file       the save file
      * @param repository the species database used to restore dragons
      */
-    public SaveManager(Path file, DragonRepository repository) {
+    public SaveManager(File file, DragonRepository repository) {
         this.file = file;
         this.repository = repository;
     }
@@ -30,8 +27,8 @@ public class SaveManager {
     /**
      * @return the default save location {@code ~/.httyd-battle/save.txt}
      */
-    public static Path defaultFile() {
-        return Path.of(System.getProperty("user.home"), ".httyd-battle", "save.txt");
+    public static File defaultFile() {
+        return new File(System.getProperty("user.home") + File.separator + ".httyd-battle", "save.txt");
     }
 
     /**
@@ -41,56 +38,69 @@ public class SaveManager {
      * @throws IOException if the file cannot be written
      */
     public void save(Profile profile) throws IOException {
-        List<String> lines = new ArrayList<>();
-        lines.add("coins=" + profile.getCoins());
-        lines.add("next=" + profile.getNextId());
-        lines.add("record=" + profile.getWins() + "," + profile.getLosses() + "," + profile.getDraws());
-        for (OwnedDragon d : profile.getDragons()) {
-            lines.add("dragon=" + d.toSaveString());
+        file.getParentFile().mkdirs();
+        FileWriter writer = new FileWriter(file);
+        try {
+            writer.write("coins=" + profile.getCoins() + "\n");
+            writer.write("next=" + profile.getNextId() + "\n");
+            writer.write("record=" + profile.getWins() + "," + profile.getLosses() + "," + profile.getDraws() + "\n");
+            for (OwnedDragon d : profile.getDragons()) {
+                writer.write("dragon=" + d.toSaveString() + "\n");
+            }
+        } finally {
+            writer.close();
         }
-        Files.createDirectories(file.getParent());
-        Files.write(file, lines, StandardCharsets.UTF_8);
     }
 
     /**
      * Reads the profile.
      *
-     * @return the profile, or empty if there is no usable save file
+     * @return the profile, or {@code null} if there is no usable save file
      */
-    public Optional<Profile> load() {
-        if (!Files.isRegularFile(file)) {
-            return Optional.empty();
+    public Profile load() {
+        if (!file.isFile()) {
+            return null;
         }
         try {
+            Scanner scanner = new Scanner(file);
             Profile profile = new Profile();
-            for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
-                int eq = line.indexOf('=');
-                if (eq < 0) {
-                    continue;
+            try {
+                while (scanner.hasNextLine()) {
+                    readLine(profile, scanner.nextLine());
                 }
-                String key = line.substring(0, eq);
-                String value = line.substring(eq + 1);
-                switch (key) {
-                    case "coins" -> profile.setCoins(Integer.parseInt(value));
-                    case "next" -> profile.setNextId(Integer.parseInt(value));
-                    case "record" -> {
-                        String[] r = value.split(",");
-                        profile.setRecord(Integer.parseInt(r[0]), Integer.parseInt(r[1]), Integer.parseInt(r[2]));
-                    }
-                    case "dragon" -> profile.add(parseDragon(value));
-                    default -> { }
-                }
+            } finally {
+                scanner.close();
             }
-            return profile.getDragons().isEmpty() ? Optional.empty() : Optional.of(profile);
-        } catch (IOException | RuntimeException e) {
-            return Optional.empty();
+            if (profile.getDragons().isEmpty()) {
+                return null;
+            }
+            return profile;
+        } catch (FileNotFoundException e) {
+            return null;
+        } catch (RuntimeException e) {
+            // a broken save file starts a new game instead of crashing
+            return null;
         }
     }
 
-    private OwnedDragon parseDragon(String text) {
-        String[] p = text.split(",");
-        return new OwnedDragon(Integer.parseInt(p[0]), repository.byId(p[1]),
-                Integer.parseInt(p[2]), Integer.parseInt(p[3]), Integer.parseInt(p[4]),
-                Integer.parseInt(p[5]), Nature.valueOf(p[6]), p[7].equals("1"), Integer.parseInt(p[8]));
+    private void readLine(Profile profile, String line) {
+        int eq = line.indexOf('=');
+        if (eq < 0) {
+            return;
+        }
+        String key = line.substring(0, eq);
+        String value = line.substring(eq + 1);
+        if (key.equals("coins")) {
+            profile.setCoins(Integer.parseInt(value));
+        } else if (key.equals("next")) {
+            profile.setNextId(Integer.parseInt(value));
+        } else if (key.equals("record")) {
+            String[] r = value.split(",");
+            profile.setRecord(Integer.parseInt(r[0]), Integer.parseInt(r[1]), Integer.parseInt(r[2]));
+        } else if (key.equals("dragon")) {
+            // older saves have more fields after the species id; they are ignored
+            String[] p = value.split(",");
+            profile.add(new OwnedDragon(Integer.parseInt(p[0]), repository.byId(p[1])));
+        }
     }
 }

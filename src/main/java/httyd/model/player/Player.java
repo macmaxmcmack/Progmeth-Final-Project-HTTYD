@@ -48,11 +48,6 @@ public class Player {
         return bag;
     }
 
-    /** @return true if the turn clock applies to this participant */
-    public boolean isTimed() {
-        return true;
-    }
-
     /** @return true if this participant is controlled by the computer */
     public boolean isBot() {
         return false;

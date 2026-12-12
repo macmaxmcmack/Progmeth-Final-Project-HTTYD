@@ -8,7 +8,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import httyd.battle.BattleAction;
 import httyd.battle.BattleEngine;
 import httyd.battle.Side;
-import httyd.battle.TimeSource;
 import httyd.data.DragonRepository;
 import httyd.model.dragon.DragonSpecies;
 import httyd.model.field.BattlefieldType;
@@ -36,11 +35,12 @@ class BotTest {
             for (int i = 0; i < 50; i++) {
                 BotPlayer bot = BotFactory.create(d, repo, random);
                 Set<String> ids = new HashSet<>();
-                bot.getTeam().forEach(o -> ids.add(o.getSpecies().getId()));
+                for (httyd.model.dragon.OwnedDragon o : bot.getTeam()) {
+                    ids.add(o.getSpecies().getId());
+                }
                 assertEquals(3, ids.size());
                 assertEquals(2, bot.getBag().size());
                 assertNotEquals(bot.getBag().get(0).getName(), bot.getBag().get(1).getName());
-                assertFalse(bot.isTimed());
                 assertTrue(bot.isBot());
                 assertNotNull(bot.getStrategy());
             }
@@ -83,7 +83,7 @@ class BotTest {
         BotPlayer first = BotFactory.create(a, repo, random);
         BotPlayer second = BotFactory.create(b, repo, random);
         BattlefieldType field = BattlefieldType.values()[random.nextInt(BattlefieldType.values().length)];
-        BattleEngine engine = new BattleEngine(first, second, field, random, TimeSource.system());
+        BattleEngine engine = new BattleEngine(first, second, field, random);
         engine.start();
         int guard = 0;
         while (engine.getPhase() != BattleEngine.Phase.FINISHED && guard++ < 1000) {

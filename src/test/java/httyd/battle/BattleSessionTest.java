@@ -28,14 +28,20 @@ class BattleSessionTest {
         BotPlayer bot = BotFactory.create(Difficulty.NORMAL, repo, random);
         BotPlayer stand = BotFactory.create(Difficulty.EASY, repo, random);
         Player human = new Player("Player", stand.getTeam(), stand.getBag());
-        session = new BattleSession(human, bot, BattlefieldType.PLAINS, random, TimeSource.system());
+        session = new BattleSession(human, bot, BattlefieldType.PLAINS, random);
     }
 
     @Test
     void startGivesOpeningEvents() {
         List<BattleEvent> events = session.start();
         assertFalse(events.isEmpty());
-        assertTrue(events.stream().anyMatch(e -> e.type() == EventType.SWITCH_IN));
+        boolean switchedIn = false;
+        for (BattleEvent e : events) {
+            if (e.getType() == EventType.SWITCH_IN) {
+                switchedIn = true;
+            }
+        }
+        assertTrue(switchedIn);
     }
 
     @Test

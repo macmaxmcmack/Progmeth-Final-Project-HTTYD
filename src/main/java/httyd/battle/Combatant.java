@@ -60,7 +60,7 @@ public class Combatant {
     public Combatant(Side side, OwnedDragon source) {
         this.side = side;
         this.source = source;
-        this.passive = source.getSpecies().createPassive(source.getPassiveStrength());
+        this.passive = source.getSpecies().createPassive(1.0);
         this.maxHp = source.getBattleHp();
         this.currentHp = maxHp;
         this.maxShots = source.getShotLimit();

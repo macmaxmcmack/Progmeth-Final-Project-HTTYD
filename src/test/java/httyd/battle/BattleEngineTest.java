@@ -13,12 +13,10 @@ import httyd.model.field.BattlefieldType;
 import httyd.model.item.ItemType;
 import httyd.model.player.Player;
 import httyd.model.skill.MoveKind;
-import httyd.support.FakeTime;
 import httyd.support.StubRandom;
 import httyd.support.TestData;
 import java.util.List;
 import java.util.Random;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class BattleEngineTest {
@@ -26,11 +24,15 @@ class BattleEngineTest {
     private static final BattleAction SIGNATURE = new BattleAction.Attack(MoveKind.SIGNATURE);
     private static final BattleAction ULTIMATE = new BattleAction.Attack(MoveKind.ULTIMATE);
 
-    private FakeTime time;
-
-    @BeforeEach
-    void setUp() {
-        time = new FakeTime();
+    /** Counts the events of one type. */
+    private static int count(List<BattleEvent> events, EventType type) {
+        int n = 0;
+        for (BattleEvent e : events) {
+            if (e.getType() == type) {
+                n++;
+            }
+        }
+        return n;
     }
 
     private BattleEngine start(Player player, Player opponent, Random random) {
@@ -38,7 +40,7 @@ class BattleEngineTest {
     }
 
     private BattleEngine start(Player player, Player opponent, Random random, BattlefieldType field) {
-        BattleEngine engine = new BattleEngine(player, opponent, field, random, time);
+        BattleEngine engine = new BattleEngine(player, opponent, field, random);
         engine.start();
         return engine;
     }
@@ -127,7 +129,7 @@ class BattleEngineTest {
                 new StubRandom(0.99, 0.0));
         List<BattleEvent> events = engine.perform(TYPELESS);
         assertEquals(225, engine.getActive(Side.OPPONENT).getCurrentHp());
-        assertTrue(events.stream().anyMatch(e -> e.type() == EventType.CRIT));
+        assertTrue(count(events, EventType.CRIT) > 0);
     }
 
     @Test
@@ -138,7 +140,7 @@ class BattleEngineTest {
         engine.perform(TYPELESS);
         List<BattleEvent> events = engine.perform(TYPELESS);
         assertEquals(300, engine.getActive(Side.OPPONENT).getCurrentHp());
-        assertTrue(events.stream().anyMatch(e -> e.type() == EventType.DODGE));
+        assertTrue(count(events, EventType.DODGE) > 0);
     }
 
     @Test
@@ -177,7 +179,7 @@ class BattleEngineTest {
         List<BattleEvent> events = engine.perform(TYPELESS);
         assertEquals(BattleEngine.Phase.WAITING_REPLACEMENT, engine.getPhase());
         assertTrue(engine.getPendingReplacements().contains(Side.OPPONENT));
-        assertTrue(events.stream().anyMatch(e -> e.type() == EventType.FAINT));
+        assertTrue(count(events, EventType.FAINT) > 0);
         assertThrows(IllegalStateException.class, () -> engine.perform(TYPELESS));
         engine.chooseReplacement(Side.OPPONENT, 1);
         assertEquals(BattleEngine.Phase.WAITING_ACTION, engine.getPhase());
@@ -217,7 +219,7 @@ class BattleEngineTest {
         DragonSpecies thorny = TestData.species("t", DragonClass.STRIKE, 1, 100, 100, 100, 0, 3, "NONE", "NONE", "REFLECT_DMG:100");
         DragonSpecies thorny2 = TestData.species("u", DragonClass.STOKER, 1, 100, 100, 100, 0, 3, "NONE", "NONE", "REFLECT_DMG:100");
         BattleEngine engine = new BattleEngine(TestData.player("A", thorny), TestData.player("B", thorny2),
-                BattlefieldType.PLAINS, new StubRandom(), time);
+                BattlefieldType.PLAINS, new StubRandom());
         engine.getTeam(Side.PLAYER).get(1).takeDamage(999);
         engine.getTeam(Side.PLAYER).get(2).takeDamage(999);
         engine.getTeam(Side.OPPONENT).get(1).takeDamage(999);
@@ -226,18 +228,6 @@ class BattleEngineTest {
         engine.perform(TYPELESS);
         assertEquals(BattleEngine.Phase.FINISHED, engine.getPhase());
         assertEquals(BattleEngine.Outcome.DRAW, engine.getOutcome());
-    }
-
-    @Test
-    void runningOutOfTimeLosesImmediately() {
-        BattleEngine engine = start(TestData.player("A", plain("a", DragonClass.STRIKE)),
-                TestData.player("B", plain("b", DragonClass.STOKER)), new StubRandom());
-        time.advanceSeconds(30);
-        assertTrue(engine.checkTimeout().isEmpty());
-        time.advanceSeconds(31);
-        engine.checkTimeout();
-        assertEquals(BattleEngine.Outcome.OPPONENT_WIN, engine.getOutcome());
-        assertEquals(BattleEngine.EndReason.TIMEOUT, engine.getEndReason());
     }
 
     @Test
@@ -304,7 +294,7 @@ class BattleEngineTest {
         BattleEngine engine = start(TestData.player("A", twin), TestData.player("B", plain("b", DragonClass.STRIKE)), new StubRandom());
         List<BattleEvent> events = engine.perform(SIGNATURE);
         assertEquals(300 - 84, engine.getActive(Side.OPPONENT).getCurrentHp());
-        assertEquals(2, events.stream().filter(e -> e.type() == EventType.DAMAGE).count());
+        assertEquals(2, count(events, EventType.DAMAGE));
     }
 
     @Test

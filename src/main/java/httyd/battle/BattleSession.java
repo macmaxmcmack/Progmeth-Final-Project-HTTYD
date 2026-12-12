@@ -21,10 +21,9 @@ public class BattleSession {
      * @param bot       the computer opponent
      * @param field     the battlefield of the match
      * @param random    the random source
-     * @param time      the time source
      */
-    public BattleSession(Player player, BotPlayer bot, BattlefieldType field, Random random, TimeSource time) {
-        this.engine = new BattleEngine(player, bot, field, random, time);
+    public BattleSession(Player player, BotPlayer bot, BattlefieldType field, Random random) {
+        this.engine = new BattleEngine(player, bot, field, random);
         this.bot = bot;
         this.random = random;
     }

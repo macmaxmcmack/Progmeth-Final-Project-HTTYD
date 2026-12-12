@@ -32,10 +32,6 @@ public final class GameRules {
     public static final int DECK_SIZE = 3;
     /** Maximum number of trainer items per match. */
     public static final int BAG_SIZE = 2;
-    /** Seconds allowed for a single turn. */
-    public static final int TURN_SECONDS = 60;
-    /** Seconds allowed for all the turns of one player. */
-    public static final int TOTAL_SECONDS = 240;
     /** After this many actions the match is decided by remaining HP. */
     public static final int MAX_ACTIONS = 140;
     /** Number of turns an Ultimate keeps the terrain shifted. */
@@ -44,12 +40,6 @@ public final class GameRules {
     public static final int EGG_PRICE = 50;
     /** Number of eggs opened by one "open several" press. */
     public static final int MULTI_EGG_COUNT = 5;
-    /** The most coins a player can hold. */
-    public static final int MAX_COINS = 999_999;
-    /** Chance of an Alpha (shiny) dragon, in percent. */
-    public static final int ALPHA_CHANCE_PERCENT = 5;
-    /** Highest star level of a dragon. */
-    public static final int MAX_STAR = 3;
 
     private GameRules() {
     }

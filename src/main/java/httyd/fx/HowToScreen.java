@@ -18,14 +18,11 @@ import javafx.scene.layout.StackPane;
 public class HowToScreen extends ScreenPane {
     private static final String TEXT = String.join("\n",
         "Goal",
-        "  Take your team of 3 dragons into battle against the bot. You win when the other team has no dragons left or runs out of time.",
+        "  Take your team of 3 dragons into battle against the bot. You win when the other team has no dragons left.",
         "",
         "Where do dragons come from?",
-        "  - Open the \"Hatch a Dragon Egg\" screen. One egg costs 50 coins. Each dragon rolls random IVs (-3 to +4), a Nature and a 5% chance of being an Alpha (+5 to every stat).",
-        "  - The grade (B / A / SSS) tells you how good the IV roll was.",
-        "  - Got a duplicate? Open \"Dragon Collection\" and fuse it to add a star: 2 stars give +5% HP and +1 shot, 3 stars make a Titan Wing (passive 50% stronger).",
-        "  - Out of coins? Use \"Top Up Coins\" in the main menu. It is a free demo shop, no real money is involved.",
-        "  - A win pays 60 coins, a draw 25 and a loss 20.",
+        "  - Open the \"Hatch a Dragon Egg\" screen. One egg costs 50 coins. Rarer tiers (S, A) hatch less often.",
+        "  - Earn coins by battling: a win pays 60 coins, a draw 25 and a loss 20.",
         "",
         "Before the battle",
         "  1) Pick 3 dragons and put them in order. The top one fights first.",
@@ -51,8 +48,7 @@ public class HowToScreen extends ScreenPane {
         "  Tracker beats Boulder, Strike    Tidal beats Stoker, Tracker",
         "  Mystery beats Sharp, Tidal",
         "",
-        "Time",
-        "  - 1 minute per turn; running out loses the match. Each match also has a 4-minute total clock per side.",
+        "End of the match",
         "  - If 140 actions pass without a winner, the side with more HP left wins.",
         "  - If the last dragons of both sides faint at the same time (for example through reflected damage), the match is a draw."
     );
@@ -63,7 +59,7 @@ public class HowToScreen extends ScreenPane {
      */
     public HowToScreen(GameWindow window, GameContext context) {
         super(window, context);
-        content.setTop(header("How to Play", "Main Menu", window::showMenu));
+        content.setTop(header("How to Play", "Main Menu", () -> window.showMenu()));
         Label label = new Label(TEXT);
         label.setFont(Theme.font(17, false));
         label.setTextFill(Theme.INK);

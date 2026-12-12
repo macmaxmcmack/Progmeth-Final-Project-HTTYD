@@ -1,7 +1,6 @@
 package httyd.fx;
 
 import httyd.battle.BattleSession;
-import httyd.battle.TimeSource;
 import httyd.bot.BotFactory;
 import httyd.model.field.Battlefield;
 import httyd.model.field.BattlefieldType;
@@ -105,15 +104,15 @@ public class FieldSelectScreen extends ScreenPane {
     }
 
     private void start() {
-        BotPlayer bot = BotFactory.create(setup.difficulty(), context.getRepository(), context.getRandom());
+        BotPlayer bot = BotFactory.create(setup.getDifficulty(), context.getRepository(), context.getRandom());
         BattlefieldType botPick = BotFactory.pickField(bot, context.getRandom());
         BattlefieldType chosen = Battlefield.draw(picks, botPick, context.getRandom());
         List<Item> bag = new ArrayList<>();
-        for (ItemType type : setup.items()) {
+        for (ItemType type : setup.getItems()) {
             bag.add(type.create());
         }
-        Player player = new Player("You", setup.team(), bag);
-        BattleSession session = new BattleSession(player, bot, chosen, context.getRandom(), TimeSource.system());
+        Player player = new Player("You", setup.getTeam(), bag);
+        BattleSession session = new BattleSession(player, bot, chosen, context.getRandom());
         String message = "You picked: " + picks.get(0).getDisplayName() + ", " + picks.get(1).getDisplayName()
                 + "\n" + bot.getName() + " picked: " + botPick.getDisplayName()
                 + "\n\nThe battlefield is: " + chosen.getDisplayName();

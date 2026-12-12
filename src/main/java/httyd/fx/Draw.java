@@ -110,39 +110,6 @@ public final class Draw {
     }
 
     /**
-     * Draws a row of 5-point stars.
-     *
-     * @param g     the graphics context
-     * @param x     left edge
-     * @param y     top edge
-     * @param count the number of stars
-     * @param size  the width of one star
-     * @param color the colour
-     */
-    public static void stars(GraphicsContext g, double x, double y, int count, double size, Color color) {
-        for (int i = 0; i < count; i++) {
-            double cx = x + i * (size + 2) + size / 2.0;
-            double cy = y + size / 2.0;
-            g.setFill(Theme.INK);
-            polygon(g, cx, cy, size / 2.0, size / 4.2);
-            g.setFill(color);
-            polygon(g, cx, cy, size / 2.0 - 1.5, size / 4.2 - 0.5);
-        }
-    }
-
-    private static void polygon(GraphicsContext g, double cx, double cy, double outer, double inner) {
-        double[] xs = new double[10];
-        double[] ys = new double[10];
-        for (int k = 0; k < 10; k++) {
-            double radius = k % 2 == 0 ? outer : inner;
-            double angle = -Math.PI / 2 + k * Math.PI / 5;
-            xs[k] = cx + Math.cos(angle) * radius;
-            ys[k] = cy + Math.sin(angle) * radius;
-        }
-        g.fillPolygon(xs, ys, 10);
-    }
-
-    /**
      * Draws a small label with a coloured background, using the current font.
      *
      * @param g      the graphics context

@@ -3,18 +3,15 @@ package httyd.fx;
 import httyd.model.GameRules;
 import httyd.model.dragon.DragonSpecies;
 import httyd.model.dragon.OwnedDragon;
-import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import javafx.animation.AnimationTimer;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 
@@ -37,8 +34,8 @@ public class EggScreen extends ScreenPane {
     private Phase phase = Phase.IDLE;
     private long phaseStart;
     private int lastCrack;
-    private List<OwnedDragon> hatched = List.of();
-    private Set<DragonSpecies> newSpecies = Set.of();
+    private List<OwnedDragon> hatched = new ArrayList<>();
+    private List<DragonSpecies> newSpecies = new ArrayList<>();
     private int selectedIndex;
 
     /**
@@ -49,7 +46,7 @@ public class EggScreen extends ScreenPane {
         super(window, context);
         detail = new DragonDetailPane(context.getRepository());
         detail.setHint("The hatched dragon will appear here");
-        content.setTop(header("Hatch a Dragon Egg", "Main Menu", window::showMenu));
+        content.setTop(header("Hatch a Dragon Egg", "Main Menu", () -> window.showMenu()));
 
         openButton.setFixedSize(210, 54);
         openButton.setFont(Theme.font(16, true));
@@ -60,19 +57,8 @@ public class EggScreen extends ScreenPane {
         HBox buttons = new HBox(10, openButton, multiButton);
         VBox right = new VBox(10, detail, buttons);
 
-        RetroButton oddsButton = new RetroButton("Drop Rates", Theme.ACCENT_2);
-        oddsButton.setFont(Theme.font(14, true));
-        oddsButton.setFixedSize(150, 38);
-        oddsButton.setOnAction(e -> {
-            context.getSound().play(SoundPlayer.Sound.CLICK);
-            window.showOdds();
-        });
-        StackPane.setAlignment(oddsButton, Pos.TOP_RIGHT);
-        StackPane.setMargin(oddsButton, new Insets(12, 12, 0, 0));
         stage.setOnMouseClicked(e -> pickHatched(e.getX(), e.getY()));
-        StackPane stageHolder = new StackPane(stage, oddsButton);
-        stageHolder.setMaxSize(STAGE_W, STAGE_H);
-        HBox center = new HBox(20, stageHolder, right);
+        HBox center = new HBox(20, stage, right);
         center.setPadding(new Insets(6, 24, 20, 24));
         BorderPane.setMargin(center, Insets.EMPTY);
         content.setCenter(center);
@@ -90,7 +76,7 @@ public class EggScreen extends ScreenPane {
     public void onShow() {
         phase = Phase.IDLE;
         phaseStart = System.currentTimeMillis();
-        hatched = List.of();
+        hatched = new ArrayList<>();
         detail.setHint("The hatched dragon will appear here");
         detail.setDragon(null);
         refreshButton();
@@ -104,31 +90,25 @@ public class EggScreen extends ScreenPane {
 
     private void refreshButton() {
         boolean idle = phase == Phase.IDLE || phase == Phase.REVEALED;
-        openButton.setDisable(!idle);
+        openButton.setDisable(!idle || !context.getProfile().canAffordEgg());
         multiButton.setDisable(!idle || !context.getProfile().canAffordEggs(GameRules.MULTI_EGG_COUNT));
-        if (!context.getProfile().canAffordEgg()) {
-            openButton.setText("Top Up Coins");
-            multiButton.setDisable(true);
-        } else {
-            openButton.setText("Open Egg  (" + GameRules.EGG_PRICE + ")");
-        }
+        openButton.setText("Open Egg  (" + GameRules.EGG_PRICE + ")");
         multiButton.setText("Open " + GameRules.MULTI_EGG_COUNT + " Eggs  ("
                 + GameRules.EGG_PRICE * GameRules.MULTI_EGG_COUNT + ")");
     }
 
     private void openEggs(int count) {
         if (!context.getProfile().canAffordEggs(count)) {
-            window.showTopUp();
             return;
         }
-        Set<DragonSpecies> before = new HashSet<>();
+        List<DragonSpecies> before = new ArrayList<>();
         for (OwnedDragon d : context.getProfile().getDragons()) {
             before.add(d.getSpecies());
         }
         hatched = context.getProfile().buyEggs(context.getGacha(), count);
-        newSpecies = new HashSet<>();
+        newSpecies = new ArrayList<>();
         for (OwnedDragon d : hatched) {
-            if (!before.contains(d.getSpecies())) {
+            if (!before.contains(d.getSpecies()) && !newSpecies.contains(d.getSpecies())) {
                 newSpecies.add(d.getSpecies());
             }
         }
@@ -186,28 +166,30 @@ public class EggScreen extends ScreenPane {
 
     private void tick() {
         long elapsed = System.currentTimeMillis() - phaseStart;
-        switch (phase) {
-            case SHAKING -> {
-                int crack = elapsed < 600 ? 0 : elapsed < 1100 ? 1 : elapsed < 1600 ? 2 : 3;
-                if (crack != lastCrack) {
-                    lastCrack = crack;
-                    context.getSound().play(SoundPlayer.Sound.EGG_CRACK);
-                }
-                if (elapsed >= SHAKE_MILLIS) {
-                    phase = Phase.FLASH;
-                    phaseStart = System.currentTimeMillis();
-                    context.getSound().play(SoundPlayer.Sound.EGG_OPEN);
-                }
+        if (phase == Phase.SHAKING) {
+            // the egg cracks a little more every half second
+            int crack = 3;
+            if (elapsed < 600) {
+                crack = 0;
+            } else if (elapsed < 1100) {
+                crack = 1;
+            } else if (elapsed < 1600) {
+                crack = 2;
             }
-            case FLASH -> {
-                if (elapsed >= FLASH_MILLIS) {
-                    phase = Phase.REVEALED;
-                    phaseStart = System.currentTimeMillis();
-                    detail.setDragon(hatched.get(selectedIndex));
-                    refreshButton();
-                }
+            if (crack != lastCrack) {
+                lastCrack = crack;
+                context.getSound().play(SoundPlayer.Sound.EGG_CRACK);
             }
-            default -> { }
+            if (elapsed >= SHAKE_MILLIS) {
+                phase = Phase.FLASH;
+                phaseStart = System.currentTimeMillis();
+                context.getSound().play(SoundPlayer.Sound.EGG_OPEN);
+            }
+        } else if (phase == Phase.FLASH && elapsed >= FLASH_MILLIS) {
+            phase = Phase.REVEALED;
+            phaseStart = System.currentTimeMillis();
+            detail.setDragon(hatched.get(selectedIndex));
+            refreshButton();
         }
     }
 
@@ -230,11 +212,7 @@ public class EggScreen extends ScreenPane {
         String name = d.getSpecies().getShortName();
         g.fillText(name, Math.max(x + 6, x + (w - Draw.width(g.getFont(), name)) / 2), y + 146);
         g.setFont(Theme.font(12, true));
-        Draw.chip(g, "Grade " + d.getGrade().getLabel(), x + 8, y + 156, 20,
-                d.getGrade() == httyd.model.dragon.Grade.SSS ? Theme.GOLD : Theme.PAPER_DARK, Theme.INK);
-        if (d.isAlpha()) {
-            Draw.chip(g, "Alpha", x + w - 62, y + 14, 18, Theme.rgb(0xB34CD6), Color.WHITE);
-        }
+        Draw.chip(g, "Tier " + d.getSpecies().getTier().getLabel(), x + 8, y + 156, 20, Theme.PAPER_DARK, Theme.INK);
         if (newSpecies.contains(d.getSpecies())) {
             Draw.chip(g, "NEW!", x + 8, y + 14, 18, Theme.rgb(0x2E9E52), Color.WHITE);
         }
@@ -297,8 +275,5 @@ public class EggScreen extends ScreenPane {
         g.setFont(Theme.font(16, true));
         g.setFill(Theme.PAPER);
         g.fillText("Your coins: " + context.getProfile().getCoins(), 20, h - 18);
-        g.setFont(Theme.font(13, false));
-        String hint = "Rolls random IVs, a Nature and a " + GameRules.ALPHA_CHANCE_PERCENT + "% Alpha chance";
-        g.fillText(hint, w - 20 - Draw.width(g.getFont(), hint), h - 18);
     }
 }

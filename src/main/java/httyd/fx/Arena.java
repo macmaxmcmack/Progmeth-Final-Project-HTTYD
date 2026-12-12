@@ -59,8 +59,6 @@ public class Arena extends Canvas {
     private final double[] faint = new double[2];
     private final boolean[] gone = new boolean[2];
     private final List<Floater> floaters = new ArrayList<>();
-    private String clockText = "";
-    private boolean clockLow;
     private String banner;
     private Color bannerColor = Theme.GOLD;
     private double bannerAge;
@@ -93,24 +91,11 @@ public class Arena extends Canvas {
         }
         floaters.clear();
         banner = null;
-        clockText = "";
-        clockLow = false;
     }
 
     /** @param field the battlefield to draw */
     public void setField(BattlefieldType field) {
         this.field = field;
-    }
-
-    /**
-     * Shows the text of the clock in the corner.
-     *
-     * @param text the text
-     * @param low  true to draw it in red
-     */
-    public void setClock(String text, boolean low) {
-        this.clockText = text;
-        this.clockLow = low;
     }
 
     /**
@@ -346,12 +331,6 @@ public class Arena extends Canvas {
         double cw = Draw.width(g.getFont(), text) + 20;
         Draw.chip(g, text, Math.floor((w - cw) / 2), 8, 26, overrideLeft > 0 ? Theme.ACCENT : Theme.PAPER,
                 overrideLeft > 0 ? Color.WHITE : Theme.INK);
-        if (!clockText.isEmpty()) {
-            g.setFont(Theme.font(15, true));
-            double tw = Draw.width(g.getFont(), clockText) + 14;
-            Draw.chip(g, clockText, w - tw - 16, 12, 28, clockLow ? Theme.HP_LOW : Theme.PAPER,
-                    clockLow ? Color.WHITE : Theme.INK);
-        }
     }
 
     private void drawInfoBox(GraphicsContext g, Side side, double x, double y, double w) {
@@ -370,10 +349,6 @@ public class Arena extends Canvas {
         g.setFill(Theme.INK);
         g.setFont(Theme.font(18, true));
         g.fillText(c.getName(), left, y + 28);
-        double nameWidth = Draw.width(g.getFont(), c.getName());
-        if (c.getSource().getStar() > 0) {
-            Draw.stars(g, left + nameWidth + 8, y + 13, c.getSource().getStar(), 13, Theme.GOLD);
-        }
         // remaining dragons of the side as little balls
         int alive = engine.remaining(side);
         for (int k = 0; k < 3; k++) {
@@ -434,7 +409,7 @@ public class Arena extends Canvas {
             }
         }
         for (StatModifier m : c.getModifiers()) {
-            String label = shortStat(m) + " " + (m.isDebuff() ? "-" : "+")
+            String label = m.getStat().name() + " " + (m.isDebuff() ? "-" : "+")
                     + (m.getPercent() != 0 ? Math.round(Math.abs(m.getPercent()) * 100) + "%" : String.valueOf(Math.abs(m.getFlat())))
                     + (m.isPermanent() ? "" : " (" + m.getTurnsLeft() + ")");
             double cw = Draw.width(g.getFont(), label) + 14;
@@ -450,14 +425,5 @@ public class Arena extends Canvas {
                 Draw.chip(g, label, sx, sy, 20, Theme.ACCENT_2, Color.WHITE);
             }
         }
-    }
-
-    private static String shortStat(StatModifier m) {
-        return switch (m.getStat()) {
-            case HP -> "HP";
-            case ATK -> "ATK";
-            case DEF -> "DEF";
-            case SPD -> "SPD";
-        };
     }
 }

@@ -5,7 +5,6 @@ import httyd.model.GameRules;
 import httyd.model.dragon.OwnedDragon;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 /**
  * Everything the player owns: coins, the dragon collection and the win/loss record.
@@ -56,23 +55,6 @@ public class Profile {
         this.coins = Math.max(0, coins);
     }
 
-    /**
-     * Adds coins to the balance (used by the free demo top-up). The balance never goes above
-     * {@link GameRules#MAX_COINS}.
-     *
-     * @param amount the coins to add, greater than zero
-     * @return the coins that were really added (less than {@code amount} if the cap was reached)
-     * @throws IllegalArgumentException if {@code amount} is not positive
-     */
-    public int addCoins(int amount) {
-        if (amount <= 0) {
-            throw new IllegalArgumentException("amount must be positive");
-        }
-        int before = coins;
-        coins = (int) Math.min((long) GameRules.MAX_COINS, (long) coins + amount);
-        return coins - before;
-    }
-
     /** @return number of wins */
     public int getWins() {
         return wins;
@@ -111,9 +93,9 @@ public class Profile {
         this.nextId = nextId;
     }
 
-    /** @return an unmodifiable view of the collection */
+    /** @return a copy of the collection, so callers cannot change it */
     public List<OwnedDragon> getDragons() {
-        return List.copyOf(dragons);
+        return new ArrayList<>(dragons);
     }
 
     /**
@@ -130,10 +112,15 @@ public class Profile {
      * Finds a dragon by id.
      *
      * @param id the dragon id
-     * @return the dragon if it is in the collection
+     * @return the dragon, or {@code null} if it is not in the collection
      */
-    public Optional<OwnedDragon> find(int id) {
-        return dragons.stream().filter(d -> d.getId() == id).findFirst();
+    public OwnedDragon find(int id) {
+        for (OwnedDragon d : dragons) {
+            if (d.getId() == id) {
+                return d;
+            }
+        }
+        return null;
     }
 
     /** @return true if the player can pay for an egg */
@@ -163,7 +150,7 @@ public class Profile {
      * @return true if the player can pay for that many eggs at once
      */
     public boolean canAffordEggs(int count) {
-        return count > 0 && coins >= (long) GameRules.EGG_PRICE * count;
+        return count > 0 && coins >= GameRules.EGG_PRICE * count;
     }
 
     /**
@@ -179,46 +166,11 @@ public class Profile {
         if (!canAffordEggs(count)) {
             throw new IllegalStateException("not enough coins");
         }
-        coins -= GameRules.EGG_PRICE * count;
         List<OwnedDragon> hatched = new ArrayList<>();
         for (int i = 0; i < count; i++) {
-            OwnedDragon dragon = gacha.rollDragon(nextId++);
-            dragons.add(dragon);
-            hatched.add(dragon);
+            hatched.add(buyEgg(gacha));
         }
         return hatched;
-    }
-
-    /**
-     * Checks whether a duplicate can be fused into a dragon.
-     *
-     * @param targetId the dragon that gets the star
-     * @param fodderId the duplicate that is consumed
-     * @return true if both exist, are different dragons of the same species and the target is
-     *         below the maximum star level
-     */
-    public boolean canFuse(int targetId, int fodderId) {
-        Optional<OwnedDragon> target = find(targetId);
-        Optional<OwnedDragon> fodder = find(fodderId);
-        return targetId != fodderId && target.isPresent() && fodder.isPresent()
-                && target.get().getSpecies() == fodder.get().getSpecies()
-                && target.get().getStar() < GameRules.MAX_STAR;
-    }
-
-    /**
-     * Fuses a duplicate into another dragon of the same species: the duplicate disappears and
-     * the target gains one star.
-     *
-     * @param targetId the dragon that gets the star
-     * @param fodderId the duplicate that is consumed
-     * @throws IllegalStateException if the fusion is not allowed
-     */
-    public void fuse(int targetId, int fodderId) {
-        if (!canFuse(targetId, fodderId)) {
-            throw new IllegalStateException("these dragons cannot be fused");
-        }
-        find(targetId).orElseThrow().starUp();
-        dragons.removeIf(d -> d.getId() == fodderId);
     }
 
     /**
@@ -229,19 +181,15 @@ public class Profile {
      */
     public int recordResult(BattleEngine.Outcome outcome) {
         int reward;
-        switch (outcome) {
-            case PLAYER_WIN -> {
-                wins++;
-                reward = WIN_REWARD;
-            }
-            case OPPONENT_WIN -> {
-                losses++;
-                reward = LOSS_REWARD;
-            }
-            default -> {
-                draws++;
-                reward = DRAW_REWARD;
-            }
+        if (outcome == BattleEngine.Outcome.PLAYER_WIN) {
+            wins++;
+            reward = WIN_REWARD;
+        } else if (outcome == BattleEngine.Outcome.OPPONENT_WIN) {
+            losses++;
+            reward = LOSS_REWARD;
+        } else {
+            draws++;
+            reward = DRAW_REWARD;
         }
         coins += reward;
         return reward;

@@ -1,18 +1,13 @@
 package httyd.data;
 
-import httyd.model.GameRules;
 import httyd.model.dragon.DragonSpecies;
-import httyd.model.dragon.Nature;
 import httyd.model.dragon.OwnedDragon;
 import httyd.model.dragon.Tier;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
 
 /**
- * The dragon egg: rolls a species by rarity, then the stat deviations (IV), a nature and the
- * chance of an Alpha dragon.
+ * The dragon egg: rolls a species by rarity.
  */
 public class GachaService {
     private final DragonRepository repository;
@@ -36,32 +31,21 @@ public class GachaService {
         double[] weights = new double[all.size()];
         for (int i = 0; i < all.size(); i++) {
             Tier tier = all.get(i).getTier();
-            long sameTier = all.stream().filter(s -> s.getTier() == tier).count();
+            int sameTier = 0;
+            for (DragonSpecies other : all) {
+                if (other.getTier() == tier) {
+                    sameTier++;
+                }
+            }
             double weight = tier.getDropWeight() / (double) sameTier;
             boolean rare = tier == Tier.S || tier == Tier.A;
-            weights[i] = weight * (rare ? rarityPercent / 100.0 : 100.0 / rarityPercent);
+            if (rare) {
+                weights[i] = weight * rarityPercent / 100.0;
+            } else {
+                weights[i] = weight * 100.0 / rarityPercent;
+            }
         }
         return weights;
-    }
-
-    /**
-     * Gives the chance of every species in a normal egg. These are the same numbers that
-     * {@link #pickSpecies(int)} uses, so what the player reads is what the egg does.
-     *
-     * @return the chance of each species as a fraction (all values add up to 1), in repository order
-     */
-    public Map<DragonSpecies, Double> odds() {
-        double[] weights = weights(100);
-        double total = 0;
-        for (double w : weights) {
-            total += w;
-        }
-        Map<DragonSpecies, Double> result = new LinkedHashMap<>();
-        List<DragonSpecies> all = repository.all();
-        for (int i = 0; i < all.size(); i++) {
-            result.put(all.get(i), weights[i] / total);
-        }
-        return result;
     }
 
     /**
@@ -88,30 +72,12 @@ public class GachaService {
     }
 
     /**
-     * Rolls a whole dragon from an egg.
+     * Hatches a dragon from an egg.
      *
      * @param id the id for the new dragon
-     * @return the new dragon at 1 star
+     * @return the new dragon
      */
     public OwnedDragon rollDragon(int id) {
-        return rollDragon(id, pickSpecies(100));
-    }
-
-    /**
-     * Rolls the variation (IV, nature, Alpha) for a chosen species.
-     *
-     * @param id      the id for the new dragon
-     * @param species the species
-     * @return the new dragon at 1 star
-     */
-    public OwnedDragon rollDragon(int id, DragonSpecies species) {
-        Nature[] natures = Nature.values();
-        return new OwnedDragon(id, species, rollIv(), rollIv(), rollIv(), rollIv(),
-                natures[random.nextInt(natures.length)],
-                random.nextInt(100) < GameRules.ALPHA_CHANCE_PERCENT, 1);
-    }
-
-    private int rollIv() {
-        return OwnedDragon.IV_MIN + random.nextInt(OwnedDragon.IV_MAX - OwnedDragon.IV_MIN + 1);
+        return new OwnedDragon(id, pickSpecies(100));
     }
 }

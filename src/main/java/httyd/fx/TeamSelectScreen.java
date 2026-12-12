@@ -6,12 +6,9 @@ import httyd.model.dragon.Stat;
 import httyd.model.item.ItemType;
 import httyd.model.player.Difficulty;
 import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.EnumMap;
-import java.util.LinkedHashSet;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 import javafx.geometry.Insets;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -35,9 +32,9 @@ public class TeamSelectScreen extends ScreenPane {
     private final List<DragonTile> tiles = new ArrayList<>();
     private final List<Integer> teamIds = new ArrayList<>();
     private final TeamSlot[] slots = new TeamSlot[GameRules.DECK_SIZE];
-    private final Set<ItemType> items = new LinkedHashSet<>();
-    private final Map<ItemType, RetroButton> itemButtons = new EnumMap<>(ItemType.class);
-    private final Map<Difficulty, RetroButton> difficultyButtons = new EnumMap<>(Difficulty.class);
+    private final List<ItemType> items = new ArrayList<>();
+    private final HashMap<ItemType, RetroButton> itemButtons = new HashMap<>();
+    private final HashMap<Difficulty, RetroButton> difficultyButtons = new HashMap<>();
     private final Label itemHint = new Label(" ");
     private final RetroButton nextButton = new RetroButton("Choose Field", Theme.ACCENT);
     private Difficulty difficulty = Difficulty.NORMAL;
@@ -48,7 +45,7 @@ public class TeamSelectScreen extends ScreenPane {
      */
     public TeamSelectScreen(GameWindow window, GameContext context) {
         super(window, context);
-        content.setTop(header("Choose Team & Items", "Main Menu", window::showMenu));
+        content.setTop(header("Choose Team & Items", "Main Menu", () -> window.showMenu()));
 
         Label hint = new Label("Click a dragon to add it to or remove it from your team (pick 3)");
         hint.setTextFill(Theme.PAPER);
@@ -132,16 +129,18 @@ public class TeamSelectScreen extends ScreenPane {
 
     @Override
     public void onShow() {
-        teamIds.removeIf(id -> context.getProfile().find(id).isEmpty());
+        // forget team members that are no longer in the collection
+        for (int i = teamIds.size() - 1; i >= 0; i--) {
+            if (context.getProfile().find(teamIds.get(i)) == null) {
+                teamIds.remove(i);
+            }
+        }
         rebuildTiles();
     }
 
     private void rebuildTiles() {
-        List<OwnedDragon> dragons = new ArrayList<>(context.getProfile().getDragons());
-        dragons.sort(Comparator
-                .comparing((OwnedDragon d) -> d.getSpecies().getTier()).reversed()
-                .thenComparing(d -> d.getSpecies().getName())
-                .thenComparingInt(OwnedDragon::getId));
+        List<OwnedDragon> dragons = context.getProfile().getDragons();
+        Collections.sort(dragons);
         tiles.clear();
         for (OwnedDragon dragon : dragons) {
             tiles.add(new DragonTile(dragon, () -> toggleDragon(dragon)));
@@ -163,7 +162,9 @@ public class TeamSelectScreen extends ScreenPane {
 
     private void toggleItem(ItemType type) {
         context.getSound().play(SoundPlayer.Sound.CLICK);
-        if (!items.remove(type) && items.size() < GameRules.BAG_SIZE) {
+        if (items.contains(type)) {
+            items.remove(type);
+        } else if (items.size() < GameRules.BAG_SIZE) {
             items.add(type);
         }
         refreshState();
@@ -173,7 +174,7 @@ public class TeamSelectScreen extends ScreenPane {
         if (slot >= teamIds.size()) {
             return null;
         }
-        return context.getProfile().find(teamIds.get(slot)).orElse(null);
+        return context.getProfile().find(teamIds.get(slot));
     }
 
     private void refreshState() {
@@ -186,13 +187,14 @@ public class TeamSelectScreen extends ScreenPane {
         for (TeamSlot slot : slots) {
             slot.refresh();
         }
-        for (Map.Entry<ItemType, RetroButton> entry : itemButtons.entrySet()) {
-            boolean on = items.contains(entry.getKey());
-            entry.getValue().setColor(on ? Theme.ACCENT : Theme.ACCENT_2);
-            entry.getValue().setDisable(!on && items.size() >= GameRules.BAG_SIZE);
+        for (ItemType type : ItemType.values()) {
+            boolean on = items.contains(type);
+            RetroButton button = itemButtons.get(type);
+            button.setColor(on ? Theme.ACCENT : Theme.ACCENT_2);
+            button.setDisable(!on && items.size() >= GameRules.BAG_SIZE);
         }
-        for (Map.Entry<Difficulty, RetroButton> entry : difficultyButtons.entrySet()) {
-            entry.getValue().setColor(entry.getKey() == difficulty ? Theme.ACCENT : Theme.ACCENT_2);
+        for (Difficulty d : Difficulty.values()) {
+            difficultyButtons.get(d).setColor(d == difficulty ? Theme.ACCENT : Theme.ACCENT_2);
         }
         boolean ready = teamIds.size() == GameRules.DECK_SIZE;
         nextButton.setDisable(!ready);
@@ -204,7 +206,7 @@ public class TeamSelectScreen extends ScreenPane {
         for (int i = 0; i < GameRules.DECK_SIZE; i++) {
             team.add(dragonAt(i));
         }
-        window.showFieldSelect(new MatchSetup(team, List.copyOf(items), difficulty));
+        window.showFieldSelect(new MatchSetup(team, new ArrayList<>(items), difficulty));
     }
 
     /** One row of the team list: picture, name, battle stats and move buttons. */
@@ -293,7 +295,7 @@ public class TeamSelectScreen extends ScreenPane {
                 g.fillText("HP " + dragon.getBattleHp() + "  ATK " + dragon.getStat(Stat.ATK)
                         + "  DEF " + dragon.getStat(Stat.DEF) + "  SPD " + dragon.getStat(Stat.SPD), 90, 46);
                 g.fillText(dragon.getSpecies().getDragonClass().getDisplayName()
-                        + "  Grade " + dragon.getGrade().getLabel(), 90, 61);
+                        + "  Tier " + dragon.getSpecies().getTier().getLabel(), 90, 61);
             }
         }
     }

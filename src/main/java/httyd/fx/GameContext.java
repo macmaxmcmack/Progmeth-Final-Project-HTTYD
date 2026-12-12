@@ -47,7 +47,10 @@ public class GameContext {
         Random random = new Random();
         GachaService gacha = new GachaService(repository, random);
         SaveManager saveManager = new SaveManager(SaveManager.defaultFile(), repository);
-        Profile profile = saveManager.load().orElseGet(() -> Profile.createNew(gacha));
+        Profile profile = saveManager.load();
+        if (profile == null) {
+            profile = Profile.createNew(gacha);
+        }
         GameContext context = new GameContext(repository, profile, saveManager, gacha, new SoundPlayer(), random);
         context.save();
         return context;

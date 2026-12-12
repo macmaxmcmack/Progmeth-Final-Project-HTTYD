@@ -14,8 +14,8 @@ import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 
 /**
- * The full information card of one dragon: picture, class, grade, nature, stats with their IV bonus,
- * passive skill and the three moves.
+ * The full information card of one dragon: picture, class, tier, stats, passive skill and the
+ * three moves.
  */
 public class DragonDetailPane extends Canvas {
     private static final double W = 430;
@@ -23,9 +23,6 @@ public class DragonDetailPane extends Canvas {
 
     private final int[] maxBase = new int[Stat.values().length];
     private OwnedDragon dragon;
-    private DragonSpecies species;
-    private double dropChance;
-    private int ownedCount;
     private String hint = "Select a dragon to see its details";
 
     /**
@@ -44,22 +41,6 @@ public class DragonDetailPane extends Canvas {
     /** @param dragon the dragon to show, or {@code null} to show the hint text */
     public void setDragon(OwnedDragon dragon) {
         this.dragon = dragon;
-        this.species = null;
-        redraw();
-    }
-
-    /**
-     * Shows a species instead of one owned dragon: base stats, moves and how often an egg gives it.
-     *
-     * @param species    the species, or {@code null} to show the hint text
-     * @param dropChance the chance of this species in one egg, as a fraction
-     * @param ownedCount how many of this species the player owns
-     */
-    public void setSpecies(DragonSpecies species, double dropChance, int ownedCount) {
-        this.dragon = null;
-        this.species = species;
-        this.dropChance = dropChance;
-        this.ownedCount = ownedCount;
         redraw();
     }
 
@@ -69,17 +50,6 @@ public class DragonDetailPane extends Canvas {
         redraw();
     }
 
-    /**
-     * Formats a chance for display.
-     *
-     * @param fraction the chance from 0 to 1
-     * @return text such as "2.5%"
-     */
-    static String formatPercent(double fraction) {
-        double percent = fraction * 100;
-        return (percent == Math.rint(percent) ? String.valueOf((long) percent) : String.format(java.util.Locale.US, "%.2f", percent)) + "%";
-    }
-
     private void redraw() {
         GraphicsContext g = getGraphicsContext2D();
         g.setImageSmoothing(false);
@@ -87,14 +57,13 @@ public class DragonDetailPane extends Canvas {
         g.fillRect(0, 0, W, H);
         g.setFill(Theme.PAPER);
         g.fillRect(4, 4, W - 8, H - 8);
-        if (dragon == null && species == null) {
+        if (dragon == null) {
             g.setFill(Theme.INK);
             g.setFont(Theme.font(18, false));
             Draw.centered(g, hint, W / 2, H / 2);
             return;
         }
-        boolean owned = dragon != null;
-        DragonSpecies species = owned ? dragon.getSpecies() : this.species;
+        DragonSpecies species = dragon.getSpecies();
         DragonClass dragonClass = species.getDragonClass();
         Color classColor = Theme.rgb(dragonClass.getColorRgb());
 
@@ -111,24 +80,7 @@ public class DragonDetailPane extends Canvas {
         g.setFont(Theme.font(14, true));
         double cx = x;
         cx += Draw.chip(g, dragonClass.getDisplayName(), cx, 46, 22, classColor, Color.WHITE) + 6;
-        cx += Draw.chip(g, "Tier " + species.getTier().getLabel(), cx, 46, 22, Theme.PAPER_DARK, Theme.INK) + 6;
-        if (owned && dragon.isAlpha()) {
-            Draw.chip(g, "Alpha", cx, 46, 22, Theme.rgb(0xB34CD6), Color.WHITE);
-        }
-        g.setFont(Theme.font(14, false));
-        g.setFill(Theme.INK);
-        if (!owned) {
-            g.fillText("Chance in an egg: " + formatPercent(dropChance), x, 90);
-            g.fillText(ownedCount == 0 ? "You do not own this dragon yet" : "You own " + ownedCount, x, 112);
-            g.fillText("Base stats (before IV and Nature)", x, 134);
-        } else {
-            g.fillText("Grade " + dragon.getGrade().getLabel() + " (" + dragon.getGrade().getDisplayName() + ")", x, 90);
-            g.fillText("Nature: " + dragon.getNature().getDisplayName() + "  " + dragon.getNature().getSummary(), x, 112);
-            String starText = dragon.isTitanWing() ? "Titan Wing  (passive +50%)"
-                    : dragon.getStar() + (dragon.getStar() == 1 ? " star" : " stars");
-            g.fillText(starText, x + (dragon.getStar() > 0 ? dragon.getStar() * 18 + 4 : 0), 134);
-            Draw.stars(g, x, 121, dragon.getStar(), 16, Theme.GOLD);
-        }
+        Draw.chip(g, "Tier " + species.getTier().getLabel(), cx, 46, 22, Theme.PAPER_DARK, Theme.INK);
 
         // stats
         double y = 176;
@@ -136,30 +88,20 @@ public class DragonDetailPane extends Canvas {
             g.setFill(Theme.INK);
             g.setFont(Theme.font(14, true));
             g.fillText(stat.getDisplayName(), 16, y + 14);
-            int value = owned ? dragon.getStat(stat) : species.getBase(stat);
-            double ratio = value / (maxBase[stat.ordinal()] * (owned ? 1.35 : 1.0));
-            Color barColor = switch (stat) {
-                case HP -> Theme.HP_GOOD;
-                case ATK -> Theme.ACCENT;
-                case DEF -> Theme.ACCENT_2;
-                case SPD -> Theme.GOLD;
-            };
-            Draw.bar(g, 130, y, 170, 18, ratio, barColor);
+            int value = dragon.getStat(stat);
+            double ratio = value / (double) maxBase[stat.ordinal()];
+            Draw.bar(g, 130, y, 170, 18, ratio, barColor(stat));
             g.setFill(Theme.INK);
-            int battleHp = owned ? dragon.getBattleHp() : value * GameRules.HP_SCALE;
-            String valueText = stat == Stat.HP ? value + " (x3 = " + battleHp + ")" : String.valueOf(value);
-            g.fillText(valueText, 308, y + 14);
-            if (owned) {
-                int iv = dragon.getIv(stat);
-                g.setFill(iv > 0 ? Theme.rgb(0x1E8A3A) : iv < 0 ? Theme.rgb(0xB5322A) : Theme.rgb(0x6C6C6C));
-                g.setFont(Theme.font(12, true));
-                g.fillText("IV " + (iv > 0 ? "+" : "") + iv, 16, y + 28);
+            String valueText = String.valueOf(value);
+            if (stat == Stat.HP) {
+                valueText = value + " (x" + GameRules.HP_SCALE + " = " + dragon.getBattleHp() + ")";
             }
+            g.fillText(valueText, 308, y + 14);
             y += 36;
         }
         g.setFill(Theme.INK);
         g.setFont(Theme.font(13, false));
-        g.fillText("Signature shots: " + (owned ? dragon.getShotLimit() : species.getShotLimit()) + "   Crit rate: "
+        g.fillText("Signature shots: " + dragon.getShotLimit() + "   Crit rate: "
                 + Math.round(species.getCritRate() * 100) + "%", 16, y + 6);
         y += 18;
 
@@ -183,6 +125,19 @@ public class DragonDetailPane extends Canvas {
             g.setFill(Theme.INK);
             g.setFont(Theme.font(12, false));
             y = Draw.wrapped(g, move.getDescription(), 16, y + 31, W - 36, 16) - 6;
+        }
+    }
+
+    private static Color barColor(Stat stat) {
+        switch (stat) {
+            case HP:
+                return Theme.HP_GOOD;
+            case ATK:
+                return Theme.ACCENT;
+            case DEF:
+                return Theme.ACCENT_2;
+            default:
+                return Theme.GOLD;
         }
     }
 }

@@ -33,7 +33,7 @@ class FullMatchSimulationTest {
                 BotPlayer stand = BotFactory.create(Difficulty.EASY, REPO, random);
                 Player human = new Player("Player", stand.getTeam(), stand.getBag());
                 BattlefieldType field = BattlefieldType.values()[random.nextInt(BattlefieldType.values().length)];
-                BattleSession session = new BattleSession(human, bot, field, random, TimeSource.system());
+                BattleSession session = new BattleSession(human, bot, field, random);
                 session.start();
                 int guard = 0;
                 while (session.getEngine().getPhase() != BattleEngine.Phase.FINISHED) {
@@ -85,7 +85,7 @@ class FullMatchSimulationTest {
         BotPlayer bot = BotFactory.create(Difficulty.HARD, REPO, random);
         BotPlayer stand = BotFactory.create(Difficulty.EASY, REPO, random);
         Player human = new Player("Player", stand.getTeam(), stand.getBag());
-        BattleSession session = new BattleSession(human, bot, BattlefieldType.PLAINS, random, TimeSource.system());
+        BattleSession session = new BattleSession(human, bot, BattlefieldType.PLAINS, random);
         session.start();
         while (session.getEngine().getPhase() != BattleEngine.Phase.FINISHED) {
             playOneStep(session, random);

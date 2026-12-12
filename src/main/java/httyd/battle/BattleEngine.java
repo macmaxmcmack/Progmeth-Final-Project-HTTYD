@@ -1,6 +1,7 @@
 package httyd.battle;
 
 import httyd.model.GameRules;
+import httyd.model.dragon.OwnedDragon;
 import httyd.model.dragon.Stat;
 import httyd.model.field.Battlefield;
 import httyd.model.field.BattlefieldType;
@@ -10,12 +11,9 @@ import httyd.model.skill.Move;
 import httyd.model.skill.MoveEffect;
 import httyd.model.skill.MoveKind;
 import java.util.ArrayList;
-import java.util.EnumMap;
-import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
-import java.util.Set;
 
 /**
  * The rules of the game without any user interface. The engine is a state machine: it waits for
@@ -31,16 +29,15 @@ public class BattleEngine {
     public enum Outcome { PLAYER_WIN, OPPONENT_WIN, DRAW }
 
     /** Why the match ended. */
-    public enum EndReason { KNOCKOUT, TIMEOUT, FORFEIT, TURN_LIMIT }
+    public enum EndReason { KNOCKOUT, FORFEIT, TURN_LIMIT }
 
-    private final Map<Side, Player> players = new EnumMap<>(Side.class);
-    private final Map<Side, List<Combatant>> teams = new EnumMap<>(Side.class);
-    private final Map<Side, Integer> activeIndex = new EnumMap<>(Side.class);
+    private final HashMap<Side, Player> players = new HashMap<>();
+    private final HashMap<Side, List<Combatant>> teams = new HashMap<>();
+    private final HashMap<Side, Integer> activeIndex = new HashMap<>();
     private final Battlefield field;
     private final BattleLog log = new BattleLog();
     private final Random random;
-    private final BattleClock clock;
-    private final Set<Side> pendingReplacement = EnumSet.noneOf(Side.class);
+    private final List<Side> pendingReplacement = new ArrayList<>();
 
     private Side current;
     private Phase phase = Phase.WAITING_ACTION;
@@ -56,18 +53,17 @@ public class BattleEngine {
      * @param opponent  the other side
      * @param fieldType the battlefield drawn for this match
      * @param random    the random source (a seeded one makes the match repeatable)
-     * @param time      the time source for the clocks
      */
-    public BattleEngine(Player player, Player opponent, BattlefieldType fieldType,
-                        Random random, TimeSource time) {
+    public BattleEngine(Player player, Player opponent, BattlefieldType fieldType, Random random) {
         players.put(Side.PLAYER, player);
         players.put(Side.OPPONENT, opponent);
         this.field = new Battlefield(fieldType);
         this.random = random;
-        this.clock = new BattleClock(time);
         for (Side side : Side.values()) {
             List<Combatant> list = new ArrayList<>();
-            players.get(side).getTeam().forEach(d -> list.add(new Combatant(side, d)));
+            for (OwnedDragon d : players.get(side).getTeam()) {
+                list.add(new Combatant(side, d));
+            }
             teams.put(side, list);
             activeIndex.put(side, 0);
         }
@@ -100,11 +96,6 @@ public class BattleEngine {
         return field;
     }
 
-    /** @return the clocks */
-    public BattleClock getClock() {
-        return clock;
-    }
-
     /** @return number of actions performed so far */
     public int getActionCount() {
         return actionCount;
@@ -123,7 +114,7 @@ public class BattleEngine {
      * @return all three dragons of that side, fainted or not
      */
     public List<Combatant> getTeam(Side side) {
-        return List.copyOf(teams.get(side));
+        return new ArrayList<>(teams.get(side));
     }
 
     /**
@@ -139,12 +130,18 @@ public class BattleEngine {
      * @return how many dragons of that side have not fainted
      */
     public int remaining(Side side) {
-        return (int) teams.get(side).stream().filter(c -> !c.isFainted()).count();
+        int count = 0;
+        for (Combatant c : teams.get(side)) {
+            if (!c.isFainted()) {
+                count++;
+            }
+        }
+        return count;
     }
 
     /** @return the sides that must still choose a replacement dragon */
-    public Set<Side> getPendingReplacements() {
-        return EnumSet.copyOf(pendingReplacement.isEmpty() ? EnumSet.noneOf(Side.class) : pendingReplacement);
+    public List<Side> getPendingReplacements() {
+        return new ArrayList<>(pendingReplacement);
     }
 
     /**
@@ -159,17 +156,23 @@ public class BattleEngine {
             return false;
         }
         Combatant me = getActive(side);
-        return switch (action) {
-            case BattleAction.Attack a -> switch (a.kind()) {
-                case TYPELESS -> true;
-                case SIGNATURE -> me.getShots() > 0;
-                case ULTIMATE -> me.isUltimateReady();
-            };
-            case BattleAction.UseItem u -> u.bagIndex() >= 0
-                    && u.bagIndex() < players.get(side).getBag().size()
-                    && players.get(side).getBag().get(u.bagIndex()).isUseful(me);
-            case BattleAction.Rest r -> me.getShots() < me.getMaxShots();
-        };
+        if (action instanceof BattleAction.Attack) {
+            MoveKind kind = ((BattleAction.Attack) action).getKind();
+            if (kind == MoveKind.SIGNATURE) {
+                return me.getShots() > 0;
+            }
+            if (kind == MoveKind.ULTIMATE) {
+                return me.isUltimateReady();
+            }
+            return true;
+        }
+        if (action instanceof BattleAction.UseItem) {
+            int index = ((BattleAction.UseItem) action).getBagIndex();
+            List<Item> bag = players.get(side).getBag();
+            return index >= 0 && index < bag.size() && bag.get(index).isUseful(me);
+        }
+        // Rest
+        return me.getShots() < me.getMaxShots();
     }
 
     // ------------------------------------------------------------------ flow
@@ -194,8 +197,10 @@ public class BattleEngine {
             first = Side.PLAYER;
         } else if (opponentSpeed > playerSpeed) {
             first = Side.OPPONENT;
+        } else if (random.nextBoolean()) {
+            first = Side.PLAYER;
         } else {
-            first = random.nextBoolean() ? Side.PLAYER : Side.OPPONENT;
+            first = Side.OPPONENT;
         }
         log.message(getActive(first).getName() + " is faster and moves first!");
         beginTurn(first);
@@ -216,22 +221,20 @@ public class BattleEngine {
         Side actor = current;
         Combatant me = getActive(actor);
         Combatant foe = getActive(actor.other());
-        clock.stop();
         actionCount++;
         me.getPassive().onTurnStart(me, log);
         boolean terrainShifted = false;
 
-        switch (action) {
-            case BattleAction.Attack a -> terrainShifted = attack(me, foe, a.kind());
-            case BattleAction.UseItem u -> {
-                Item item = players.get(actor).getBag().remove(u.bagIndex());
-                log.add(EventType.ITEM, actor, players.get(actor).getName() + " uses " + item.getDisplayName(), 0);
-                item.use(me, log);
-            }
-            case BattleAction.Rest r -> {
-                int added = me.addShots(GameRules.REST_RELOAD_SHOTS);
-                log.add(EventType.REST, actor, me.getName() + " rests and reloads +" + added, added);
-            }
+        if (action instanceof BattleAction.Attack) {
+            terrainShifted = attack(me, foe, ((BattleAction.Attack) action).getKind());
+        } else if (action instanceof BattleAction.UseItem) {
+            int index = ((BattleAction.UseItem) action).getBagIndex();
+            Item item = players.get(actor).getBag().remove(index);
+            log.add(EventType.ITEM, actor, players.get(actor).getName() + " uses " + item.getDisplayName(), 0);
+            item.use(me, log);
+        } else {
+            int added = me.addShots(GameRules.REST_RELOAD_SHOTS);
+            log.add(EventType.REST, actor, me.getName() + " rests and reloads +" + added, added);
         }
 
         if (!me.isFainted()) {
@@ -269,19 +272,6 @@ public class BattleEngine {
     }
 
     /**
-     * Ends the match if the side that is thinking ran out of time.
-     *
-     * @return the events, empty if nobody timed out
-     */
-    public List<BattleEvent> checkTimeout() {
-        if (phase == Phase.WAITING_ACTION && clock.isExpired(current)) {
-            log.message(players.get(current).getName() + " ran out of time!");
-            finish(current.other() == Side.PLAYER ? Outcome.PLAYER_WIN : Outcome.OPPONENT_WIN, EndReason.TIMEOUT);
-        }
-        return log.drain();
-    }
-
-    /**
      * A side gives up.
      *
      * @param side the side that gives up
@@ -290,21 +280,13 @@ public class BattleEngine {
     public List<BattleEvent> forfeit(Side side) {
         if (phase != Phase.FINISHED) {
             log.message(players.get(side).getName() + " gives up");
-            finish(side == Side.PLAYER ? Outcome.OPPONENT_WIN : Outcome.PLAYER_WIN, EndReason.FORFEIT);
+            if (side == Side.PLAYER) {
+                finish(Outcome.OPPONENT_WIN, EndReason.FORFEIT);
+            } else {
+                finish(Outcome.PLAYER_WIN, EndReason.FORFEIT);
+            }
         }
         return log.drain();
-    }
-
-    /** Pauses the turn clock without charging time (used while the GUI plays an animation). */
-    public void suspendClock() {
-        clock.discard();
-    }
-
-    /** Restarts the turn clock of the side to act, after an animation finished. */
-    public void resumeClock() {
-        if (phase == Phase.WAITING_ACTION && players.get(current).isTimed()) {
-            clock.startFresh(current);
-        }
     }
 
     // ------------------------------------------------------------------ internals
@@ -312,11 +294,6 @@ public class BattleEngine {
     private void beginTurn(Side side) {
         current = side;
         phase = Phase.WAITING_ACTION;
-        if (players.get(side).isTimed()) {
-            clock.start(side);
-        } else {
-            clock.stop();
-        }
     }
 
     private void sendOut(Side side, int index) {
@@ -342,8 +319,12 @@ public class BattleEngine {
         AttackContext ctx = new AttackContext(me, foe, move, field, log, random);
         List<MoveEffect> effects = new ArrayList<>(move.getEffects());
         effects.addAll(me.getPassive().extraEffects(kind));
-        effects.forEach(e -> e.modifyAttack(ctx));
-        effects.forEach(e -> e.onUse(ctx));
+        for (MoveEffect e : effects) {
+            e.modifyAttack(ctx);
+        }
+        for (MoveEffect e : effects) {
+            e.onUse(ctx);
+        }
 
         if (move.getPower() > 0) {
             resolveDamage(ctx, effects, kind);
@@ -376,8 +357,10 @@ public class BattleEngine {
             }
         }
 
-        double typeMultiplier = move.isElemental()
-                ? TypeChart.multiplier(me.getDragonClass(), foe.getDragonClass()) : 1.0;
+        double typeMultiplier = 1.0;
+        if (move.isElemental()) {
+            typeMultiplier = TypeChart.multiplier(me.getDragonClass(), foe.getDragonClass());
+        }
         if (typeMultiplier > 1.0) {
             log.message("Type advantage! Damage increased");
         } else if (typeMultiplier < 1.0) {
@@ -392,11 +375,16 @@ public class BattleEngine {
                     + me.getPassive().critChanceBonus(kind) + ctx.getCritBonus();
             boolean crit = ctx.isForcedCrit() || random.nextDouble() < critChance;
 
-            double power = move.getPower() * (hits > 1 ? 1.2 / hits : 1.0);
+            double power = move.getPower();
+            if (hits > 1) {
+                power = power * 1.2 / hits;
+            }
             double multiplier = typeMultiplier
                     * me.getPassive().outgoingDamageMultiplier(kind)
-                    * foe.getPassive().incomingDamageMultiplier(kind, crit)
-                    * (crit ? GameRules.CRIT_MULTIPLIER : 1.0);
+                    * foe.getPassive().incomingDamageMultiplier(kind, crit);
+            if (crit) {
+                multiplier *= GameRules.CRIT_MULTIPLIER;
+            }
             int damage = DamageCalculator.toDamage(DamageCalculator.baseDamage(attack, defense) * power * multiplier);
 
             int dealt = foe.takeDamage(damage);
@@ -409,12 +397,14 @@ public class BattleEngine {
             foe.getPassive().onAttacked(foe, me, dealt, kind, log);
         }
         if (!foe.isFainted()) {
-            effects.forEach(e -> e.afterHit(ctx));
+            for (MoveEffect e : effects) {
+                e.afterHit(ctx);
+            }
         }
     }
 
     private void resolveKnockouts(Side actor) {
-        Set<Side> fainted = EnumSet.noneOf(Side.class);
+        List<Side> fainted = new ArrayList<>();
         for (Side side : Side.values()) {
             Combatant active = getActive(side);
             if (active.isFainted()) {
@@ -424,19 +414,29 @@ public class BattleEngine {
         }
         boolean playerOut = remaining(Side.PLAYER) == 0;
         boolean opponentOut = remaining(Side.OPPONENT) == 0;
-        if (playerOut || opponentOut) {
-            Outcome result = playerOut && opponentOut ? Outcome.DRAW
-                    : playerOut ? Outcome.OPPONENT_WIN : Outcome.PLAYER_WIN;
-            finish(result, EndReason.KNOCKOUT);
+        if (playerOut && opponentOut) {
+            finish(Outcome.DRAW, EndReason.KNOCKOUT);
+            return;
+        }
+        if (playerOut) {
+            finish(Outcome.OPPONENT_WIN, EndReason.KNOCKOUT);
+            return;
+        }
+        if (opponentOut) {
+            finish(Outcome.PLAYER_WIN, EndReason.KNOCKOUT);
             return;
         }
         if (actionCount >= GameRules.MAX_ACTIONS) {
             log.message("Turn limit reached. The winner is decided by remaining HP");
             double playerHp = hpRatio(Side.PLAYER);
             double opponentHp = hpRatio(Side.OPPONENT);
-            Outcome result = Math.abs(playerHp - opponentHp) < 1e-9 ? Outcome.DRAW
-                    : playerHp > opponentHp ? Outcome.PLAYER_WIN : Outcome.OPPONENT_WIN;
-            finish(result, EndReason.TURN_LIMIT);
+            if (Math.abs(playerHp - opponentHp) < 1e-9) {
+                finish(Outcome.DRAW, EndReason.TURN_LIMIT);
+            } else if (playerHp > opponentHp) {
+                finish(Outcome.PLAYER_WIN, EndReason.TURN_LIMIT);
+            } else {
+                finish(Outcome.OPPONENT_WIN, EndReason.TURN_LIMIT);
+            }
             return;
         }
         current = actor.other();
@@ -445,25 +445,30 @@ public class BattleEngine {
         } else {
             phase = Phase.WAITING_REPLACEMENT;
             pendingReplacement.addAll(fainted);
-            clock.stop();
         }
     }
 
     private double hpRatio(Side side) {
-        return teams.get(side).stream().mapToDouble(c -> (double) c.getCurrentHp() / c.getMaxHp()).sum();
+        double sum = 0;
+        for (Combatant c : teams.get(side)) {
+            sum += (double) c.getCurrentHp() / c.getMaxHp();
+        }
+        return sum;
     }
 
     private void finish(Outcome result, EndReason reason) {
-        clock.stop();
         phase = Phase.FINISHED;
         outcome = result;
         endReason = reason;
         pendingReplacement.clear();
-        String text = switch (result) {
-            case PLAYER_WIN -> "The player wins!";
-            case OPPONENT_WIN -> "The player is defeated";
-            case DRAW -> "It's a draw!";
-        };
+        String text;
+        if (result == Outcome.PLAYER_WIN) {
+            text = "The player wins!";
+        } else if (result == Outcome.OPPONENT_WIN) {
+            text = "The player is defeated";
+        } else {
+            text = "It's a draw!";
+        }
         log.add(EventType.END, null, text, 0);
     }
 }

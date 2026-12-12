@@ -41,14 +41,7 @@ public final class BotFactory {
             if (!used.add(species.getId())) {
                 continue;
             }
-            OwnedDragon rolled = gacha.rollDragon(id++, species);
-            if (difficulty == Difficulty.HARD) {
-                OwnedDragon second = gacha.rollDragon(id++, species);
-                if (second.getGrade().ordinal() > rolled.getGrade().ordinal()) {
-                    rolled = second;
-                }
-            }
-            team.add(rolled);
+            team.add(new OwnedDragon(id++, species));
         }
         List<ItemType> types = new ArrayList<>(List.of(ItemType.values()));
         List<Item> bag = new ArrayList<>();

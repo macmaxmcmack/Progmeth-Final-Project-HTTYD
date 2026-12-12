@@ -1,6 +1,5 @@
 package httyd.fx;
 
-import httyd.model.dragon.Grade;
 import httyd.model.dragon.OwnedDragon;
 import javafx.scene.Cursor;
 import javafx.scene.canvas.Canvas;
@@ -97,18 +96,10 @@ public class DragonTile extends Canvas {
         g.setFont(Theme.font(12, false));
         String className = dragon.getSpecies().getDragonClass().getDisplayName();
         g.fillText(className, 8, 126);
-        if (dragon.getStar() > 0) {
-            Draw.stars(g, 8 + Draw.width(g.getFont(), className) + 6, 114, dragon.getStar(), 12, Theme.GOLD);
-        }
-        Grade grade = dragon.getGrade();
+        String tier = dragon.getSpecies().getTier().getLabel();
         g.setFont(Theme.font(12, true));
-        Color gradeColor = grade == Grade.SSS ? Theme.GOLD : grade == Grade.A ? Theme.rgb(0x8FD694) : Theme.rgb(0xB8B8B8);
-        double chipW = Draw.width(g.getFont(), grade.getLabel()) + 14;
-        Draw.chip(g, grade.getLabel(), w - chipW - 6, 114, 18, gradeColor, Theme.INK);
-        if (dragon.isAlpha()) {
-            g.setFont(Theme.font(11, true));
-            Draw.chip(g, "Alpha", w - 52, 14, 17, Theme.rgb(0xB34CD6), Color.WHITE);
-        }
+        double chipW = Draw.width(g.getFont(), tier) + 14;
+        Draw.chip(g, tier, w - chipW - 6, 114, 18, Theme.PAPER_DARK, Theme.INK);
         if (badge > 0) {
             g.setFill(Theme.INK);
             g.fillOval(5, 12, 26, 26);
