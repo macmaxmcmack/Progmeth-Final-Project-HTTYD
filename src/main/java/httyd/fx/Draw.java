@@ -1,11 +1,9 @@
 package httyd.fx;
 
-import java.text.BreakIterator;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
-import java.util.function.ToDoubleFunction;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
@@ -18,31 +16,29 @@ public final class Draw {
     }
 
     /**
-     * Splits text into lines that fit a width, breaking at the allowed line break points
-     * (spaces and hyphens) and at newline characters. The measuring function is a parameter so the
-     * method can be tested without a JavaFX toolkit.
+     * Splits text into lines that fit a width, breaking between words and at newline characters.
+     * The measure is a parameter so the method can be tested without a real font.
      *
      * @param text    the text
      * @param measure gives the width in pixels of a string
      * @param width   the maximum line width in pixels
      * @return the lines
      */
-    public static List<String> wrap(String text, ToDoubleFunction<String> measure, double width) {
+    public static List<String> wrap(String text, TextMeasure measure, double width) {
         List<String> lines = new ArrayList<>();
         for (String paragraph : text.split("\n", -1)) {
-            BreakIterator it = BreakIterator.getLineInstance(Locale.ENGLISH);
-            it.setText(paragraph);
-            StringBuilder line = new StringBuilder();
-            int start = it.first();
-            for (int end = it.next(); end != BreakIterator.DONE; start = end, end = it.next()) {
-                String piece = paragraph.substring(start, end);
-                if (line.length() > 0 && measure.applyAsDouble(line + piece.stripTrailing()) > width) {
-                    lines.add(line.toString().stripTrailing());
-                    line.setLength(0);
+            String line = "";
+            for (String word : paragraph.split(" ")) {
+                if (!line.isEmpty() && measure.width(line + " " + word) > width) {
+                    lines.add(line);
+                    line = word;
+                } else if (line.isEmpty()) {
+                    line = word;
+                } else {
+                    line = line + " " + word;
                 }
-                line.append(piece);
             }
-            lines.add(line.toString().stripTrailing());
+            lines.add(line);
         }
         return lines;
     }
@@ -110,39 +106,6 @@ public final class Draw {
     }
 
     /**
-     * Draws a row of 5-point stars.
-     *
-     * @param g     the graphics context
-     * @param x     left edge
-     * @param y     top edge
-     * @param count the number of stars
-     * @param size  the width of one star
-     * @param color the colour
-     */
-    public static void stars(GraphicsContext g, double x, double y, int count, double size, Color color) {
-        for (int i = 0; i < count; i++) {
-            double cx = x + i * (size + 2) + size / 2.0;
-            double cy = y + size / 2.0;
-            g.setFill(Theme.INK);
-            polygon(g, cx, cy, size / 2.0, size / 4.2);
-            g.setFill(color);
-            polygon(g, cx, cy, size / 2.0 - 1.5, size / 4.2 - 0.5);
-        }
-    }
-
-    private static void polygon(GraphicsContext g, double cx, double cy, double outer, double inner) {
-        double[] xs = new double[10];
-        double[] ys = new double[10];
-        for (int k = 0; k < 10; k++) {
-            double radius = k % 2 == 0 ? outer : inner;
-            double angle = -Math.PI / 2 + k * Math.PI / 5;
-            xs[k] = cx + Math.cos(angle) * radius;
-            ys[k] = cy + Math.sin(angle) * radius;
-        }
-        g.fillPolygon(xs, ys, 10);
-    }
-
-    /**
      * Draws a small label with a coloured background, using the current font.
      *
      * @param g      the graphics context
@@ -192,20 +155,20 @@ public final class Draw {
     }
 
     /**
-     * Draws a stack-able gold coin seen from a slight angle.
+     * Draws a picture, mirrored if it should face left. The pictures in the resources all face right.
      *
-     * @param g    the graphics context
-     * @param x    left edge
-     * @param y    top edge
-     * @param size the width of the coin
+     * @param g         the graphics context
+     * @param image     the picture
+     * @param x         left edge
+     * @param y         top edge
+     * @param faceRight false to mirror the picture
      */
-    public static void coin(GraphicsContext g, double x, double y, double size) {
-        double h = size * 2 / 3;
-        g.setFill(Theme.INK);
-        g.fillOval(x, y, size, h);
-        g.setFill(Theme.GOLD);
-        g.fillOval(x + 2, y + 2, size - 4, h - 4);
-        g.setFill(Theme.mix(Theme.GOLD, Color.WHITE, 0.5));
-        g.fillOval(x + size / 4, y + size / 10, size / 2, size / 6);
+    public static void image(GraphicsContext g, Image image, double x, double y, boolean faceRight) {
+        if (faceRight) {
+            g.drawImage(image, x, y);
+        } else {
+            // a negative width draws the picture from right to left
+            g.drawImage(image, x + image.getWidth(), y, -image.getWidth(), image.getHeight());
+        }
     }
 }

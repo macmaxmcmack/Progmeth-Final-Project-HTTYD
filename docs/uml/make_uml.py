@@ -17,15 +17,13 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 DIAGRAMS = {
     "01-dragons": ("Dragons: species, owned dragons, moves", [
-        "model.dragon.DragonClass", "model.dragon.Stat", "model.dragon.Tier", "model.dragon.Grade",
-        "model.dragon.Nature", "model.dragon.DragonSpecies", "model.dragon.OwnedDragon",
+        "model.dragon.DragonClass", "model.dragon.Stat", "model.dragon.Tier",
+        "model.dragon.DragonSpecies", "model.dragon.OwnedDragon",
         "model.skill.Move", "model.skill.MoveKind", "model.skill.MoveEffect",
         "model.skill.PassiveSkill", "model.GameRules"]),
-    "02-effects-passives": ("Polymorphism 1: move effects and passive skills", [
-        "model.skill.MoveEffect", "model.skill.PierceEffect", "model.skill.CritEffect",
-        "model.skill.MultiHitEffect", "model.skill.SureHitEffect", "model.skill.DotEffect",
-        "model.skill.StatDebuffEffect", "model.skill.SelfBuffEffect", "model.skill.HealSelfEffect",
-        "model.skill.DodgeBuffEffect", "model.skill.EffectFactory",
+    "02-effects-passives": ("Interfaces and polymorphism 1: move effects and passive skills", [
+        "model.skill.MoveEffect", "model.skill.BaseMoveEffect", "model.skill.DotEffect",
+        "model.skill.StatDebuffEffect", "model.skill.SelfBuffEffect", "model.skill.HealSelfEffect", "model.skill.EffectFactory",
         "model.skill.PassiveSkill", "model.skill.AbstractPassive", "model.skill.Passives",
         "model.skill.PassiveFactory"]),
     "03-items-players-bots": ("Inheritance and polymorphism 2: items, players and bots", [
@@ -36,19 +34,24 @@ DIAGRAMS = {
         "bot.BotFactory", "bot.BotSupport"]),
     "04-battle-engine": ("Battle engine (no GUI code)", [
         "battle.BattleSession", "battle.BattleEngine", "battle.Combatant", "battle.BattleAction",
-        "battle.BattleEvent", "battle.EventType", "battle.BattleLog", "battle.BattleClock",
-        "battle.TimeSource", "battle.DamageCalculator", "battle.TypeChart", "battle.AttackContext",
-        "battle.StatModifier", "battle.Side", "model.field.Battlefield", "model.field.BattlefieldType"]),
-    "05-data": ("Data, gacha and save", [
-        "data.DragonRepository", "data.GachaService", "data.Profile", "data.SaveManager", "data.CoinPack",
+        "battle.BattleAction$Attack", "battle.BattleAction$UseItem", "battle.BattleAction$Rest",
+        "battle.BattleEvent", "battle.EventType", "battle.BattleLog", "battle.DamageCalculator",
+        "battle.TypeChart", "battle.AttackContext", "battle.StatModifier", "battle.Side", "battle.DotType",
+        "model.field.Battlefield", "model.field.BattlefieldType"]),
+    "05-data": ("Data, eggs and saving", [
+        "data.DragonRepository", "data.GachaService", "data.Profile", "data.SaveManager",
         "model.dragon.OwnedDragon", "model.dragon.DragonSpecies"]),
-    "06-gui": ("GUI (Swing)", [
-        "app.Main", "gui.GameWindow", "gui.GameContext", "gui.ScreenPanel", "gui.MenuPanel",
-        "gui.EggPanel", "gui.TopUpPanel", "gui.CollectionPanel", "gui.TeamSelectPanel", "gui.FieldSelectPanel",
-        "gui.BattlePanel", "gui.HowToPanel", "gui.Arena", "gui.MessageBox", "gui.DragonTile",
-        "gui.DragonDetailPanel", "gui.RetroButton", "gui.RetroPanel", "gui.MatchSetup",
-        "gui.SpriteFactory", "gui.BackgroundFactory", "gui.SoundPlayer", "gui.Theme"]),
+    "06-gui": ("GUI (JavaFX): window and screens", [
+        "app.Main", "fx.FxApp", "fx.GameWindow", "fx.GameContext", "fx.ScreenPane", "fx.MenuScreen",
+        "fx.EggScreen", "fx.CollectionScreen", "fx.TeamSelectScreen",
+        "fx.FieldSelectScreen", "fx.BattleScreen", "fx.HowToScreen", "fx.MatchSetup", "fx.Dialogs"]),
+    "07-gui-widgets": ("GUI (JavaFX): widgets, drawing and sound", [
+        "fx.RetroButton", "fx.RetroPanel", "fx.TileScroll", "fx.Arena", "fx.MessageBox", "fx.DragonTile",
+        "fx.DragonDetailPane", "fx.SpriteFactory", "fx.BackgroundFactory", "fx.Draw", "fx.TextMeasure",
+        "fx.SoundPlayer", "fx.Theme"]),
 }
+
+JAVAFX_PARENTS = {"Application", "Canvas", "StackPane", "Pane", "Button", "ScrollPane"}
 
 PKG = re.compile(r"\b(?:[a-z_][a-z0-9_]*\.)+(?=[A-Z])")
 
@@ -66,7 +69,7 @@ def javap(name):
 def parse(name):
     lines = javap(name)
     header = next(l for l in lines if "class " in l or "interface " in l or "enum " in l)
-    simple = name.split(".")[-1]
+    simple = name.split(".")[-1].replace("$", "_")
     kind = "class"
     stereotype = ""
     if "interface " in header:
@@ -153,7 +156,7 @@ def esc(text):
 
 def node(c):
     rows = []
-    head = c["name"]
+    head = c["name"].replace("_", ".")
     if c["abstract"] or c["kind"] == "interface":
         head = f"<I>{html.escape(head)}</I>"
     else:
@@ -176,15 +179,19 @@ def node(c):
 for key, (title, names) in DIAGRAMS.items():
     classes = [parse(n) for n in names]
     known = {c["name"] for c in classes}
-    dot = ['digraph G {\n  rankdir=BT; nodesep=0.35; ranksep=0.6; labelloc=t; fontsize=20;\n',
+    library = set()
+    dot = ['digraph G {\n  rankdir=BT; nodesep=0.35; ranksep=0.6; labelloc=t; fontsize=20; fontname="Arial";\n',
            f'  label="{title}";\n',
-           '  node [shape=plain, fontname="DejaVu Sans", fontsize=10];\n  edge [fontname="DejaVu Sans", fontsize=9];\n']
+           '  node [shape=plain, fontname="Arial", fontsize=10];\n  edge [fontname="Arial", fontsize=9];\n']
     for c in classes:
         dot.append(node(c))
     drawn = set()
     for c in classes:
         for rel, parent in c["parents"]:
-            if parent in known:
+            if parent in JAVAFX_PARENTS and parent not in library:
+                dot.append(f'  {parent} [shape=box, style=filled, fillcolor="#e6e6e6", label="{parent}\\n(JavaFX)"];\n')
+                library.add(parent)
+            if parent in known or parent in library:
                 style = 'arrowhead=empty' + (', style=dashed' if rel == "implements" else '')
                 dot.append(f'  {c["name"]} -> {parent} [{style}];\n')
                 drawn.add((c["name"], parent))

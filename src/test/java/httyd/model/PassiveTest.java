@@ -34,44 +34,10 @@ class PassiveTest {
     }
 
     @Test
-    void reflectDamageSendsBackAPercentage() {
-        Combatant self = with("REFLECT_DMG:15");
-        self.getPassive().onAttacked(self, foe, 100, MoveKind.TYPELESS, log);
-        assertEquals(15, 300 - foe.getCurrentHp());
-    }
-
-    @Test
-    void reflectAttackOnlyWorksAgainstPlainAttacks() {
-        Combatant self = with("REFLECT_ATK:15");
-        self.getPassive().onAttacked(self, foe, 50, MoveKind.SIGNATURE, log);
-        assertEquals(300, foe.getCurrentHp());
-        self.getPassive().onAttacked(self, foe, 50, MoveKind.TYPELESS, log);
-        assertEquals(15, 300 - foe.getCurrentHp());
-    }
-
-    @Test
-    void critResistOnlyReducesCriticalHits() {
-        PassiveSkill p = with("CRIT_RESIST:20").getPassive();
-        assertEquals(0.8, p.incomingDamageMultiplier(MoveKind.TYPELESS, true), 1e-9);
-        assertEquals(1.0, p.incomingDamageMultiplier(MoveKind.TYPELESS, false), 1e-9);
-    }
-
-    @Test
     void auraLowersTheEnemyDefenceOnly() {
         PassiveSkill p = with("AURA:DEF:10").getPassive();
         assertEquals(0.9, p.statMultiplierOnOpponent(Stat.DEF), 1e-9);
         assertEquals(1.0, p.statMultiplierOnOpponent(Stat.ATK), 1e-9);
-    }
-
-    @Test
-    void sparksJetStopsAtThreeStacks() {
-        Combatant self = with("SPARKS:5:3");
-        for (int i = 0; i < 5; i++) {
-            self.getPassive().onMoveUsed(self, MoveKind.SIGNATURE, log);
-        }
-        assertEquals(115.0, self.effectiveStat(Stat.SPD, null, null), 1e-9);
-        self.getPassive().onMoveUsed(self, MoveKind.TYPELESS, log);
-        assertEquals(115.0, self.effectiveStat(Stat.SPD, null, null), 1e-9);
     }
 
     @Test
@@ -82,19 +48,6 @@ class PassiveTest {
         }
         double def = self.effectiveStat(Stat.DEF, null, null);
         assertTrue(def >= 110.0 && def <= 112.0, "def was " + def);
-    }
-
-    @Test
-    void lazySlumberHealsOnlyAfterATurnWithoutSignature() {
-        Combatant self = with("LAZY:5");
-        self.takeDamage(100);
-        self.getPassive().onTurnStart(self, log);
-        assertEquals(200, self.getCurrentHp());
-        self.getPassive().onMoveUsed(self, MoveKind.SIGNATURE, log);
-        self.getPassive().onTurnStart(self, log);
-        assertEquals(200, self.getCurrentHp());
-        self.getPassive().onTurnStart(self, log);
-        assertEquals(215, self.getCurrentHp());
     }
 
     @Test
@@ -131,26 +84,15 @@ class PassiveTest {
     }
 
     @Test
-    void dodgeBonusCanBeLimitedToFirstTurn() {
-        Combatant self = with("DODGE:10:1");
-        assertEquals(10.0, self.getDodgeBonus(), 1e-9);
-        self.endOwnTurn(log);
-        assertEquals(0.0, self.getDodgeBonus(), 1e-9);
-        assertEquals(8.0, with("DODGE:8:0").getDodgeBonus(), 1e-9);
-    }
-
-    @Test
-    void titanWingMakesPassiveFiftyPercentStronger() {
-        PassiveSkill normal = PassiveFactory.create("REDUCE_ALL:10", "n", "d", 1.0);
-        PassiveSkill titan = PassiveFactory.create("REDUCE_ALL:10", "n", "d", 1.5);
-        assertEquals(0.90, normal.incomingDamageMultiplier(MoveKind.TYPELESS, false), 1e-9);
-        assertEquals(0.85, titan.incomingDamageMultiplier(MoveKind.TYPELESS, false), 1e-9);
+    void damageReductionLowersIncomingDamage() {
+        PassiveSkill passive = PassiveFactory.create("REDUCE_ALL:10", "n", "d");
+        assertEquals(0.90, passive.incomingDamageMultiplier(MoveKind.TYPELESS), 1e-9);
     }
 
     @Test
     void unknownPassiveThrowsAndNoneIsHarmless() {
-        assertThrows(IllegalArgumentException.class, () -> PassiveFactory.create("FLY", "n", "d", 1.0));
-        PassiveSkill none = PassiveFactory.create("NONE", "n", "d", 1.0);
-        assertEquals(0.0, none.dodgeBonus(foe), 1e-9);
+        assertThrows(IllegalArgumentException.class, () -> PassiveFactory.create("FLY", "n", "d"));
+        PassiveSkill none = PassiveFactory.create("NONE", "n", "d");
+        assertEquals(1.0, none.outgoingDamageMultiplier(MoveKind.TYPELESS), 1e-9);
     }
 }

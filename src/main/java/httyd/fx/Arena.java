@@ -31,12 +31,12 @@ public class Arena extends Canvas {
 
     /** A number or word that floats up and fades. */
     private static final class Floater {
-        final String text;
-        final double x;
-        double y;
-        final Color color;
-        final int size;
-        double life = 1.0;
+        private final String text;
+        private final double x;
+        private double y;
+        private final Color color;
+        private final int size;
+        private double life = 1.0;
 
         Floater(String text, double x, double y, Color color, int size) {
             this.text = text;
@@ -44,6 +44,46 @@ public class Arena extends Canvas {
             this.y = y;
             this.color = color;
             this.size = size;
+        }
+
+        /** @return the text */
+        public String getText() {
+            return text;
+        }
+
+        /** @return the x */
+        public double getX() {
+            return x;
+        }
+
+        /** @return the y */
+        public double getY() {
+            return y;
+        }
+
+        /** @param y the new y */
+        public void setY(double y) {
+            this.y = y;
+        }
+
+        /** @return the color */
+        public Color getColor() {
+            return color;
+        }
+
+        /** @return the size */
+        public int getSize() {
+            return size;
+        }
+
+        /** @return the life */
+        public double getLife() {
+            return life;
+        }
+
+        /** @param life the new life */
+        public void setLife(double life) {
+            this.life = life;
         }
     }
 
@@ -59,8 +99,6 @@ public class Arena extends Canvas {
     private final double[] faint = new double[2];
     private final boolean[] gone = new boolean[2];
     private final List<Floater> floaters = new ArrayList<>();
-    private String clockText = "";
-    private boolean clockLow;
     private String banner;
     private Color bannerColor = Theme.GOLD;
     private double bannerAge;
@@ -93,24 +131,11 @@ public class Arena extends Canvas {
         }
         floaters.clear();
         banner = null;
-        clockText = "";
-        clockLow = false;
     }
 
     /** @param field the battlefield to draw */
     public void setField(BattlefieldType field) {
         this.field = field;
-    }
-
-    /**
-     * Shows the text of the clock in the corner.
-     *
-     * @param text the text
-     * @param low  true to draw it in red
-     */
-    public void setClock(String text, boolean low) {
-        this.clockText = text;
-        this.clockLow = low;
     }
 
     /**
@@ -132,7 +157,7 @@ public class Arena extends Canvas {
      * @param c    the dragon
      */
     public void sendOut(Side side, Combatant c) {
-        int i = side.ordinal();
+        int i = side.getIndex();
         shown[i] = c;
         hpShown[i] = c.getMaxHp();
         hpTarget[i] = c.getMaxHp();
@@ -147,7 +172,7 @@ public class Arena extends Canvas {
      * @param side the attacker
      */
     public void lunge(Side side) {
-        lunge[side.ordinal()] = 1;
+        lunge[side.getIndex()] = 1;
     }
 
     /**
@@ -157,7 +182,7 @@ public class Arena extends Canvas {
      * @param delta negative for damage, positive for healing
      */
     public void changeHp(Side side, int delta) {
-        int i = side.ordinal();
+        int i = side.getIndex();
         if (shown[i] == null) {
             return;
         }
@@ -173,7 +198,7 @@ public class Arena extends Canvas {
      * @param side the dodging side
      */
     public void dodge(Side side) {
-        dodge[side.ordinal()] = 1;
+        dodge[side.getIndex()] = 1;
     }
 
     /**
@@ -182,8 +207,8 @@ public class Arena extends Canvas {
      * @param side the fainting side
      */
     public void faint(Side side) {
-        faint[side.ordinal()] = 0.0001;
-        hpTarget[side.ordinal()] = 0;
+        faint[side.getIndex()] = 0.0001;
+        hpTarget[side.getIndex()] = 0;
     }
 
     /** Makes the HP bars show the real values again after a series of events. */
@@ -191,8 +216,8 @@ public class Arena extends Canvas {
         if (engine == null) {
             return;
         }
-        for (Side side : Side.values()) {
-            int i = side.ordinal();
+        for (Side side : Side.all()) {
+            int i = side.getIndex();
             if (shown[i] != null && shown[i] == engine.getActive(side)) {
                 hpTarget[i] = shown[i].getCurrentHp();
             }
@@ -242,9 +267,9 @@ public class Arena extends Canvas {
         Iterator<Floater> it = floaters.iterator();
         while (it.hasNext()) {
             Floater f = it.next();
-            f.life -= s / 1.1;
-            f.y -= 38 * s;
-            if (f.life <= 0) {
+            f.setLife(f.getLife() - s / 1.1);
+            f.setY(f.getY() - 38 * s);
+            if (f.getLife() <= 0) {
                 it.remove();
             }
         }
@@ -262,7 +287,7 @@ public class Arena extends Canvas {
         g.setImageSmoothing(false);
         double w = WIDTH;
         double h = HEIGHT;
-        g.drawImage(BackgroundFactory.backdrop(field), 0, 0, w, h);
+        BackgroundFactory.draw(g, field, 0, 0, w, h);
 
         // opponent first so the player's bigger dragon is drawn in front
         drawSprite(g, Side.OPPONENT);
@@ -273,13 +298,13 @@ public class Arena extends Canvas {
             drawTopBar(g, w);
         }
         for (Floater f : floaters) {
-            g.setFont(Theme.font(f.size, true));
-            double tw = Draw.width(g.getFont(), f.text);
-            double a = Math.max(0, Math.min(1, f.life * 400 / 255.0));
+            g.setFont(Theme.font(f.getSize(), true));
+            double tw = Draw.width(g.getFont(), f.getText());
+            double a = Math.max(0, Math.min(1, f.getLife() * 400 / 255.0));
             g.setFill(Color.color(0, 0, 0, a));
-            g.fillText(f.text, Math.floor(f.x - tw / 2 + 2), Math.floor(f.y + 2));
-            g.setFill(Color.color(f.color.getRed(), f.color.getGreen(), f.color.getBlue(), a));
-            g.fillText(f.text, Math.floor(f.x - tw / 2), Math.floor(f.y));
+            g.fillText(f.getText(), Math.floor(f.getX() - tw / 2 + 2), Math.floor(f.getY() + 2));
+            g.setFill(Color.color(f.getColor().getRed(), f.getColor().getGreen(), f.getColor().getBlue(), a));
+            g.fillText(f.getText(), Math.floor(f.getX() - tw / 2), Math.floor(f.getY()));
         }
         if (banner != null) {
             double pop = Math.min(1.0, bannerAge / 0.35);
@@ -296,13 +321,13 @@ public class Arena extends Canvas {
     }
 
     private void drawSprite(GraphicsContext g, Side side) {
-        int i = side.ordinal();
+        int i = side.getIndex();
         Combatant c = shown[i];
         if (c == null || gone[i]) {
             return;
         }
         boolean isPlayer = side == Side.PLAYER;
-        Image img = SpriteFactory.dragon(c.getSpecies(), isPlayer, isPlayer ? PLAYER_SCALE : OPPONENT_SCALE);
+        Image img = SpriteFactory.dragon(c.getSpecies(), isPlayer ? PLAYER_SCALE : OPPONENT_SCALE);
         double[] pos = spritePosition(side);
         double dir = isPlayer ? 1 : -1;
         double dx = 0;
@@ -333,7 +358,8 @@ public class Arena extends Canvas {
         boolean hidden = blink[i] > 0 && ((int) (blink[i] * 14)) % 2 == 0;
         if (!hidden) {
             g.setGlobalAlpha(alpha);
-            g.drawImage(img, Math.floor(pos[0] - img.getWidth() / 2.0 + dx), Math.floor(pos[1] - img.getHeight() + dy));
+            // the player's dragon faces right, the opponent's faces left
+            Draw.image(g, img, Math.floor(pos[0] - img.getWidth() / 2.0 + dx), Math.floor(pos[1] - img.getHeight() + dy), isPlayer);
             g.setGlobalAlpha(1);
         }
     }
@@ -346,17 +372,11 @@ public class Arena extends Canvas {
         double cw = Draw.width(g.getFont(), text) + 20;
         Draw.chip(g, text, Math.floor((w - cw) / 2), 8, 26, overrideLeft > 0 ? Theme.ACCENT : Theme.PAPER,
                 overrideLeft > 0 ? Color.WHITE : Theme.INK);
-        if (!clockText.isEmpty()) {
-            g.setFont(Theme.font(15, true));
-            double tw = Draw.width(g.getFont(), clockText) + 14;
-            Draw.chip(g, clockText, w - tw - 16, 12, 28, clockLow ? Theme.HP_LOW : Theme.PAPER,
-                    clockLow ? Color.WHITE : Theme.INK);
-        }
     }
 
     private void drawInfoBox(GraphicsContext g, Side side, double x, double y, double w) {
         double h = 118;
-        Combatant c = shown[side.ordinal()];
+        Combatant c = shown[side.getIndex()];
         g.setFill(Theme.INK);
         g.fillRect(x, y, w, h);
         g.setFill(Theme.PAPER);
@@ -370,10 +390,6 @@ public class Arena extends Canvas {
         g.setFill(Theme.INK);
         g.setFont(Theme.font(18, true));
         g.fillText(c.getName(), left, y + 28);
-        double nameWidth = Draw.width(g.getFont(), c.getName());
-        if (c.getSource().getStar() > 0) {
-            Draw.stars(g, left + nameWidth + 8, y + 13, c.getSource().getStar(), 13, Theme.GOLD);
-        }
         // remaining dragons of the side as little balls
         int alive = engine.remaining(side);
         for (int k = 0; k < 3; k++) {
@@ -384,12 +400,12 @@ public class Arena extends Canvas {
         }
         // HP bar
         double maxHp = c.getMaxHp();
-        double ratio = hpShown[side.ordinal()] / maxHp;
+        double ratio = hpShown[side.getIndex()] / maxHp;
         g.setFont(Theme.font(12, true));
         g.setFill(Theme.INK);
         g.fillText("HP", left, y + 49);
         Draw.bar(g, left + 26, y + 36, w - 50 - 26 - 70, 16, ratio, Theme.hpColor(ratio));
-        String hpText = (int) Math.ceil(hpShown[side.ordinal()]) + "/" + c.getMaxHp();
+        String hpText = (int) Math.ceil(hpShown[side.getIndex()]) + "/" + c.getMaxHp();
         g.setFill(Theme.INK);
         g.fillText(hpText, x + w - 14 - Draw.width(g.getFont(), hpText) - 8, y + 49);
         // shots and ultimate charge
@@ -427,14 +443,14 @@ public class Arena extends Canvas {
         g.setFont(Theme.font(11, true));
         double sx = left;
         double sy = y + 82;
-        for (DotType type : DotType.values()) {
+        for (DotType type : DotType.all()) {
             if (c.hasDot(type)) {
                 sx += Draw.chip(g, type.getDisplayName(), sx, sy, 20,
                         type == DotType.BURN ? Theme.rgb(0xE9803A) : Theme.rgb(0x8B5CC4), Color.WHITE) + 4;
             }
         }
         for (StatModifier m : c.getModifiers()) {
-            String label = shortStat(m) + " " + (m.isDebuff() ? "-" : "+")
+            String label = m.getStat().getCode() + " " + (m.isDebuff() ? "-" : "+")
                     + (m.getPercent() != 0 ? Math.round(Math.abs(m.getPercent()) * 100) + "%" : String.valueOf(Math.abs(m.getFlat())))
                     + (m.isPermanent() ? "" : " (" + m.getTurnsLeft() + ")");
             double cw = Draw.width(g.getFont(), label) + 14;
@@ -443,21 +459,80 @@ public class Arena extends Canvas {
             }
             sx += Draw.chip(g, label, sx, sy, 20, m.isDebuff() ? Theme.rgb(0xD9534F) : Theme.rgb(0x4C9F5B), Color.WHITE) + 4;
         }
-        if (c.getDodgeBonus() > 0) {
-            String label = "Dodge +" + Math.round(c.getDodgeBonus()) + "%";
-            double cw = Draw.width(g.getFont(), label) + 14;
-            if (sx + cw <= x + w - 10) {
-                Draw.chip(g, label, sx, sy, 20, Theme.ACCENT_2, Color.WHITE);
-            }
-        }
     }
 
-    private static String shortStat(StatModifier m) {
-        return switch (m.getStat()) {
-            case HP -> "HP";
-            case ATK -> "ATK";
-            case DEF -> "DEF";
-            case SPD -> "SPD";
-        };
+    /** @return the engine */
+    public BattleEngine getEngine() {
+        return engine;
+    }
+
+    /** @return the field */
+    public BattlefieldType getField() {
+        return field;
+    }
+
+    /** @return the shown */
+    public Combatant[] getShown() {
+        return shown;
+    }
+
+    /** @return the hpShown */
+    public double[] getHpShown() {
+        return hpShown;
+    }
+
+    /** @return the hpTarget */
+    public double[] getHpTarget() {
+        return hpTarget;
+    }
+
+    /** @return the lunge */
+    public double[] getLunge() {
+        return lunge;
+    }
+
+    /** @return the blink */
+    public double[] getBlink() {
+        return blink;
+    }
+
+    /** @return the dodge */
+    public double[] getDodge() {
+        return dodge;
+    }
+
+    /** @return the enter */
+    public double[] getEnter() {
+        return enter;
+    }
+
+    /** @return the faint */
+    public double[] getFaint() {
+        return faint;
+    }
+
+    /** @return the gone */
+    public boolean[] getGone() {
+        return gone;
+    }
+
+    /** @return the floaters */
+    public List<Floater> getFloaters() {
+        return floaters;
+    }
+
+    /** @return the banner */
+    public String getBanner() {
+        return banner;
+    }
+
+    /** @return the bannerColor */
+    public Color getBannerColor() {
+        return bannerColor;
+    }
+
+    /** @return the bannerAge */
+    public double getBannerAge() {
+        return bannerAge;
     }
 }

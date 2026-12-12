@@ -15,7 +15,7 @@ repositories {
 // `java -jar httyd-battle.jar` works on Apple Silicon Macs, Windows and Linux.
 // (Intel Macs cannot be bundled in the same jar: their native files have the same names as Apple Silicon's.)
 val fxVersion = "21.0.5"
-val fxModules = listOf("base", "graphics", "controls")
+val fxModules = listOf("base", "graphics", "controls", "media")
 val fxJarPlatforms = listOf("mac-aarch64", "win", "linux")
 val fxAllPlatforms: Configuration by configurations.creating
 
@@ -83,6 +83,8 @@ tasks.jar {
             .map { zipTree(it) }
     })
     exclude("module-info.class", "META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA")
+    // the course asks for the .java source files inside the jar next to the .class files
+    from(sourceSets.main.get().allJava)
 }
 
 // `./gradlew javadoc` -> build/docs/javadoc/index.html

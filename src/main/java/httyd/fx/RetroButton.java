@@ -33,6 +33,8 @@ public class RetroButton extends Button {
         setFont(Theme.font(17, true));
         setFocusTraversable(false);
         setCursor(Cursor.HAND);
+        // no blue focus ring, and a disabled button keeps full opacity (its grey colour shows it is off)
+        setStyle("-fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-opacity: 1;");
         setPrefSize(200, 46);
         hoverProperty().addListener((o, a, b) -> restyle());
         pressedProperty().addListener((o, a, b) -> restyle());
@@ -85,5 +87,10 @@ public class RetroButton extends Button {
                 CornerRadii.EMPTY, new BorderWidths(3, 0, 0, 0), new Insets(dy + 3, 3, SHADOW - dy + 3, 3))));
         setPadding(new Insets(dy + 3, 3, SHADOW - dy + 3, 3));
         setTextFill(isDisabled() ? DISABLED_TEXT : Color.WHITE);
+    }
+
+    /** @return the baseColor */
+    public Color getBaseColor() {
+        return baseColor;
     }
 }

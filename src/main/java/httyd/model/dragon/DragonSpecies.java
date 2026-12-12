@@ -86,12 +86,15 @@ public final class DragonSpecies {
      * @return the base value
      */
     public int getBase(Stat stat) {
-        return switch (stat) {
-            case HP -> baseHp;
-            case ATK -> baseAtk;
-            case DEF -> baseDef;
-            case SPD -> baseSpd;
-        };
+        if (stat == Stat.HP) {
+            return baseHp;
+        } else if (stat == Stat.ATK) {
+            return baseAtk;
+        } else if (stat == Stat.DEF) {
+            return baseDef;
+        } else {
+            return baseSpd;
+        }
     }
 
     /** @return the base critical chance from 0 to 1 */
@@ -111,11 +114,13 @@ public final class DragonSpecies {
      * @return the move
      */
     public Move getMove(MoveKind kind) {
-        return switch (kind) {
-            case TYPELESS -> typeless;
-            case SIGNATURE -> signature;
-            case ULTIMATE -> ultimate;
-        };
+        if (kind == MoveKind.TYPELESS) {
+            return typeless;
+        } else if (kind == MoveKind.SIGNATURE) {
+            return signature;
+        } else {
+            return ultimate;
+        }
     }
 
     /** @return the English name of the passive */
@@ -131,15 +136,54 @@ public final class DragonSpecies {
     /**
      * Creates a fresh passive object for one battle.
      *
-     * @param strength 1.0 normally, 1.5 for a 3-star dragon
      * @return a new passive
      */
-    public PassiveSkill createPassive(double strength) {
-        return PassiveFactory.create(passiveSpec, passiveName, passiveDescription, strength);
+    public PassiveSkill createPassive() {
+        return PassiveFactory.create(passiveSpec, passiveName, passiveDescription);
     }
 
     @Override
     public String toString() {
         return name;
+    }
+
+    /** @return the baseHp */
+    public int getBaseHp() {
+        return baseHp;
+    }
+
+    /** @return the baseAtk */
+    public int getBaseAtk() {
+        return baseAtk;
+    }
+
+    /** @return the baseDef */
+    public int getBaseDef() {
+        return baseDef;
+    }
+
+    /** @return the baseSpd */
+    public int getBaseSpd() {
+        return baseSpd;
+    }
+
+    /** @return the typeless */
+    public Move getTypeless() {
+        return typeless;
+    }
+
+    /** @return the signature */
+    public Move getSignature() {
+        return signature;
+    }
+
+    /** @return the ultimate */
+    public Move getUltimate() {
+        return ultimate;
+    }
+
+    /** @return the passiveSpec */
+    public String getPassiveSpec() {
+        return passiveSpec;
     }
 }

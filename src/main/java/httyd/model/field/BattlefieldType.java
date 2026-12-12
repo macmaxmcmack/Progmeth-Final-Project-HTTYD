@@ -2,55 +2,50 @@ package httyd.model.field;
 
 import httyd.model.dragon.DragonClass;
 import httyd.model.dragon.Stat;
-import java.util.EnumSet;
-import java.util.Set;
 
 /**
- * The seven battlefields. Each one buffs some dragon classes and debuffs others.
+ * The four battlefields. Each one buffs some dragon classes and debuffs others.
+ * <p>
+ * Each battlefield is a fixed object made once in this class (the constructor is private), so
+ * battlefields can be compared with {@code ==}.
  */
-public enum BattlefieldType {
-    PLAINS("Open Plains", "Plains",
+public final class BattlefieldType {
+    /** Neutral battlefield. */
+    public static final BattlefieldType PLAINS = new BattlefieldType(0, "Open Plains", "Plains",
             "No buffs or debuffs. A pure test of skill",
-            none(), 0, 0, 0, none(), Stat.ATK, 0),
-    THUNDERSTORM_PEAK("Thunderstorm Peak", "Thunderstorm Peak",
-            "Strike: Atk +15%, Spd +10% | Boulder: Def -10%",
-            EnumSet.of(DragonClass.STRIKE), 0.15, 0, 0.10,
-            EnumSet.of(DragonClass.BOULDER), Stat.DEF, -0.10),
-    VOLCANO_CRATER("Volcano Crater", "Volcano Crater",
-            "Stoker: Atk +15%, Spd +10% | Tidal: Def -10%",
-            EnumSet.of(DragonClass.STOKER), 0.15, 0, 0.10,
-            EnumSet.of(DragonClass.TIDAL), Stat.DEF, -0.10),
-    DEEP_CAVE("Deep Cave", "Deep Cave",
-            "Boulder: Atk +15%, Def +15% | Sharp: Spd -10%",
-            EnumSet.of(DragonClass.BOULDER), 0.15, 0.15, 0,
-            EnumSet.of(DragonClass.SHARP), Stat.SPD, -0.10),
-    DEEP_FOREST("Deep Forest", "Deep Forest",
-            "Tracker & Sharp: Atk +15%, Spd +10% | Boulder: Spd -10%",
-            EnumSet.of(DragonClass.TRACKER, DragonClass.SHARP), 0.15, 0, 0.10,
-            EnumSet.of(DragonClass.BOULDER), Stat.SPD, -0.10),
-    TOXIC_RUINS("Toxic Ruins", "Toxic Ruins",
-            "Mystery: Atk +15%, Spd +10% | Sharp: Def -10%",
-            EnumSet.of(DragonClass.MYSTERY), 0.15, 0, 0.10,
-            EnumSet.of(DragonClass.SHARP), Stat.DEF, -0.10),
-    OPEN_OCEAN("Open Ocean", "Open Ocean",
-            "Tidal: Atk +15%, Spd +10% | Stoker: Atk -10%",
-            EnumSet.of(DragonClass.TIDAL), 0.15, 0, 0.10,
-            EnumSet.of(DragonClass.STOKER), Stat.ATK, -0.10);
+            new DragonClass[0], 0, 0, 0, new DragonClass[0], Stat.ATK, 0);
+    /** Home of the Strike class. */
+    public static final BattlefieldType THUNDERSTORM_PEAK = new BattlefieldType(1, "Thunderstorm Peak",
+            "Thunderstorm Peak", "Strike: Atk +15%, Spd +10% | Tidal: Def -10%",
+            new DragonClass[] {DragonClass.STRIKE}, 0.15, 0, 0.10,
+            new DragonClass[] {DragonClass.TIDAL}, Stat.DEF, -0.10);
+    /** Home of the Stoker class. */
+    public static final BattlefieldType VOLCANO_CRATER = new BattlefieldType(2, "Volcano Crater",
+            "Volcano Crater", "Stoker: Atk +15%, Spd +10% | Strike: Def -10%",
+            new DragonClass[] {DragonClass.STOKER}, 0.15, 0, 0.10,
+            new DragonClass[] {DragonClass.STRIKE}, Stat.DEF, -0.10);
+    /** Home of the Tidal class. */
+    public static final BattlefieldType OPEN_OCEAN = new BattlefieldType(3, "Open Ocean",
+            "Open Ocean", "Tidal: Atk +15%, Spd +10% | Stoker: Atk -10%",
+            new DragonClass[] {DragonClass.TIDAL}, 0.15, 0, 0.10,
+            new DragonClass[] {DragonClass.STOKER}, Stat.ATK, -0.10);
 
+    private final int index;
     private final String displayName;
     private final String englishName;
     private final String description;
-    private final Set<DragonClass> buffed;
+    private final DragonClass[] buffed;
     private final double buffAtk;
     private final double buffDef;
     private final double buffSpd;
-    private final Set<DragonClass> debuffed;
+    private final DragonClass[] debuffed;
     private final Stat debuffStat;
     private final double debuffValue;
 
-    BattlefieldType(String displayName, String englishName, String description,
-                    Set<DragonClass> buffed, double buffAtk, double buffDef, double buffSpd,
-                    Set<DragonClass> debuffed, Stat debuffStat, double debuffValue) {
+    private BattlefieldType(int index, String displayName, String englishName, String description,
+                    DragonClass[] buffed, double buffAtk, double buffDef, double buffSpd,
+                    DragonClass[] debuffed, Stat debuffStat, double debuffValue) {
+        this.index = index;
         this.displayName = displayName;
         this.englishName = englishName;
         this.description = description;
@@ -63,8 +58,29 @@ public enum BattlefieldType {
         this.debuffValue = debuffValue;
     }
 
-    private static Set<DragonClass> none() {
-        return EnumSet.noneOf(DragonClass.class);
+    /** @return all four battlefields */
+    public static BattlefieldType[] all() {
+        return new BattlefieldType[] {PLAINS, THUNDERSTORM_PEAK, VOLCANO_CRATER, OPEN_OCEAN};
+    }
+
+    /** @return 0 to 3, the position in {@link #all()} */
+    public int getIndex() {
+        return index;
+    }
+
+    @Override
+    public String toString() {
+        return displayName;
+    }
+
+    /** @return true if the class is in the array */
+    private static boolean contains(DragonClass[] classes, DragonClass dragonClass) {
+        for (DragonClass c : classes) {
+            if (c == dragonClass) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** @return display name */
@@ -91,15 +107,16 @@ public enum BattlefieldType {
      */
     public double multiplier(DragonClass dragonClass, Stat stat) {
         double bonus = 0;
-        if (buffed.contains(dragonClass)) {
-            bonus += switch (stat) {
-                case ATK -> buffAtk;
-                case DEF -> buffDef;
-                case SPD -> buffSpd;
-                case HP -> 0;
-            };
+        if (contains(buffed, dragonClass)) {
+            if (stat == Stat.ATK) {
+                bonus += buffAtk;
+            } else if (stat == Stat.DEF) {
+                bonus += buffDef;
+            } else if (stat == Stat.SPD) {
+                bonus += buffSpd;
+            }
         }
-        if (debuffed.contains(dragonClass) && debuffStat == stat) {
+        if (contains(debuffed, dragonClass) && debuffStat == stat) {
             bonus += debuffValue;
         }
         return 1.0 + bonus;
@@ -112,13 +129,47 @@ public enum BattlefieldType {
      * @return the home battlefield
      */
     public static BattlefieldType homeOf(DragonClass dragonClass) {
-        return switch (dragonClass) {
-            case STRIKE -> THUNDERSTORM_PEAK;
-            case STOKER -> VOLCANO_CRATER;
-            case BOULDER -> DEEP_CAVE;
-            case TRACKER, SHARP -> DEEP_FOREST;
-            case MYSTERY -> TOXIC_RUINS;
-            case TIDAL -> OPEN_OCEAN;
-        };
+        if (dragonClass == DragonClass.STRIKE) {
+            return THUNDERSTORM_PEAK;
+        } else if (dragonClass == DragonClass.STOKER) {
+            return VOLCANO_CRATER;
+        } else {
+            return OPEN_OCEAN;
+        }
+    }
+
+    /** @return the buffed */
+    public DragonClass[] getBuffed() {
+        return buffed;
+    }
+
+    /** @return the buffAtk */
+    public double getBuffAtk() {
+        return buffAtk;
+    }
+
+    /** @return the buffDef */
+    public double getBuffDef() {
+        return buffDef;
+    }
+
+    /** @return the buffSpd */
+    public double getBuffSpd() {
+        return buffSpd;
+    }
+
+    /** @return the debuffed */
+    public DragonClass[] getDebuffed() {
+        return debuffed;
+    }
+
+    /** @return the debuffStat */
+    public Stat getDebuffStat() {
+        return debuffStat;
+    }
+
+    /** @return the debuffValue */
+    public double getDebuffValue() {
+        return debuffValue;
     }
 }

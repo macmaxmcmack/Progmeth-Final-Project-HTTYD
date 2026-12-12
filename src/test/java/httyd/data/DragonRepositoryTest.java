@@ -9,12 +9,10 @@ import httyd.model.dragon.DragonClass;
 import httyd.model.dragon.DragonSpecies;
 import httyd.model.dragon.Stat;
 import httyd.model.skill.MoveKind;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.StringReader;
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.NoSuchElementException;
-import java.util.Set;
+import java.util.Scanner;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -27,22 +25,24 @@ class DragonRepositoryTest {
     }
 
     @Test
-    void containsTwentyEightDragons() {
-        assertEquals(28, repo.size());
+    void containsFourteenDragons() {
+        assertEquals(14, repo.size());
     }
 
     @Test
-    void everyClassHasFourDragons() {
-        for (DragonClass c : DragonClass.values()) {
-            assertEquals(4, repo.byClass(c).size(), c.name());
+    void everyClassHasFourOrFiveDragons() {
+        for (DragonClass c : DragonClass.all()) {
+            int n = repo.byClass(c).size();
+            assertTrue(n == 4 || n == 5, c.getEnglishName() + " has " + n);
         }
     }
 
     @Test
     void idsAreUnique() {
-        Set<String> ids = new HashSet<>();
+        List<String> ids = new ArrayList<>();
         for (DragonSpecies s : repo.all()) {
-            assertTrue(ids.add(s.getId()), "duplicate " + s.getId());
+            assertFalse(ids.contains(s.getId()), "duplicate " + s.getId());
+            ids.add(s.getId());
         }
     }
 
@@ -61,12 +61,12 @@ class DragonRepositoryTest {
     @Test
     void everyDragonHasThreeMovesAndAWorkingPassive() {
         for (DragonSpecies s : repo.all()) {
-            for (MoveKind kind : MoveKind.values()) {
-                assertFalse(s.getMove(kind).getName().isBlank(), s.getName() + " " + kind);
+            for (MoveKind kind : MoveKind.all()) {
+                assertFalse(s.getMove(kind).getName().trim().isEmpty(), s.getName() + " " + kind);
             }
             assertEquals(MoveKind.ULTIMATE, s.getMove(MoveKind.ULTIMATE).getKind());
-            assertFalse(s.createPassive(1.0).getName().isBlank());
-            assertFalse(s.getPassiveDescription().isBlank());
+            assertFalse(s.createPassive().getName().trim().isEmpty());
+            assertFalse(s.getPassiveDescription().trim().isEmpty());
         }
     }
 
@@ -78,7 +78,7 @@ class DragonRepositoryTest {
         assertEquals(95, t.getBase(Stat.ATK));
         assertEquals(98, t.getBase(Stat.SPD));
         assertEquals("Plasma Blast", t.getMove(MoveKind.SIGNATURE).getName());
-        assertEquals(2, t.getMove(MoveKind.ULTIMATE).getEffects().size());
+        assertEquals(1, t.getMove(MoveKind.ULTIMATE).getEffects().size());
     }
 
     @Test
@@ -94,13 +94,13 @@ class DragonRepositoryTest {
 
     @Test
     void malformedLineIsRejected() {
-        BufferedReader reader = new BufferedReader(new StringReader("header\nonly|three|columns\n"));
+        Scanner reader = new Scanner("header\nonly|three|columns\n");
         assertThrows(IllegalArgumentException.class, () -> DragonRepository.load(reader));
     }
 
     @Test
-    void emptyFileGivesEmptyRepository() throws IOException {
-        DragonRepository empty = DragonRepository.load(new BufferedReader(new StringReader("header\n")));
+    void emptyFileGivesEmptyRepository() {
+        DragonRepository empty = DragonRepository.load(new Scanner("header\n"));
         assertEquals(0, empty.size());
     }
 }

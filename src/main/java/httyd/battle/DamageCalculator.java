@@ -34,17 +34,6 @@ public final class DamageCalculator {
     }
 
     /**
-     * Adds the dodge bonuses to the speed dodge and applies the overall cap.
-     *
-     * @param speedDodge dodge from the speed formula, in percent
-     * @param bonus      dodge bonus from passives and effects, in percent
-     * @return the total chance in percent
-     */
-    public static double totalDodgePercent(double speedDodge, double bonus) {
-        return Math.max(0.0, Math.min(GameRules.MAX_TOTAL_DODGE, speedDodge + bonus));
-    }
-
-    /**
      * Rounds a damage value; every hit that connects deals at least 1 damage.
      *
      * @param value the damage as a decimal

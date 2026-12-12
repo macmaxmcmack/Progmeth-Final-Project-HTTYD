@@ -28,21 +28,27 @@ class BattleSessionTest {
         BotPlayer bot = BotFactory.create(Difficulty.NORMAL, repo, random);
         BotPlayer stand = BotFactory.create(Difficulty.EASY, repo, random);
         Player human = new Player("Player", stand.getTeam(), stand.getBag());
-        session = new BattleSession(human, bot, BattlefieldType.PLAINS, random, TimeSource.system());
+        session = new BattleSession(human, bot, BattlefieldType.PLAINS, random);
     }
 
     @Test
     void startGivesOpeningEvents() {
         List<BattleEvent> events = session.start();
         assertFalse(events.isEmpty());
-        assertTrue(events.stream().anyMatch(e -> e.type() == EventType.SWITCH_IN));
+        boolean switchedIn = false;
+        for (BattleEvent e : events) {
+            if (e.getType() == EventType.SWITCH_IN) {
+                switchedIn = true;
+            }
+        }
+        assertTrue(switchedIn);
     }
 
     @Test
     void botPlaysWhenItIsItsTurnAndNotBefore() {
         session.start();
         int guard = 0;
-        while (guard++ < 200 && session.getEngine().getPhase() != BattleEngine.Phase.FINISHED) {
+        while (guard++ < 200 && session.getEngine().getPhase() != BattleEngine.PHASE_FINISHED) {
             if (session.botHasDecision()) {
                 assertFalse(session.advanceBot().isEmpty());
             } else if (session.playerMustReplace()) {
@@ -54,7 +60,7 @@ class BattleSessionTest {
                 session.playerAction(new BattleAction.Attack(MoveKind.TYPELESS));
             }
         }
-        assertEquals(BattleEngine.Phase.FINISHED, session.getEngine().getPhase());
+        assertEquals(BattleEngine.PHASE_FINISHED, session.getEngine().getPhase());
     }
 
     private int firstHealthyPlayerDragon() {

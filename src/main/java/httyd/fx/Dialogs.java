@@ -83,7 +83,6 @@ public final class Dialogs {
         panel.getChildren().add(box);
         panel.setPadding(new Insets(14, 20, 12, 20));
         Scene scene = new Scene(panel);
-        scene.getStylesheets().add(Dialogs.class.getResource("/fx/retro.css").toExternalForm());
         dialog.setScene(scene);
         dialog.setOnShown(e -> {
             if (owner != null) {

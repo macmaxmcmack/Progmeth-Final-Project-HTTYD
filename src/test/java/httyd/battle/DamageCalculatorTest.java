@@ -26,12 +26,6 @@ class DamageCalculatorTest {
     }
 
     @Test
-    void totalDodgeIsCappedAtForty() {
-        assertEquals(40.0, DamageCalculator.totalDodgePercent(25, 30), 1e-9);
-        assertEquals(10.0, DamageCalculator.totalDodgePercent(0, 10), 1e-9);
-    }
-
-    @Test
     void damageIsAtLeastOne() {
         assertEquals(1, DamageCalculator.toDamage(0.2));
         assertEquals(48, DamageCalculator.toDamage(47.6));

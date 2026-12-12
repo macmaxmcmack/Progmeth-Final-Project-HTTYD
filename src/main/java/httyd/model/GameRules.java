@@ -12,8 +12,6 @@ public final class GameRules {
     public static final double CRIT_MULTIPLIER = 1.5;
     /** Maximum dodge chance coming from the speed difference formula, in percent. */
     public static final double MAX_SPEED_DODGE = 25.0;
-    /** Hard cap of the total dodge chance including bonuses, in percent. */
-    public static final double MAX_TOTAL_DODGE = 40.0;
     /** Power multipliers of the three attack types. */
     public static final double TYPELESS_POWER = 1.0;
     /** Default power of a Signature move that has no status effect. */
@@ -32,10 +30,6 @@ public final class GameRules {
     public static final int DECK_SIZE = 3;
     /** Maximum number of trainer items per match. */
     public static final int BAG_SIZE = 2;
-    /** Seconds allowed for a single turn. */
-    public static final int TURN_SECONDS = 60;
-    /** Seconds allowed for all the turns of one player. */
-    public static final int TOTAL_SECONDS = 240;
     /** After this many actions the match is decided by remaining HP. */
     public static final int MAX_ACTIONS = 140;
     /** Number of turns an Ultimate keeps the terrain shifted. */
@@ -44,12 +38,6 @@ public final class GameRules {
     public static final int EGG_PRICE = 50;
     /** Number of eggs opened by one "open several" press. */
     public static final int MULTI_EGG_COUNT = 5;
-    /** The most coins a player can hold. */
-    public static final int MAX_COINS = 999_999;
-    /** Chance of an Alpha (shiny) dragon, in percent. */
-    public static final int ALPHA_CHANCE_PERCENT = 5;
-    /** Highest star level of a dragon. */
-    public static final int MAX_STAR = 3;
 
     private GameRules() {
     }

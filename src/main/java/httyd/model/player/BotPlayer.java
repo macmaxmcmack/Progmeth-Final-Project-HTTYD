@@ -7,7 +7,6 @@ import java.util.List;
 
 /**
  * A computer opponent. It is a {@link Player} whose decisions come from a {@link BotStrategy}.
- * The bot does not use the turn clock.
  */
 public class BotPlayer extends Player {
     private final BotStrategy strategy;
@@ -35,11 +34,6 @@ public class BotPlayer extends Player {
     /** @return the difficulty */
     public Difficulty getDifficulty() {
         return difficulty;
-    }
-
-    @Override
-    public boolean isTimed() {
-        return false;
     }
 
     @Override

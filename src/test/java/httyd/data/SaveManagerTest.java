@@ -1,26 +1,32 @@
 package httyd.data;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import httyd.model.dragon.OwnedDragon;
+import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.Optional;
 import java.util.Random;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class SaveManagerTest {
     private DragonRepository repo;
-    private Path dir;
+    private File dir;
 
     @BeforeEach
-    void setUp() throws IOException {
+    void setUp() {
         repo = DragonRepository.loadDefault();
-        dir = Files.createTempDirectory("httyd-test");
+        dir = new File(System.getProperty("java.io.tmpdir"), "httyd-test-" + System.nanoTime());
+    }
+
+    private void write(File file, String text) throws IOException {
+        file.getParentFile().mkdirs();
+        FileWriter writer = new FileWriter(file);
+        writer.write(text);
+        writer.close();
     }
 
     @Test
@@ -28,11 +34,11 @@ class SaveManagerTest {
         Profile original = Profile.createNew(new GachaService(repo, new Random(11)));
         original.setCoins(777);
         original.setRecord(4, 2, 1);
-        original.getDragons().get(0).starUp();
-        SaveManager manager = new SaveManager(dir.resolve("nested").resolve("save.txt"), repo);
+        SaveManager manager = new SaveManager(new File(new File(dir, "nested"), "save.txt"), repo);
         manager.save(original);
 
-        Profile loaded = manager.load().orElseThrow();
+        Profile loaded = manager.load();
+        assertNotNull(loaded);
         assertEquals(777, loaded.getCoins());
         assertEquals(4, loaded.getWins());
         assertEquals(2, loaded.getLosses());
@@ -47,15 +53,25 @@ class SaveManagerTest {
     }
 
     @Test
-    void missingFileGivesEmpty() {
-        assertTrue(new SaveManager(dir.resolve("none.txt"), repo).load().isEmpty());
+    void missingFileGivesNull() {
+        assertNull(new SaveManager(new File(dir, "none.txt"), repo).load());
     }
 
     @Test
-    void corruptFileGivesEmptyInsteadOfCrashing() throws IOException {
-        Path file = dir.resolve("bad.txt");
-        Files.writeString(file, "coins=abc\ndragon=1,unknown,x\n", StandardCharsets.UTF_8);
-        Optional<Profile> loaded = new SaveManager(file, repo).load();
-        assertTrue(loaded.isEmpty());
+    void corruptFileGivesNullInsteadOfCrashing() throws IOException {
+        File file = new File(dir, "bad.txt");
+        write(file, "coins=abc\ndragon=1,unknown,x\n");
+        assertNull(new SaveManager(file, repo).load());
+    }
+
+    @Test
+    void oldSaveWithExtraDragonFieldsStillLoads() throws IOException {
+        // saves from the older version stored IV, nature, alpha and stars after the species id
+        File file = new File(dir, "old.txt");
+        write(file, "coins=120\nnext=3\nrecord=1,0,0\ndragon=1,toothless,2,-1,4,0,FIERCE,0,1\ndragon=2,skrill,0,0,0,0,CALM,1,2\n");
+        Profile loaded = new SaveManager(file, repo).load();
+        assertNotNull(loaded);
+        assertEquals(2, loaded.getDragons().size());
+        assertEquals("toothless", loaded.find(1).getSpecies().getId());
     }
 }

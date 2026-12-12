@@ -2,8 +2,6 @@ package httyd.fx;
 
 import httyd.battle.BattleSession;
 import httyd.model.field.BattlefieldType;
-import java.util.HashMap;
-import java.util.Map;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
@@ -17,8 +15,8 @@ import javafx.stage.Stage;
 
 /**
  * The main window. The game is laid out in a fixed 1024 x 720 area that is scaled to fit the window,
- * so it fits small laptop screens and stays sharp on big ones. All screens live in a map and are
- * swapped into that area.
+ * so it fits small laptop screens and stays sharp on big ones. Each screen is created once and
+ * swapped into that area when it is needed.
  */
 public final class GameWindow {
     /** Logical width of the game area. */
@@ -29,7 +27,13 @@ public final class GameWindow {
     private final Stage stage;
     private final GameContext context;
     private final StackPane area = new StackPane();
-    private final Map<String, ScreenPane> screens = new HashMap<>();
+    private final MenuScreen menu;
+    private final EggScreen egg;
+    private final CollectionScreen collection;
+    private final TeamSelectScreen teamSelect;
+    private final FieldSelectScreen fieldSelect;
+    private final BattleScreen battle;
+    private final HowToScreen howTo;
     private ScreenPane current;
 
     /**
@@ -50,7 +54,6 @@ public final class GameWindow {
         Rectangle2D screen = Screen.getPrimary().getVisualBounds();
         double fit = Math.min(1.0, Math.min((screen.getHeight() - 70) / HEIGHT, (screen.getWidth() - 20) / WIDTH));
         Scene scene = new Scene(viewport, WIDTH * fit, HEIGHT * fit);
-        scene.getStylesheets().add(GameWindow.class.getResource("/fx/retro.css").toExternalForm());
         Runnable rescale = () -> {
             double s = Math.min(scene.getWidth() / WIDTH, scene.getHeight() / HEIGHT);
             area.setScaleX(s);
@@ -65,39 +68,22 @@ public final class GameWindow {
         stage.setMinWidth(480);
         stage.setMinHeight(340);
 
-        register("menu", new MenuScreen(this, context));
-        register("egg", new EggScreen(this, context));
-        register("collection", new CollectionScreen(this, context));
-        register("team", new TeamSelectScreen(this, context));
-        register("field", new FieldSelectScreen(this, context));
-        register("dex", new DexScreen(this, context, "All Dragons", "Every dragon in the game. Click one for details.",
-                "Collection", this::showCollection));
-        register("odds", new DexScreen(this, context, "Drop Rates", null, "Back to Eggs", this::showEgg));
-        register("battle", new BattleScreen(this, context));
-        register("topup", new TopUpScreen(this, context));
-        register("howto", new HowToScreen(this, context));
+        menu = new MenuScreen(this, context);
+        egg = new EggScreen(this, context);
+        collection = new CollectionScreen(this, context);
+        teamSelect = new TeamSelectScreen(this, context);
+        fieldSelect = new FieldSelectScreen(this, context);
+        battle = new BattleScreen(this, context);
+        howTo = new HowToScreen(this, context);
     }
 
     /**
-     * Adds (or replaces) a screen.
+     * Swaps a screen into the game area. Works for every screen because they all extend
+     * {@link ScreenPane} (polymorphism: each one has its own {@code onShow} and {@code onHide}).
      *
-     * @param name   the name used by {@link #show(String)}
-     * @param screen the screen
+     * @param next the screen to show
      */
-    public void register(String name, ScreenPane screen) {
-        screens.put(name, screen);
-    }
-
-    /**
-     * Swaps a screen into the game area.
-     *
-     * @param name the name of the screen
-     */
-    public void show(String name) {
-        ScreenPane next = screens.get(name);
-        if (next == null) {
-            throw new IllegalArgumentException("unknown screen " + name);
-        }
+    private void show(ScreenPane next) {
         if (current != null) {
             current.onHide();
         }
@@ -108,33 +94,23 @@ public final class GameWindow {
 
     /** Shows the main menu and starts the music. */
     public void showMenu() {
-        show("menu");
+        show(menu);
         context.getSound().startMusic();
     }
 
     /** Shows the egg hatching screen. */
     public void showEgg() {
-        show("egg");
-    }
-
-    /** Shows the index of every dragon in the game. */
-    public void showDex() {
-        show("dex");
-    }
-
-    /** Shows the drop rates of the egg. */
-    public void showOdds() {
-        show("odds");
+        show(egg);
     }
 
     /** Shows the collection screen. */
     public void showCollection() {
-        show("collection");
+        show(collection);
     }
 
     /** Shows the team selection screen. */
     public void showTeamSelect() {
-        show("team");
+        show(teamSelect);
     }
 
     /**
@@ -143,8 +119,8 @@ public final class GameWindow {
      * @param setup the team, items and difficulty chosen so far
      */
     public void showFieldSelect(MatchSetup setup) {
-        ((FieldSelectScreen) screens.get("field")).prepare(setup);
-        show("field");
+        fieldSelect.prepare(setup);
+        show(fieldSelect);
     }
 
     /**
@@ -155,20 +131,14 @@ public final class GameWindow {
      * @param field   the battlefield that was drawn
      */
     public void startBattle(MatchSetup setup, BattleSession session, BattlefieldType field) {
-        BattleScreen battle = (BattleScreen) screens.get("battle");
         battle.prepare(setup, session, field);
-        show("battle");
+        show(battle);
         battle.begin();
-    }
-
-    /** Shows the free demo coin shop. */
-    public void showTopUp() {
-        show("topup");
     }
 
     /** Shows the how-to-play screen. */
     public void showHowTo() {
-        show("howto");
+        show(howTo);
     }
 
     /** Closes the game. */
@@ -180,5 +150,55 @@ public final class GameWindow {
     /** @return the stage */
     public Stage getStage() {
         return stage;
+    }
+
+    /** @return the context */
+    public GameContext getContext() {
+        return context;
+    }
+
+    /** @return the area */
+    public StackPane getArea() {
+        return area;
+    }
+
+    /** @return the menu */
+    public MenuScreen getMenu() {
+        return menu;
+    }
+
+    /** @return the egg */
+    public EggScreen getEgg() {
+        return egg;
+    }
+
+    /** @return the collection */
+    public CollectionScreen getCollection() {
+        return collection;
+    }
+
+    /** @return the teamSelect */
+    public TeamSelectScreen getTeamSelect() {
+        return teamSelect;
+    }
+
+    /** @return the fieldSelect */
+    public FieldSelectScreen getFieldSelect() {
+        return fieldSelect;
+    }
+
+    /** @return the battle */
+    public BattleScreen getBattle() {
+        return battle;
+    }
+
+    /** @return the howTo */
+    public HowToScreen getHowTo() {
+        return howTo;
+    }
+
+    /** @return the current */
+    public ScreenPane getCurrent() {
+        return current;
     }
 }

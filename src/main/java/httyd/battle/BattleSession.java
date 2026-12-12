@@ -21,10 +21,9 @@ public class BattleSession {
      * @param bot       the computer opponent
      * @param field     the battlefield of the match
      * @param random    the random source
-     * @param time      the time source
      */
-    public BattleSession(Player player, BotPlayer bot, BattlefieldType field, Random random, TimeSource time) {
-        this.engine = new BattleEngine(player, bot, field, random, time);
+    public BattleSession(Player player, BotPlayer bot, BattlefieldType field, Random random) {
+        this.engine = new BattleEngine(player, bot, field, random);
         this.bot = bot;
         this.random = random;
     }
@@ -61,16 +60,16 @@ public class BattleSession {
 
     /** @return true if the player has to choose a replacement dragon */
     public boolean playerMustReplace() {
-        return engine.getPhase() == BattleEngine.Phase.WAITING_REPLACEMENT
+        return engine.getPhase() == BattleEngine.PHASE_WAITING_REPLACEMENT
                 && engine.getPendingReplacements().contains(Side.PLAYER);
     }
 
     /** @return true if the bot has something to decide (an action or a replacement) */
     public boolean botHasDecision() {
-        if (engine.getPhase() == BattleEngine.Phase.WAITING_ACTION) {
+        if (engine.getPhase() == BattleEngine.PHASE_WAITING_ACTION) {
             return engine.getCurrentSide() == Side.OPPONENT;
         }
-        return engine.getPhase() == BattleEngine.Phase.WAITING_REPLACEMENT
+        return engine.getPhase() == BattleEngine.PHASE_WAITING_REPLACEMENT
                 && engine.getPendingReplacements().contains(Side.OPPONENT);
     }
 
@@ -84,7 +83,7 @@ public class BattleSession {
         if (!botHasDecision()) {
             return events;
         }
-        if (engine.getPhase() == BattleEngine.Phase.WAITING_REPLACEMENT) {
+        if (engine.getPhase() == BattleEngine.PHASE_WAITING_REPLACEMENT) {
             int index = bot.getStrategy().chooseReplacement(engine, Side.OPPONENT, random);
             events.addAll(engine.chooseReplacement(Side.OPPONENT, index));
         } else {
@@ -92,5 +91,15 @@ public class BattleSession {
             events.addAll(engine.perform(action));
         }
         return events;
+    }
+
+    /** @return the bot */
+    public BotPlayer getBot() {
+        return bot;
+    }
+
+    /** @return the random */
+    public Random getRandom() {
+        return random;
     }
 }

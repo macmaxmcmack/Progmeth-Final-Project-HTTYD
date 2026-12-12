@@ -16,12 +16,6 @@ public class AttackContext {
     private final BattleLog log;
     private final Random random;
 
-    private double pierce;
-    private double critBonus;
-    private boolean forcedCrit;
-    private boolean sureHit;
-    private int hits = 1;
-
     private boolean dodged;
     private int totalDamage;
     private boolean anyCrit;
@@ -72,56 +66,6 @@ public class AttackContext {
     /** @return the random source */
     public Random getRandom() {
         return random;
-    }
-
-    /** @return the fraction of DEF that is ignored */
-    public double getPierce() {
-        return pierce;
-    }
-
-    /** @param pierce the fraction of DEF to ignore, from 0 to 1 */
-    public void setPierce(double pierce) {
-        this.pierce = Math.min(1.0, Math.max(0.0, pierce));
-    }
-
-    /** @return extra critical chance from 0 to 1 */
-    public double getCritBonus() {
-        return critBonus;
-    }
-
-    /** @param critBonus extra critical chance from 0 to 1 */
-    public void setCritBonus(double critBonus) {
-        this.critBonus = critBonus;
-    }
-
-    /** @return true if every hit is critical */
-    public boolean isForcedCrit() {
-        return forcedCrit;
-    }
-
-    /** @param forcedCrit true to make every hit critical */
-    public void setForcedCrit(boolean forcedCrit) {
-        this.forcedCrit = forcedCrit;
-    }
-
-    /** @return true if the move cannot be dodged */
-    public boolean isSureHit() {
-        return sureHit;
-    }
-
-    /** @param sureHit true to make the move undodgeable */
-    public void setSureHit(boolean sureHit) {
-        this.sureHit = sureHit;
-    }
-
-    /** @return the number of hits */
-    public int getHits() {
-        return hits;
-    }
-
-    /** @param hits the number of hits, at least 1 */
-    public void setHits(int hits) {
-        this.hits = Math.max(1, hits);
     }
 
     /** @return true if the defender dodged */

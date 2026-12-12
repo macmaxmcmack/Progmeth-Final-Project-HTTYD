@@ -1,5 +1,6 @@
 package httyd.model.skill;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -30,7 +31,7 @@ public final class Move {
         this.kind = kind;
         this.power = power;
         this.elemental = elemental;
-        this.effects = List.copyOf(effects);
+        this.effects = new ArrayList<>(effects);
     }
 
     /** @return the English name of the move */

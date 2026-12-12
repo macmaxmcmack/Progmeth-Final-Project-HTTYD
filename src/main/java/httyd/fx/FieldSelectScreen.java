@@ -1,7 +1,6 @@
 package httyd.fx;
 
 import httyd.battle.BattleSession;
-import httyd.battle.TimeSource;
 import httyd.bot.BotFactory;
 import httyd.model.field.Battlefield;
 import httyd.model.field.BattlefieldType;
@@ -45,14 +44,14 @@ public class FieldSelectScreen extends ScreenPane {
      */
     public FieldSelectScreen(GameWindow window, GameContext context) {
         super(window, context);
-        content.setTop(header("Choose Battlefield", "Back", window::showTeamSelect));
+        getContent().setTop(header("Choose Battlefield", "Back", () -> getWindow().showTeamSelect()));
 
         GridPane cardGrid = new GridPane();
         cardGrid.setHgap(12);
         cardGrid.setVgap(12);
         cardGrid.setAlignment(Pos.TOP_CENTER);
         int i = 0;
-        for (BattlefieldType type : BattlefieldType.values()) {
+        for (BattlefieldType type : BattlefieldType.all()) {
             FieldCard card = new FieldCard(type);
             cards.add(card);
             cardGrid.add(card, i % 4, i / 4);
@@ -74,7 +73,7 @@ public class FieldSelectScreen extends ScreenPane {
         center.setCenter(cardGrid);
         center.setBottom(bottom);
         BorderPane.setMargin(bottom, new Insets(14, 0, 0, 0));
-        content.setCenter(center);
+        getContent().setCenter(center);
     }
 
     /**
@@ -89,7 +88,7 @@ public class FieldSelectScreen extends ScreenPane {
     }
 
     private void toggle(BattlefieldType type) {
-        context.getSound().play(SoundPlayer.Sound.CLICK);
+        getContext().getSound().play(SoundPlayer.CLICK);
         if (!picks.remove(type) && picks.size() < PICKS) {
             picks.add(type);
         }
@@ -105,38 +104,38 @@ public class FieldSelectScreen extends ScreenPane {
     }
 
     private void start() {
-        BotPlayer bot = BotFactory.create(setup.difficulty(), context.getRepository(), context.getRandom());
-        BattlefieldType botPick = BotFactory.pickField(bot, context.getRandom());
-        BattlefieldType chosen = Battlefield.draw(picks, botPick, context.getRandom());
+        BotPlayer bot = BotFactory.create(setup.getDifficulty(), getContext().getRepository(), getContext().getRandom());
+        BattlefieldType botPick = BotFactory.pickField(bot, getContext().getRandom());
+        BattlefieldType chosen = Battlefield.draw(picks, botPick, getContext().getRandom());
         List<Item> bag = new ArrayList<>();
-        for (ItemType type : setup.items()) {
+        for (ItemType type : setup.getItems()) {
             bag.add(type.create());
         }
-        Player player = new Player("You", setup.team(), bag);
-        BattleSession session = new BattleSession(player, bot, chosen, context.getRandom(), TimeSource.system());
+        Player player = new Player("You", setup.getTeam(), bag);
+        BattleSession session = new BattleSession(player, bot, chosen, getContext().getRandom());
         String message = "You picked: " + picks.get(0).getDisplayName() + ", " + picks.get(1).getDisplayName()
                 + "\n" + bot.getName() + " picked: " + botPick.getDisplayName()
                 + "\n\nThe battlefield is: " + chosen.getDisplayName();
-        context.getSound().play(SoundPlayer.Sound.EGG_OPEN);
-        Dialogs.info(window.getStage(), "Battlefield Draw", message);
-        window.startBattle(setup, session, chosen);
+        getContext().getSound().play(SoundPlayer.EGG_OPEN);
+        Dialogs.info(getWindow().getStage(), "Battlefield Draw", message);
+        getWindow().startBattle(setup, session, chosen);
     }
 
     /** A clickable card with the picture of a battlefield and its rules. */
     private final class FieldCard extends Canvas {
         private final BattlefieldType type;
-        private boolean hover;
+        private boolean hovered;
 
         FieldCard(BattlefieldType type) {
             super(CARD_W, CARD_H);
             this.type = type;
             setCursor(Cursor.HAND);
             setOnMouseEntered(e -> {
-                hover = true;
+                hovered = true;
                 redraw();
             });
             setOnMouseExited(e -> {
-                hover = false;
+                hovered = false;
                 redraw();
             });
             setOnMouseClicked(e -> toggle(type));
@@ -151,9 +150,9 @@ public class FieldSelectScreen extends ScreenPane {
             boolean chosen = picks.contains(type);
             g.setFill(chosen ? Theme.GOLD : Theme.INK);
             g.fillRect(0, 0, w, h);
-            g.setFill(hover ? Theme.mix(Theme.PAPER, Color.WHITE, 0.5) : Theme.PAPER);
+            g.setFill(hovered ? Theme.mix(Theme.PAPER, Color.WHITE, 0.5) : Theme.PAPER);
             g.fillRect(4, 4, w - 8, h - 8);
-            g.drawImage(BackgroundFactory.backdrop(type), 8, 8, w - 16, 94);
+            BackgroundFactory.draw(g, type, 8, 8, w - 16, 94);
             g.setStroke(Theme.INK);
             g.setLineWidth(1);
             g.strokeRect(7.5, 7.5, w - 15, 95);
@@ -166,6 +165,16 @@ public class FieldSelectScreen extends ScreenPane {
                 g.setFont(Theme.font(13, true));
                 Draw.chip(g, "Pick " + (picks.indexOf(type) + 1), w - 70, 12, 22, Theme.ACCENT, Color.WHITE);
             }
+        }
+
+        /** @return the type */
+        public BattlefieldType getType() {
+            return type;
+        }
+
+        /** @return the hovered */
+        public boolean isHovered() {
+            return hovered;
         }
     }
 
@@ -183,5 +192,30 @@ public class FieldSelectScreen extends ScreenPane {
             Draw.wrapped(g, "You pick 2 fields and the bot picks 1. The game then draws 1 of the 3 as the real battlefield. "
                     + "Dragons whose class matches the field get a bonus; other classes may be weakened.", 14, 54, CARD_W - 28, 19);
         }
+    }
+
+    /** @return the cards */
+    public List<FieldCard> getCards() {
+        return cards;
+    }
+
+    /** @return the picks */
+    public List<BattlefieldType> getPicks() {
+        return picks;
+    }
+
+    /** @return the info */
+    public Label getInfo() {
+        return info;
+    }
+
+    /** @return the startButton */
+    public RetroButton getStartButton() {
+        return startButton;
+    }
+
+    /** @return the setup */
+    public MatchSetup getSetup() {
+        return setup;
     }
 }

@@ -1,17 +1,17 @@
 package httyd.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import httyd.model.dragon.DragonClass;
 import httyd.model.dragon.DragonSpecies;
-import httyd.model.dragon.Grade;
-import httyd.model.dragon.Nature;
 import httyd.model.dragon.OwnedDragon;
 import httyd.model.dragon.Stat;
+import httyd.model.dragon.Tier;
+import httyd.model.skill.Move;
+import httyd.model.skill.MoveKind;
 import httyd.support.TestData;
+import java.util.ArrayList;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -31,49 +31,34 @@ class OwnedDragonTest {
     }
 
     @Test
-    void ivAndNatureChangeStats() {
-        OwnedDragon d = new OwnedDragon(1, species, 0, 4, -3, 0, Nature.FIERCE, false, 1);
-        assertEquals(99, d.getStat(Stat.ATK));
-        assertEquals(64, d.getStat(Stat.DEF));
-    }
-
-    @Test
-    void alphaDragonGetsFivePointsOnEveryStat() {
-        OwnedDragon d = new OwnedDragon(1, species, 0, 0, 0, 0, Nature.CALM, true, 1);
-        assertEquals(95, d.getStat(Stat.ATK));
-        assertEquals(65, d.getStat(Stat.SPD));
-    }
-
-    @Test
-    void gradeDependsOnTotalDeviation() {
-        assertEquals(Grade.B, new OwnedDragon(1, species, -3, 0, 0, 1, Nature.CALM, false, 1).getGrade());
-        assertEquals(Grade.A, new OwnedDragon(1, species, 1, 1, 1, 1, Nature.CALM, false, 1).getGrade());
-        assertEquals(Grade.SSS, new OwnedDragon(1, species, 4, 4, 2, 2, Nature.CALM, false, 1).getGrade());
-    }
-
-    @Test
-    void starsAddHpShotsAndTitanWing() {
+    void statsAndShotsComeFromTheSpecies() {
         OwnedDragon d = TestData.owned(1, species);
+        assertEquals(90, d.getStat(Stat.ATK));
+        assertEquals(70, d.getStat(Stat.DEF));
+        assertEquals(60, d.getStat(Stat.SPD));
         assertEquals(6, d.getShotLimit());
-        d.starUp();
-        assertEquals(84, d.getStat(Stat.HP));
-        assertEquals(7, d.getShotLimit());
-        assertFalse(d.isTitanWing());
-        d.starUp();
-        assertTrue(d.isTitanWing());
-        assertEquals(1.5, d.getPassiveStrength(), 1e-9);
-        assertThrows(IllegalStateException.class, d::starUp);
     }
 
     @Test
-    void invalidStarIsRejected() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new OwnedDragon(1, species, 0, 0, 0, 0, Nature.CALM, false, 0));
+    void saveStringIsIdAndSpecies() {
+        assertEquals("7,t", TestData.owned(7, species).toSaveString());
     }
 
     @Test
-    void saveStringContainsAllFields() {
-        OwnedDragon d = new OwnedDragon(7, species, 1, -2, 3, 4, Nature.AGILE, true, 2);
-        assertEquals("7,t,1,-2,3,4,AGILE,1,2", d.toSaveString());
+    void rarerTierSortsFirstThenNameThenId() {
+        DragonSpecies rare = speciesOfTier("zz", Tier.S);
+        DragonSpecies common = speciesOfTier("aa", Tier.C);
+        OwnedDragon rareDragon = new OwnedDragon(5, rare);
+        OwnedDragon commonDragon = new OwnedDragon(1, common);
+        assertTrue(rareDragon.compareTo(commonDragon) < 0);
+        assertTrue(commonDragon.compareTo(rareDragon) > 0);
+        // same species: the lower id comes first
+        assertTrue(new OwnedDragon(1, rare).compareTo(new OwnedDragon(2, rare)) < 0);
+    }
+
+    private static DragonSpecies speciesOfTier(String id, Tier tier) {
+        Move plain = new Move("Bite", "", MoveKind.TYPELESS, 1.0, false, new ArrayList<>());
+        return new DragonSpecies(id, id, DragonClass.STRIKE, tier, 80, 80, 80, 80, 0.1, 3,
+                plain, plain, plain, "Test passive", "", "NONE");
     }
 }

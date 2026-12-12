@@ -1,39 +1,38 @@
 package httyd.battle;
 
 import httyd.model.dragon.DragonClass;
-import java.util.EnumMap;
-import java.util.EnumSet;
-import java.util.Map;
-import java.util.Set;
 
 /**
- * The elemental advantage table. Every class beats two classes, loses to two classes and is
- * neutral against the rest, so there is no strongest class. An elemental move that hits a
- * weakness deals 25% more damage; one that hits a resistance deals 20% less.
+ * The type triangle. Each class beats one class and loses to the other, like rock-paper-scissors,
+ * so there is no strongest class. An elemental move that hits a weakness deals 1.5 times the
+ * damage; one that hits a resistance deals 0.67 times the damage.
  *
  * <pre>
- * Strike &gt; Boulder, Tidal      Tracker &gt; Boulder, Strike
- * Boulder &gt; Sharp, Mystery     Tidal &gt; Stoker, Tracker
- * Sharp &gt; Stoker, Strike       Mystery &gt; Sharp, Tidal
- * Stoker &gt; Tracker, Mystery
+ * Strike (lightning) &gt; Tidal (water) &gt; Stoker (fire) &gt; Strike
  * </pre>
  */
 public final class TypeChart {
     /** Multiplier when the attacker's class is strong against the defender's. */
-    public static final double ADVANTAGE = 1.25;
+    public static final double ADVANTAGE = 1.5;
     /** Multiplier when the attacker's class is weak against the defender's. */
-    public static final double DISADVANTAGE = 0.8;
+    public static final double DISADVANTAGE = 0.67;
 
-    private static final Map<DragonClass, Set<DragonClass>> BEATS = new EnumMap<>(DragonClass.class);
-
-    static {
-        BEATS.put(DragonClass.STRIKE, EnumSet.of(DragonClass.BOULDER, DragonClass.TIDAL));
-        BEATS.put(DragonClass.BOULDER, EnumSet.of(DragonClass.SHARP, DragonClass.MYSTERY));
-        BEATS.put(DragonClass.SHARP, EnumSet.of(DragonClass.STOKER, DragonClass.STRIKE));
-        BEATS.put(DragonClass.STOKER, EnumSet.of(DragonClass.TRACKER, DragonClass.MYSTERY));
-        BEATS.put(DragonClass.TRACKER, EnumSet.of(DragonClass.BOULDER, DragonClass.STRIKE));
-        BEATS.put(DragonClass.TIDAL, EnumSet.of(DragonClass.STOKER, DragonClass.TRACKER));
-        BEATS.put(DragonClass.MYSTERY, EnumSet.of(DragonClass.SHARP, DragonClass.TIDAL));
+    /**
+     * Tells whether one class is strong against another.
+     *
+     * @param attacker the class of the attacking dragon
+     * @param defender the class of the defending dragon
+     * @return true if the attacker has the type advantage
+     */
+    public static boolean beats(DragonClass attacker, DragonClass defender) {
+        // the type triangle: Strike beats Tidal, Tidal beats Stoker, Stoker beats Strike
+        if (attacker == DragonClass.STRIKE) {
+            return defender == DragonClass.TIDAL;
+        } else if (attacker == DragonClass.TIDAL) {
+            return defender == DragonClass.STOKER;
+        } else {
+            return defender == DragonClass.STRIKE;
+        }
     }
 
     private TypeChart() {
@@ -44,13 +43,13 @@ public final class TypeChart {
      *
      * @param attacker the class of the attacking dragon
      * @param defender the class of the defending dragon
-     * @return 1.25, 0.8 or 1.0
+     * @return 1.5, 0.67 or 1.0
      */
     public static double multiplier(DragonClass attacker, DragonClass defender) {
-        if (BEATS.get(attacker).contains(defender)) {
+        if (beats(attacker, defender)) {
             return ADVANTAGE;
         }
-        if (BEATS.get(defender).contains(attacker)) {
+        if (beats(defender, attacker)) {
             return DISADVANTAGE;
         }
         return 1.0;

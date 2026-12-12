@@ -19,9 +19,9 @@ public class MessageBox extends Canvas {
     private static final Font TEXT_FONT = Theme.font(19, true);
 
     private final List<String> history = new ArrayList<>();
-    private List<String> historyLines = List.of();
+    private List<String> historyLines = new ArrayList<>();
     private String text = "";
-    private List<String> wrapped = List.of();
+    private List<String> wrapped = new ArrayList<>();
     private int totalChars;
     private double revealed;
     private boolean isPrompt;
@@ -41,7 +41,7 @@ public class MessageBox extends Canvas {
      * @param message the message
      */
     public void push(String message) {
-        if (!text.isBlank() && !isPrompt) {
+        if (!text.trim().isEmpty() && !isPrompt) {
             history.add(text);
             while (history.size() > HISTORY_LINES) {
                 history.remove(0);
@@ -81,7 +81,7 @@ public class MessageBox extends Canvas {
     /** Clears the history (a new match starts). */
     public void clear() {
         history.clear();
-        historyLines = List.of();
+        historyLines = new ArrayList<>();
         isPrompt = false;
         setTextInternal("", true);
     }
@@ -149,5 +149,35 @@ public class MessageBox extends Canvas {
             double by = h - 26 + Math.sin(System.currentTimeMillis() / 150.0) * 3;
             g.fillPolygon(new double[] {bx, bx + 14, bx + 7}, new double[] {by, by, by + 8}, 3);
         }
+    }
+
+    /** @return the history */
+    public List<String> getHistory() {
+        return history;
+    }
+
+    /** @return the historyLines */
+    public List<String> getHistoryLines() {
+        return historyLines;
+    }
+
+    /** @return the text */
+    public String getText() {
+        return text;
+    }
+
+    /** @return the wrapped */
+    public List<String> getWrapped() {
+        return wrapped;
+    }
+
+    /** @return the totalChars */
+    public int getTotalChars() {
+        return totalChars;
+    }
+
+    /** @return the isPrompt */
+    public boolean isPrompt() {
+        return isPrompt;
     }
 }

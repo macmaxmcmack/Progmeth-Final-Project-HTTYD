@@ -3,6 +3,7 @@ package httyd.fx;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.ArrayList;
 import java.util.List;
 import javafx.scene.paint.Color;
 import org.junit.jupiter.api.Test;
@@ -14,15 +15,24 @@ class DrawTest {
         return s.length() * 10.0;
     }
 
+    /** Builds the expected list of lines. */
+    private static List<String> lines(String[] parts) {
+        List<String> result = new ArrayList<>();
+        for (String p : parts) {
+            result.add(p);
+        }
+        return result;
+    }
+
     @Test
     void shortTextStaysOnOneLine() {
-        assertEquals(List.of("hello world"), Draw.wrap("hello world", DrawTest::tenPerChar, 1000));
+        assertEquals(lines(new String[] {"hello world"}), Draw.wrap("hello world", s -> tenPerChar(s), 1000));
     }
 
     @Test
     void longTextIsWrappedToTheWidth() {
         String text = "the quick brown fox jumps over the lazy dog and keeps running far away";
-        List<String> lines = Draw.wrap(text, DrawTest::tenPerChar, 150);
+        List<String> lines = Draw.wrap(text, s -> tenPerChar(s), 150);
         assertTrue(lines.size() > 1);
         for (String line : lines) {
             assertTrue(tenPerChar(line) <= 150, "line too wide: " + line);
@@ -32,12 +42,12 @@ class DrawTest {
 
     @Test
     void newlineStartsANewLine() {
-        assertEquals(List.of("one", "two"), Draw.wrap("one\ntwo", DrawTest::tenPerChar, 1000));
+        assertEquals(lines(new String[] {"one", "two"}), Draw.wrap("one\ntwo", s -> tenPerChar(s), 1000));
     }
 
     @Test
     void emptyTextGivesOneEmptyLine() {
-        assertEquals(List.of(""), Draw.wrap("", DrawTest::tenPerChar, 100));
+        assertEquals(lines(new String[] {""}), Draw.wrap("", s -> tenPerChar(s), 100));
     }
 
     @Test

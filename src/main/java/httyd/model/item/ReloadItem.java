@@ -31,4 +31,9 @@ public class ReloadItem extends Item {
         log.status(target, target.getName() + " gains +" + added + " shots");
         return true;
     }
+
+    /** @return the shots */
+    public int getShots() {
+        return shots;
+    }
 }

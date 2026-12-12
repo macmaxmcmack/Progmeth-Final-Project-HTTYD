@@ -8,15 +8,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import httyd.battle.BattleAction;
 import httyd.battle.BattleEngine;
 import httyd.battle.Side;
-import httyd.battle.TimeSource;
 import httyd.data.DragonRepository;
 import httyd.model.dragon.DragonSpecies;
 import httyd.model.field.BattlefieldType;
 import httyd.model.player.BotPlayer;
 import httyd.model.player.Difficulty;
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
-import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -32,15 +31,18 @@ class BotTest {
 
     @Test
     void botDeckHasThreeDifferentDragonsAndTwoDifferentItems() {
-        for (Difficulty d : Difficulty.values()) {
+        for (Difficulty d : Difficulty.all()) {
             for (int i = 0; i < 50; i++) {
                 BotPlayer bot = BotFactory.create(d, repo, random);
-                Set<String> ids = new HashSet<>();
-                bot.getTeam().forEach(o -> ids.add(o.getSpecies().getId()));
+                List<String> ids = new ArrayList<>();
+                for (httyd.model.dragon.OwnedDragon o : bot.getTeam()) {
+                    if (!ids.contains(o.getSpecies().getId())) {
+                        ids.add(o.getSpecies().getId());
+                    }
+                }
                 assertEquals(3, ids.size());
                 assertEquals(2, bot.getBag().size());
                 assertNotEquals(bot.getBag().get(0).getName(), bot.getBag().get(1).getName());
-                assertFalse(bot.isTimed());
                 assertTrue(bot.isBot());
                 assertNotNull(bot.getStrategy());
             }
@@ -57,12 +59,12 @@ class BotTest {
         int hardRare = 0;
         for (int i = 0; i < 300; i++) {
             for (var o : BotFactory.create(Difficulty.EASY, repo, random).getTeam()) {
-                if (o.getSpecies().getTier().ordinal() >= 2) {
+                if (o.getSpecies().getTier().getIndex() >= 2) {
                     easyRare++;
                 }
             }
             for (var o : BotFactory.create(Difficulty.HARD, repo, random).getTeam()) {
-                if (o.getSpecies().getTier().ordinal() >= 2) {
+                if (o.getSpecies().getTier().getIndex() >= 2) {
                     hardRare++;
                 }
             }
@@ -82,12 +84,12 @@ class BotTest {
     private BattleEngine playOut(Difficulty a, Difficulty b) {
         BotPlayer first = BotFactory.create(a, repo, random);
         BotPlayer second = BotFactory.create(b, repo, random);
-        BattlefieldType field = BattlefieldType.values()[random.nextInt(BattlefieldType.values().length)];
-        BattleEngine engine = new BattleEngine(first, second, field, random, TimeSource.system());
+        BattlefieldType field = BattlefieldType.all()[random.nextInt(BattlefieldType.all().length)];
+        BattleEngine engine = new BattleEngine(first, second, field, random);
         engine.start();
         int guard = 0;
-        while (engine.getPhase() != BattleEngine.Phase.FINISHED && guard++ < 1000) {
-            if (engine.getPhase() == BattleEngine.Phase.WAITING_REPLACEMENT) {
+        while (engine.getPhase() != BattleEngine.PHASE_FINISHED && guard++ < 1000) {
+            if (engine.getPhase() == BattleEngine.PHASE_WAITING_REPLACEMENT) {
                 for (Side side : engine.getPendingReplacements()) {
                     BotStrategy strategy = ((BotPlayer) engine.getPlayer(side)).getStrategy();
                     int index = strategy.chooseReplacement(engine, side, random);
@@ -107,11 +109,11 @@ class BotTest {
 
     @Test
     void everyStrategyAlwaysPlaysLegallyAndFinishesTheMatch() {
-        for (Difficulty a : Difficulty.values()) {
-            for (Difficulty b : Difficulty.values()) {
+        for (Difficulty a : Difficulty.all()) {
+            for (Difficulty b : Difficulty.all()) {
                 for (int i = 0; i < 40; i++) {
                     BattleEngine engine = playOut(a, b);
-                    assertEquals(BattleEngine.Phase.FINISHED, engine.getPhase());
+                    assertEquals(BattleEngine.PHASE_FINISHED, engine.getPhase());
                     assertNotNull(engine.getOutcome());
                 }
             }
@@ -123,7 +125,7 @@ class BotTest {
         int hardWins = 0;
         int games = 150;
         for (int i = 0; i < games; i++) {
-            if (playOut(Difficulty.HARD, Difficulty.EASY).getOutcome() == BattleEngine.Outcome.PLAYER_WIN) {
+            if (playOut(Difficulty.HARD, Difficulty.EASY).getOutcome() == BattleEngine.OUTCOME_PLAYER_WIN) {
                 hardWins++;
             }
         }

@@ -36,14 +36,8 @@ public class BattleLog {
         add(EventType.DODGE, defender.getSide(), defender.getName() + " dodged the attack!", 0);
     }
 
-    /** Adds a damage-reflection event. */
-    public void reflect(Combatant source, Combatant target, int amount) {
-        add(EventType.REFLECT, target.getSide(),
-                source.getName() + " reflects " + amount + " damage back to " + target.getName(), amount);
-    }
-
     /** Adds an arbitrary event. */
-    public void add(EventType type, Side side, String text, int value) {
+    public void add(int type, Side side, String text, int value) {
         events.add(new BattleEvent(type, side, text, value));
     }
 
@@ -56,5 +50,10 @@ public class BattleLog {
         List<BattleEvent> copy = new ArrayList<>(events);
         events.clear();
         return copy;
+    }
+
+    /** @return the events */
+    public List<BattleEvent> getEvents() {
+        return events;
     }
 }

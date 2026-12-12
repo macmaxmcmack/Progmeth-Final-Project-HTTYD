@@ -4,7 +4,7 @@ import httyd.battle.AttackContext;
 import httyd.battle.DotType;
 
 /** Applies a damage-over-time status (Burn or Poison) to the target. */
-public class DotEffect implements MoveEffect {
+public class DotEffect extends BaseMoveEffect {
     private final DotType type;
     private final double percentOfMaxHp;
     private final int turns;
@@ -25,5 +25,20 @@ public class DotEffect implements MoveEffect {
         ctx.getDefender().applyDot(type, percentOfMaxHp / 100.0, turns);
         ctx.getLog().status(ctx.getDefender(),
                 ctx.getDefender().getName() + " is " + type.getDisplayName());
+    }
+
+    /** @return the type */
+    public DotType getType() {
+        return type;
+    }
+
+    /** @return the percentOfMaxHp */
+    public double getPercentOfMaxHp() {
+        return percentOfMaxHp;
+    }
+
+    /** @return the turns */
+    public int getTurns() {
+        return turns;
     }
 }

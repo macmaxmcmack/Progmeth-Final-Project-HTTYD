@@ -4,7 +4,7 @@ import httyd.battle.AttackContext;
 import httyd.model.dragon.Stat;
 
 /** Reduces a stat of the target for a few of its turns. */
-public class StatDebuffEffect implements MoveEffect {
+public class StatDebuffEffect extends BaseMoveEffect {
     private final Stat stat;
     private final double percent;
     private final int turns;
@@ -30,5 +30,20 @@ public class StatDebuffEffect implements MoveEffect {
             ctx.getLog().message(ctx.getDefender().getName() + " is immune to a reduction of "
                     + stat.getDisplayName());
         }
+    }
+
+    /** @return the stat */
+    public Stat getStat() {
+        return stat;
+    }
+
+    /** @return the percent */
+    public double getPercent() {
+        return percent;
+    }
+
+    /** @return the turns */
+    public int getTurns() {
+        return turns;
     }
 }

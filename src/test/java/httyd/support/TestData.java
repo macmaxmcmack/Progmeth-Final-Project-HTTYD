@@ -2,7 +2,6 @@ package httyd.support;
 
 import httyd.model.dragon.DragonClass;
 import httyd.model.dragon.DragonSpecies;
-import httyd.model.dragon.Nature;
 import httyd.model.dragon.OwnedDragon;
 import httyd.model.dragon.Tier;
 import httyd.model.item.Item;
@@ -10,6 +9,7 @@ import httyd.model.player.Player;
 import httyd.model.skill.EffectFactory;
 import httyd.model.skill.Move;
 import httyd.model.skill.MoveKind;
+import java.util.ArrayList;
 import java.util.List;
 
 /** Small factory methods that build simple dragons and players for the tests. */
@@ -21,7 +21,7 @@ public final class TestData {
     /** Builds a species with plain moves: Signature power 1.4, Ultimate power 2.0. */
     public static DragonSpecies species(String id, DragonClass cls, int hp, int atk, int def, int spd,
                                         double crit, int shots, String sigFx, String ultFx, String passive) {
-        Move typeless = new Move("Bite", "", MoveKind.TYPELESS, 1.0, false, List.of());
+        Move typeless = new Move("Bite", "", MoveKind.TYPELESS, 1.0, false, new ArrayList<>());
         Move signature = new Move("Flame", "", MoveKind.SIGNATURE, 1.4, true, EffectFactory.parseList(sigFx));
         Move ultimate = new Move("Ultimate", "", MoveKind.ULTIMATE, 2.0, true, EffectFactory.parseList(ultFx));
         return new DragonSpecies(id, id, cls, Tier.A, hp, atk, def, spd, crit, shots,
@@ -33,14 +33,22 @@ public final class TestData {
         return species(id, cls, 100, 100, 100, 100, 0.0, 3, "NONE", "NONE", "NONE");
     }
 
-    /** Wraps a species into a neutral owned dragon (no IV, calm nature, 1 star). */
+    /** Wraps a species into an owned dragon. */
     public static OwnedDragon owned(int id, DragonSpecies species) {
-        return new OwnedDragon(id, species, 0, 0, 0, 0, Nature.CALM, false, 1);
+        return new OwnedDragon(id, species);
     }
 
     /** Builds a player whose three dragons are the given species. */
     public static Player player(String name, DragonSpecies a, DragonSpecies b, DragonSpecies c, Item... items) {
-        return new Player(name, List.of(owned(1, a), owned(2, b), owned(3, c)), List.of(items));
+        List<OwnedDragon> team = new ArrayList<>();
+        team.add(owned(1, a));
+        team.add(owned(2, b));
+        team.add(owned(3, c));
+        List<Item> bag = new ArrayList<>();
+        for (Item item : items) {
+            bag.add(item);
+        }
+        return new Player(name, team, bag);
     }
 
     /** Builds a player with three copies of one species. */

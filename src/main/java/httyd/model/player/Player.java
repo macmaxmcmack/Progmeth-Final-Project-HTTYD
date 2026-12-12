@@ -29,7 +29,7 @@ public class Player {
             throw new IllegalArgumentException("a bag holds at most " + GameRules.BAG_SIZE + " items");
         }
         this.name = name;
-        this.team = List.copyOf(team);
+        this.team = new ArrayList<>(team);
         this.bag = new ArrayList<>(bag);
     }
 
@@ -46,11 +46,6 @@ public class Player {
     /** @return the live list of items; used items are removed from it */
     public List<Item> getBag() {
         return bag;
-    }
-
-    /** @return true if the turn clock applies to this participant */
-    public boolean isTimed() {
-        return true;
     }
 
     /** @return true if this participant is controlled by the computer */

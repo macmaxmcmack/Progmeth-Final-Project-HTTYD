@@ -32,4 +32,19 @@ public class BuffItem extends Item {
                 + Math.round(percent) + "%");
         return true;
     }
+
+    /** @return the stat */
+    public Stat getStat() {
+        return stat;
+    }
+
+    /** @return the percent */
+    public double getPercent() {
+        return percent;
+    }
+
+    /** @return the turns */
+    public int getTurns() {
+        return turns;
+    }
 }
