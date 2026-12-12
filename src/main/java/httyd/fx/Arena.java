@@ -117,7 +117,7 @@ public class Arena extends Canvas {
      * @param c    the dragon
      */
     public void sendOut(Side side, Combatant c) {
-        int i = side.ordinal();
+        int i = side.getIndex();
         shown[i] = c;
         hpShown[i] = c.getMaxHp();
         hpTarget[i] = c.getMaxHp();
@@ -132,7 +132,7 @@ public class Arena extends Canvas {
      * @param side the attacker
      */
     public void lunge(Side side) {
-        lunge[side.ordinal()] = 1;
+        lunge[side.getIndex()] = 1;
     }
 
     /**
@@ -142,7 +142,7 @@ public class Arena extends Canvas {
      * @param delta negative for damage, positive for healing
      */
     public void changeHp(Side side, int delta) {
-        int i = side.ordinal();
+        int i = side.getIndex();
         if (shown[i] == null) {
             return;
         }
@@ -158,7 +158,7 @@ public class Arena extends Canvas {
      * @param side the dodging side
      */
     public void dodge(Side side) {
-        dodge[side.ordinal()] = 1;
+        dodge[side.getIndex()] = 1;
     }
 
     /**
@@ -167,8 +167,8 @@ public class Arena extends Canvas {
      * @param side the fainting side
      */
     public void faint(Side side) {
-        faint[side.ordinal()] = 0.0001;
-        hpTarget[side.ordinal()] = 0;
+        faint[side.getIndex()] = 0.0001;
+        hpTarget[side.getIndex()] = 0;
     }
 
     /** Makes the HP bars show the real values again after a series of events. */
@@ -176,8 +176,8 @@ public class Arena extends Canvas {
         if (engine == null) {
             return;
         }
-        for (Side side : Side.values()) {
-            int i = side.ordinal();
+        for (Side side : Side.all()) {
+            int i = side.getIndex();
             if (shown[i] != null && shown[i] == engine.getActive(side)) {
                 hpTarget[i] = shown[i].getCurrentHp();
             }
@@ -281,7 +281,7 @@ public class Arena extends Canvas {
     }
 
     private void drawSprite(GraphicsContext g, Side side) {
-        int i = side.ordinal();
+        int i = side.getIndex();
         Combatant c = shown[i];
         if (c == null || gone[i]) {
             return;
@@ -336,7 +336,7 @@ public class Arena extends Canvas {
 
     private void drawInfoBox(GraphicsContext g, Side side, double x, double y, double w) {
         double h = 118;
-        Combatant c = shown[side.ordinal()];
+        Combatant c = shown[side.getIndex()];
         g.setFill(Theme.INK);
         g.fillRect(x, y, w, h);
         g.setFill(Theme.PAPER);
@@ -360,12 +360,12 @@ public class Arena extends Canvas {
         }
         // HP bar
         double maxHp = c.getMaxHp();
-        double ratio = hpShown[side.ordinal()] / maxHp;
+        double ratio = hpShown[side.getIndex()] / maxHp;
         g.setFont(Theme.font(12, true));
         g.setFill(Theme.INK);
         g.fillText("HP", left, y + 49);
         Draw.bar(g, left + 26, y + 36, w - 50 - 26 - 70, 16, ratio, Theme.hpColor(ratio));
-        String hpText = (int) Math.ceil(hpShown[side.ordinal()]) + "/" + c.getMaxHp();
+        String hpText = (int) Math.ceil(hpShown[side.getIndex()]) + "/" + c.getMaxHp();
         g.setFill(Theme.INK);
         g.fillText(hpText, x + w - 14 - Draw.width(g.getFont(), hpText) - 8, y + 49);
         // shots and ultimate charge
@@ -403,14 +403,14 @@ public class Arena extends Canvas {
         g.setFont(Theme.font(11, true));
         double sx = left;
         double sy = y + 82;
-        for (DotType type : DotType.values()) {
+        for (DotType type : DotType.all()) {
             if (c.hasDot(type)) {
                 sx += Draw.chip(g, type.getDisplayName(), sx, sy, 20,
                         type == DotType.BURN ? Theme.rgb(0xE9803A) : Theme.rgb(0x8B5CC4), Color.WHITE) + 4;
             }
         }
         for (StatModifier m : c.getModifiers()) {
-            String label = m.getStat().name() + " " + (m.isDebuff() ? "-" : "+")
+            String label = m.getStat().getCode() + " " + (m.isDebuff() ? "-" : "+")
                     + (m.getPercent() != 0 ? Math.round(Math.abs(m.getPercent()) * 100) + "%" : String.valueOf(Math.abs(m.getFlat())))
                     + (m.isPermanent() ? "" : " (" + m.getTurnsLeft() + ")");
             double cw = Draw.width(g.getFont(), label) + 14;

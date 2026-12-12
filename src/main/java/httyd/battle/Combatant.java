@@ -49,8 +49,8 @@ public class Combatant {
     private int ownTurns;
     private final List<StatModifier> modifiers = new ArrayList<>();
     private final List<DodgeBonus> dodgeBonuses = new ArrayList<>();
-    /** One slot per {@link DotType} (index = ordinal()); null means the dragon does not have it. */
-    private final Dot[] dots = new Dot[DotType.values().length];
+    /** One slot per {@link DotType} (index = getIndex()); null means the dragon does not have it. */
+    private final Dot[] dots = new Dot[DotType.all().length];
 
     /**
      * @param side   the side the dragon fights for
@@ -264,7 +264,7 @@ public class Combatant {
      * @param turns    own turns
      */
     public void applyDot(DotType type, double fraction, int turns) {
-        dots[type.ordinal()] = new Dot(fraction, turns);
+        dots[type.getIndex()] = new Dot(fraction, turns);
     }
 
     /**
@@ -272,7 +272,7 @@ public class Combatant {
      * @return true if the dragon currently has this status
      */
     public boolean hasDot(DotType type) {
-        return dots[type.ordinal()] != null;
+        return dots[type.getIndex()] != null;
     }
 
     private boolean hasAnyDot() {
@@ -360,8 +360,8 @@ public class Combatant {
      * @param log the battle log
      */
     public void endOwnTurn(BattleLog log) {
-        for (DotType type : DotType.values()) {
-            Dot dot = dots[type.ordinal()];
+        for (DotType type : DotType.all()) {
+            Dot dot = dots[type.getIndex()];
             if (dot == null) {
                 continue;
             }
@@ -374,7 +374,7 @@ public class Combatant {
                     getName() + " takes " + dealt + " damage from " + type.getDisplayName(), dealt);
             dot.turnsLeft--;
             if (dot.turnsLeft <= 0) {
-                dots[type.ordinal()] = null;
+                dots[type.getIndex()] = null;
             }
         }
         // count down the timed effects and drop the ones that ran out

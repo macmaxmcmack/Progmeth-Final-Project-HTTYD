@@ -68,8 +68,8 @@ public final class OwnedDragon implements Comparable<OwnedDragon> {
      */
     @Override
     public int compareTo(OwnedDragon other) {
-        // Tier is declared C, B, A, S, so a higher ordinal is rarer
-        int byTier = other.species.getTier().ordinal() - species.getTier().ordinal();
+        // tier index goes C=0, B=1, A=2, S=3, so a higher index is rarer
+        int byTier = other.species.getTier().getIndex() - species.getTier().getIndex();
         if (byTier != 0) {
             return byTier;
         }

@@ -36,29 +36,21 @@ public final class BackgroundFactory {
         g.translate(x, y);
         g.scale(w / BASE_W, h / BASE_H);
         // the same seed every time, so the random details (stars, grass...) never jump around
-        Random r = new Random(type.ordinal() * 99L + 5);
-        switch (type) {
-            case THUNDERSTORM_PEAK:
-                thunder(g, r);
-                break;
-            case VOLCANO_CRATER:
-                volcano(g, r);
-                break;
-            case DEEP_CAVE:
-                cave(g, r);
-                break;
-            case DEEP_FOREST:
-                forest(g, r);
-                break;
-            case TOXIC_RUINS:
-                ruins(g, r);
-                break;
-            case OPEN_OCEAN:
-                ocean(g, r);
-                break;
-            default:
-                plains(g, r);
-                break;
+        Random r = new Random(type.getIndex() * 99L + 5);
+        if (type == BattlefieldType.THUNDERSTORM_PEAK) {
+            thunder(g, r);
+        } else if (type == BattlefieldType.VOLCANO_CRATER) {
+            volcano(g, r);
+        } else if (type == BattlefieldType.DEEP_CAVE) {
+            cave(g, r);
+        } else if (type == BattlefieldType.DEEP_FOREST) {
+            forest(g, r);
+        } else if (type == BattlefieldType.TOXIC_RUINS) {
+            ruins(g, r);
+        } else if (type == BattlefieldType.OPEN_OCEAN) {
+            ocean(g, r);
+        } else {
+            plains(g, r);
         }
         g.restore();
     }

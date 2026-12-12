@@ -15,17 +15,17 @@ class TypeChartTest {
 
     @Test
     void sameClassIsNeutral() {
-        for (DragonClass c : DragonClass.values()) {
+        for (DragonClass c : DragonClass.all()) {
             assertEquals(1.0, TypeChart.multiplier(c, c), 1e-9);
         }
     }
 
     @Test
     void everyClassBeatsTwoAndLosesToTwo() {
-        for (DragonClass a : DragonClass.values()) {
+        for (DragonClass a : DragonClass.all()) {
             int wins = 0;
             int losses = 0;
-            for (DragonClass b : DragonClass.values()) {
+            for (DragonClass b : DragonClass.all()) {
                 double m = TypeChart.multiplier(a, b);
                 if (m > 1.0) {
                     wins++;

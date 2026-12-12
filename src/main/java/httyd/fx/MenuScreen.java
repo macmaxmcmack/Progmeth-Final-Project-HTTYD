@@ -99,7 +99,7 @@ public final class MenuScreen extends ScreenPane {
         RetroButton b = new RetroButton(text, color);
         b.setFixedSize(300, 44);
         b.setOnAction(e -> {
-            context.getSound().play(SoundPlayer.Sound.CLICK);
+            context.getSound().play(SoundPlayer.CLICK);
             action.run();
         });
         return b;
@@ -110,7 +110,7 @@ public final class MenuScreen extends ScreenPane {
         sound.setMuted(!sound.isMuted());
         if (!sound.isMuted()) {
             sound.startMusic();
-            sound.play(SoundPlayer.Sound.CLICK);
+            sound.play(SoundPlayer.CLICK);
         }
         refreshTexts();
     }

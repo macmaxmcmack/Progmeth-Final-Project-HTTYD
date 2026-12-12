@@ -72,8 +72,8 @@ class ItemTest {
 
     @Test
     void catalogueHasFiveDifferentItemsWithDisplayNames() {
-        assertEquals(5, ItemType.values().length);
-        for (ItemType type : ItemType.values()) {
+        assertEquals(5, ItemType.all().length);
+        for (ItemType type : ItemType.all()) {
             Item item = type.create();
             assertFalse(item.getDisplayName().trim().isEmpty());
             assertFalse(item.getDescription().trim().isEmpty());

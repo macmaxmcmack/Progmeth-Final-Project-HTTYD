@@ -27,8 +27,8 @@ class BattlefieldTest {
 
     @Test
     void plainsHasNoEffect() {
-        for (DragonClass c : DragonClass.values()) {
-            for (Stat s : Stat.values()) {
+        for (DragonClass c : DragonClass.all()) {
+            for (Stat s : Stat.all()) {
                 assertEquals(1.0, BattlefieldType.PLAINS.multiplier(c, s), 1e-9);
             }
         }
@@ -43,7 +43,7 @@ class BattlefieldTest {
 
     @Test
     void everyClassHasAHomeField() {
-        for (DragonClass c : DragonClass.values()) {
+        for (DragonClass c : DragonClass.all()) {
             BattlefieldType home = BattlefieldType.homeOf(c);
             assertTrue(home.multiplier(c, Stat.ATK) > 1.0, c + " should be buffed at home");
         }

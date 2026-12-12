@@ -51,7 +51,7 @@ public class FieldSelectScreen extends ScreenPane {
         cardGrid.setVgap(12);
         cardGrid.setAlignment(Pos.TOP_CENTER);
         int i = 0;
-        for (BattlefieldType type : BattlefieldType.values()) {
+        for (BattlefieldType type : BattlefieldType.all()) {
             FieldCard card = new FieldCard(type);
             cards.add(card);
             cardGrid.add(card, i % 4, i / 4);
@@ -88,7 +88,7 @@ public class FieldSelectScreen extends ScreenPane {
     }
 
     private void toggle(BattlefieldType type) {
-        context.getSound().play(SoundPlayer.Sound.CLICK);
+        context.getSound().play(SoundPlayer.CLICK);
         if (!picks.remove(type) && picks.size() < PICKS) {
             picks.add(type);
         }
@@ -116,7 +116,7 @@ public class FieldSelectScreen extends ScreenPane {
         String message = "You picked: " + picks.get(0).getDisplayName() + ", " + picks.get(1).getDisplayName()
                 + "\n" + bot.getName() + " picked: " + botPick.getDisplayName()
                 + "\n\nThe battlefield is: " + chosen.getDisplayName();
-        context.getSound().play(SoundPlayer.Sound.EGG_OPEN);
+        context.getSound().play(SoundPlayer.EGG_OPEN);
         Dialogs.info(window.getStage(), "Battlefield Draw", message);
         window.startBattle(setup, session, chosen);
     }

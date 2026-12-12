@@ -17,14 +17,35 @@ The GUI never computes rules. The player presses a button, `BattleSession.player
 ## 2. Only course content
 
 The code uses only what 2110215 teaches: classes and objects, inheritance, abstract classes, interfaces (constants
-and abstract methods only), enums, `ArrayList` and arrays, static nested and inner classes, lambdas for event
+and abstract methods only), `static final` constants, `ArrayList` and arrays, static nested and inner classes, lambdas for event
 handlers, `Comparable`, threads with `Platform.runLater`, `AnimationTimer`, JavaFX layouts and `Canvas` built in
 code with inline `setStyle`, images and sounds loaded with `ClassLoader.getSystemResource`, `Scanner` for files,
 and JUnit 5.
 
-So there are no records, sealed types, streams, `Optional`, method references, `switch` arrows, `var`,
-`HashMap` / `EnumMap` / `Set`, CSS files or `Timeline`. Where a value belongs to each enum constant, the code uses an
-array indexed by `ordinal()` (for example `Combatant.dots` and `SoundPlayer.effects`).
+So there are no enums, records, sealed types, streams, `Optional`, method references, `switch` arrows, `var`,
+`HashMap` / `Set`, CSS files or `Timeline`.
+
+**Fixed sets of values without `enum`.** A small fixed set such as the four tiers is written as a normal class:
+
+```java
+public final class Tier {
+    public static final Tier C = new Tier(0, "C", 45);
+    public static final Tier B = new Tier(1, "B", 30);
+    public static final Tier A = new Tier(2, "A", 18);
+    public static final Tier S = new Tier(3, "S", 7);
+
+    private Tier(int index, String label, int dropWeight) { ... }  // private: nobody can make a 5th tier
+    public static Tier[] all() { return new Tier[] {C, B, A, S}; }
+    public int getIndex() { return index; }
+}
+```
+
+Because the constructor is `private`, these are the only `Tier` objects that exist, so `==` works
+(`tier == Tier.S`). `getIndex()` gives each value a number 0, 1, 2 ..., which is used as an array index where something
+belongs to each value (for example `Combatant.dots` has one slot per `DotType`). The same pattern is used for
+`Stat`, `DragonClass`, `MoveKind`, `Difficulty`, `ItemType`, `Side`, `DotType` and `BattlefieldType`.
+Lists of states that carry no data (`EventType`, `BattleEngine.PHASE_...`, `SoundPlayer.CLICK` ...) are plain
+`public static final int` constants.
 
 ## 3. OOP against the grading rubric
 
@@ -63,6 +84,7 @@ array indexed by `ordinal()` (for example `Combatant.dots` and `SoundPlayer.effe
 - `protected` constructors in `Item`, `AbstractPassive` and `ScreenPane` can only be called by subclasses. `ScreenPane` also gives its children `protected` fields (`window`, `context`, `content`) and a `protected header(...)` helper.
 - Package-private: `BotSupport` and `TileScroll` are only used inside their own package.
 - `final` classes that cannot change after creation: `DragonSpecies`, `Move`, `OwnedDragon`.
+- `private` constructors in `Tier`, `Stat`, `DragonClass` ... so only the `public static final` objects exist.
 - Utility classes (`GameRules`, `TypeChart`, `Draw`, `Theme` ...) have a `private` constructor so nobody can create one.
 
 ## 4. Design patterns (good for the presentation)

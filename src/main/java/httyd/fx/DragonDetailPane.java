@@ -21,7 +21,7 @@ public class DragonDetailPane extends Canvas {
     private static final double W = 430;
     private static final double H = 560;
 
-    private final int[] maxBase = new int[Stat.values().length];
+    private final int[] maxBase = new int[Stat.all().length];
     private OwnedDragon dragon;
     private String hint = "Select a dragon to see its details";
 
@@ -31,8 +31,8 @@ public class DragonDetailPane extends Canvas {
     public DragonDetailPane(DragonRepository repository) {
         super(W, H);
         for (DragonSpecies species : repository.all()) {
-            for (Stat stat : Stat.values()) {
-                maxBase[stat.ordinal()] = Math.max(maxBase[stat.ordinal()], species.getBase(stat));
+            for (Stat stat : Stat.all()) {
+                maxBase[stat.getIndex()] = Math.max(maxBase[stat.getIndex()], species.getBase(stat));
             }
         }
         redraw();
@@ -84,12 +84,12 @@ public class DragonDetailPane extends Canvas {
 
         // stats
         double y = 176;
-        for (Stat stat : Stat.values()) {
+        for (Stat stat : Stat.all()) {
             g.setFill(Theme.INK);
             g.setFont(Theme.font(14, true));
             g.fillText(stat.getDisplayName(), 16, y + 14);
             int value = dragon.getStat(stat);
-            double ratio = value / (double) maxBase[stat.ordinal()];
+            double ratio = value / (double) maxBase[stat.getIndex()];
             Draw.bar(g, 130, y, 170, 18, ratio, barColor(stat));
             g.setFill(Theme.INK);
             String valueText = String.valueOf(value);
@@ -116,7 +116,7 @@ public class DragonDetailPane extends Canvas {
         y += 76;
 
         // moves
-        for (MoveKind kind : MoveKind.values()) {
+        for (MoveKind kind : MoveKind.all()) {
             Move move = species.getMove(kind);
             g.setFont(Theme.font(13, true));
             g.setFill(kind == MoveKind.ULTIMATE ? Theme.ACCENT
@@ -129,15 +129,14 @@ public class DragonDetailPane extends Canvas {
     }
 
     private static Color barColor(Stat stat) {
-        switch (stat) {
-            case HP:
-                return Theme.HP_GOOD;
-            case ATK:
-                return Theme.ACCENT;
-            case DEF:
-                return Theme.ACCENT_2;
-            default:
-                return Theme.GOLD;
+        if (stat == Stat.HP) {
+            return Theme.HP_GOOD;
+        } else if (stat == Stat.ATK) {
+            return Theme.ACCENT;
+        } else if (stat == Stat.DEF) {
+            return Theme.ACCENT_2;
+        } else {
+            return Theme.GOLD;
         }
     }
 }

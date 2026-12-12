@@ -51,7 +51,7 @@ class ImageFactoryTest {
         for (int crack = 0; crack <= 3; crack++) {
             SpriteFactory.drawEgg(canvas.getGraphicsContext2D(), 10, 10, 2, crack);
         }
-        for (BattlefieldType type : BattlefieldType.values()) {
+        for (BattlefieldType type : BattlefieldType.all()) {
             BackgroundFactory.draw(canvas.getGraphicsContext2D(), type, 0, 0, 300, 200);
         }
     }

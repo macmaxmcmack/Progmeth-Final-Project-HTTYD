@@ -53,9 +53,23 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
-<li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
+<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#PHASE_WAITING_ACTION" tabindex="0">PHASE_WAITING_ACTION</a></li>
+<li><a href="#PHASE_WAITING_REPLACEMENT" tabindex="0">PHASE_WAITING_REPLACEMENT</a></li>
+<li><a href="#PHASE_FINISHED" tabindex="0">PHASE_FINISHED</a></li>
+<li><a href="#OUTCOME_PLAYER_WIN" tabindex="0">OUTCOME_PLAYER_WIN</a></li>
+<li><a href="#OUTCOME_OPPONENT_WIN" tabindex="0">OUTCOME_OPPONENT_WIN</a></li>
+<li><a href="#OUTCOME_DRAW" tabindex="0">OUTCOME_DRAW</a></li>
+<li><a href="#END_KNOCKOUT" tabindex="0">END_KNOCKOUT</a></li>
+<li><a href="#END_FORFEIT" tabindex="0">END_FORFEIT</a></li>
+<li><a href="#END_TURN_LIMIT" tabindex="0">END_TURN_LIMIT</a></li>
+<li><a href="#NOT_FINISHED" tabindex="0">NOT_FINISHED</a></li>
+</ol>
+</li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(httyd.model.player.Player,httyd.model.player.Player,httyd.model.field.BattlefieldType,java.util.Random)" tabindex="0">BattleEngine(Player, Player, BattlefieldType, Random)</a></li>
@@ -103,29 +117,64 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 </section>
 <section class="summary">
 <ul class="summary-list">
-<!-- ======== NESTED CLASS SUMMARY ======== -->
+<!-- =========== FIELD SUMMARY =========== -->
 <li>
-<section class="nested-class-summary" id="nested-class-summary">
-<h2>Nested Class Summary</h2>
-<div class="caption"><span>Nested Classes</span></div>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Class</div>
+<div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="BattleEngine.EndReason.html" class="type-name-link" title="enum class in httyd.battle">BattleEngine.EndReason</a></code></div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#END_FORFEIT" class="member-name-link">END_FORFEIT</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Why the match ended.</div>
+<div class="block">End reason: one side gave up.</div>
 </div>
-<div class="col-first odd-row-color"><code>static enum&nbsp;</code></div>
-<div class="col-second odd-row-color"><code><a href="BattleEngine.Outcome.html" class="type-name-link" title="enum class in httyd.battle">BattleEngine.Outcome</a></code></div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#END_KNOCKOUT" class="member-name-link">END_KNOCKOUT</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">The result of a finished match.</div>
+<div class="block">End reason: one side has no dragons left.</div>
 </div>
-<div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="BattleEngine.Phase.html" class="type-name-link" title="enum class in httyd.battle">BattleEngine.Phase</a></code></div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#END_TURN_LIMIT" class="member-name-link">END_TURN_LIMIT</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The state of the match.</div>
+<div class="block">End reason: the action limit was reached.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#NOT_FINISHED" class="member-name-link">NOT_FINISHED</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Value of the outcome and end reason while the match is still running.</div>
+</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#OUTCOME_DRAW" class="member-name-link">OUTCOME_DRAW</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Outcome: nobody won.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#OUTCOME_OPPONENT_WIN" class="member-name-link">OUTCOME_OPPONENT_WIN</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Outcome: the opponent won.</div>
+</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#OUTCOME_PLAYER_WIN" class="member-name-link">OUTCOME_PLAYER_WIN</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Outcome: the player won.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#PHASE_FINISHED" class="member-name-link">PHASE_FINISHED</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Phase: the match is over.</div>
+</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#PHASE_WAITING_ACTION" class="member-name-link">PHASE_WAITING_ACTION</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Phase: waiting for the side whose turn it is to act.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#PHASE_WAITING_REPLACEMENT" class="member-name-link">PHASE_WAITING_REPLACEMENT</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Phase: a fainted dragon must be replaced before the match goes on.</div>
 </div>
 </div>
 </section>
@@ -140,7 +189,7 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(httyd.model.player.Player,httyd.model.player.Player,httyd.model.field.BattlefieldType,java.util.Random)" class="member-name-link">BattleEngine</a><wbr>(<a href="../model/player/Player.html" title="class in httyd.model.player">Player</a>&nbsp;player,
  <a href="../model/player/Player.html" title="class in httyd.model.player">Player</a>&nbsp;opponent,
- <a href="../model/field/BattlefieldType.html" title="enum class in httyd.model.field">BattlefieldType</a>&nbsp;fieldType,
+ <a href="../model/field/BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a>&nbsp;fieldType,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link">Random</a>&nbsp;random)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates a match.</div>
@@ -160,19 +209,19 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canPerform(httyd.battle.Side,httyd.battle.BattleAction)" class="member-name-link">canPerform</a><wbr>(<a href="Side.html" title="enum class in httyd.battle">Side</a>&nbsp;side,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canPerform(httyd.battle.Side,httyd.battle.BattleAction)" class="member-name-link">canPerform</a><wbr>(<a href="Side.html" title="class in httyd.battle">Side</a>&nbsp;side,
  <a href="BattleAction.html" title="class in httyd.battle">BattleAction</a>&nbsp;action)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Tells whether an action is legal right now.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="BattleEvent.html" title="class in httyd.battle">BattleEvent</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#chooseReplacement(httyd.battle.Side,int)" class="member-name-link">chooseReplacement</a><wbr>(<a href="Side.html" title="enum class in httyd.battle">Side</a>&nbsp;side,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#chooseReplacement(httyd.battle.Side,int)" class="member-name-link">chooseReplacement</a><wbr>(<a href="Side.html" title="class in httyd.battle">Side</a>&nbsp;side,
  int&nbsp;index)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sends a new dragon after the previous one fainted.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="BattleEvent.html" title="class in httyd.battle">BattleEvent</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#forfeit(httyd.battle.Side)" class="member-name-link">forfeit</a><wbr>(<a href="Side.html" title="enum class in httyd.battle">Side</a>&nbsp;side)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#forfeit(httyd.battle.Side)" class="member-name-link">forfeit</a><wbr>(<a href="Side.html" title="class in httyd.battle">Side</a>&nbsp;side)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">A side gives up.</div>
 </div>
@@ -180,31 +229,31 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getActionCount()" class="member-name-link">getActionCount</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Combatant.html" title="class in httyd.battle">Combatant</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getActive(httyd.battle.Side)" class="member-name-link">getActive</a><wbr>(<a href="Side.html" title="enum class in httyd.battle">Side</a>&nbsp;side)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getActive(httyd.battle.Side)" class="member-name-link">getActive</a><wbr>(<a href="Side.html" title="class in httyd.battle">Side</a>&nbsp;side)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/field/Battlefield.html" title="class in httyd.model.field">Battlefield</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBattlefield()" class="member-name-link">getBattlefield</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Side.html" title="enum class in httyd.battle">Side</a></code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Side.html" title="class in httyd.battle">Side</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCurrentSide()" class="member-name-link">getCurrentSide</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BattleEngine.EndReason.html" title="enum class in httyd.battle">BattleEngine.EndReason</a></code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEndReason()" class="member-name-link">getEndReason</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BattleEngine.Outcome.html" title="enum class in httyd.battle">BattleEngine.Outcome</a></code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOutcome()" class="member-name-link">getOutcome</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="Side.html" title="enum class in httyd.battle">Side</a>&gt;</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="Side.html" title="class in httyd.battle">Side</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPendingReplacements()" class="member-name-link">getPendingReplacements</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BattleEngine.Phase.html" title="enum class in httyd.battle">BattleEngine.Phase</a></code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPhase()" class="member-name-link">getPhase</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/player/Player.html" title="class in httyd.model.player">Player</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPlayer(httyd.battle.Side)" class="member-name-link">getPlayer</a><wbr>(<a href="Side.html" title="enum class in httyd.battle">Side</a>&nbsp;side)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPlayer(httyd.battle.Side)" class="member-name-link">getPlayer</a><wbr>(<a href="Side.html" title="class in httyd.battle">Side</a>&nbsp;side)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="Combatant.html" title="class in httyd.battle">Combatant</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTeam(httyd.battle.Side)" class="member-name-link">getTeam</a><wbr>(<a href="Side.html" title="enum class in httyd.battle">Side</a>&nbsp;side)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTeam(httyd.battle.Side)" class="member-name-link">getTeam</a><wbr>(<a href="Side.html" title="class in httyd.battle">Side</a>&nbsp;side)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="BattleEvent.html" title="class in httyd.battle">BattleEvent</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#perform(httyd.battle.BattleAction)" class="member-name-link">perform</a><wbr>(<a href="BattleAction.html" title="class in httyd.battle">BattleAction</a>&nbsp;action)</code></div>
@@ -212,7 +261,7 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 <div class="block">Performs the action of the side whose turn it is.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#remaining(httyd.battle.Side)" class="member-name-link">remaining</a><wbr>(<a href="Side.html" title="enum class in httyd.battle">Side</a>&nbsp;side)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#remaining(httyd.battle.Side)" class="member-name-link">remaining</a><wbr>(<a href="Side.html" title="class in httyd.battle">Side</a>&nbsp;side)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="BattleEvent.html" title="class in httyd.battle">BattleEvent</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#start()" class="member-name-link">start</a>()</code></div>
@@ -231,6 +280,184 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="PHASE_WAITING_ACTION">
+<h3>PHASE_WAITING_ACTION</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">PHASE_WAITING_ACTION</span></div>
+<div class="block">Phase: waiting for the side whose turn it is to act.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.battle.BattleEngine.PHASE_WAITING_ACTION">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="PHASE_WAITING_REPLACEMENT">
+<h3>PHASE_WAITING_REPLACEMENT</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">PHASE_WAITING_REPLACEMENT</span></div>
+<div class="block">Phase: a fainted dragon must be replaced before the match goes on.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.battle.BattleEngine.PHASE_WAITING_REPLACEMENT">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="PHASE_FINISHED">
+<h3>PHASE_FINISHED</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">PHASE_FINISHED</span></div>
+<div class="block">Phase: the match is over.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.battle.BattleEngine.PHASE_FINISHED">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="OUTCOME_PLAYER_WIN">
+<h3>OUTCOME_PLAYER_WIN</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">OUTCOME_PLAYER_WIN</span></div>
+<div class="block">Outcome: the player won.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.battle.BattleEngine.OUTCOME_PLAYER_WIN">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="OUTCOME_OPPONENT_WIN">
+<h3>OUTCOME_OPPONENT_WIN</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">OUTCOME_OPPONENT_WIN</span></div>
+<div class="block">Outcome: the opponent won.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.battle.BattleEngine.OUTCOME_OPPONENT_WIN">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="OUTCOME_DRAW">
+<h3>OUTCOME_DRAW</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">OUTCOME_DRAW</span></div>
+<div class="block">Outcome: nobody won.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.battle.BattleEngine.OUTCOME_DRAW">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="END_KNOCKOUT">
+<h3>END_KNOCKOUT</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">END_KNOCKOUT</span></div>
+<div class="block">End reason: one side has no dragons left.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.battle.BattleEngine.END_KNOCKOUT">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="END_FORFEIT">
+<h3>END_FORFEIT</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">END_FORFEIT</span></div>
+<div class="block">End reason: one side gave up.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.battle.BattleEngine.END_FORFEIT">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="END_TURN_LIMIT">
+<h3>END_TURN_LIMIT</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">END_TURN_LIMIT</span></div>
+<div class="block">End reason: the action limit was reached.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.battle.BattleEngine.END_TURN_LIMIT">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="NOT_FINISHED">
+<h3>NOT_FINISHED</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">NOT_FINISHED</span></div>
+<div class="block">Value of the outcome and end reason while the match is still running.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.battle.BattleEngine.NOT_FINISHED">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -242,7 +469,7 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">BattleEngine</span><wbr><span class="parameters">(<a href="../model/player/Player.html" title="class in httyd.model.player">Player</a>&nbsp;player,
  <a href="../model/player/Player.html" title="class in httyd.model.player">Player</a>&nbsp;opponent,
- <a href="../model/field/BattlefieldType.html" title="enum class in httyd.model.field">BattlefieldType</a>&nbsp;fieldType,
+ <a href="../model/field/BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a>&nbsp;fieldType,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link">Random</a>&nbsp;random)</span></div>
 <div class="block">Creates a match.</div>
 <dl class="notes">
@@ -267,7 +494,7 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 <section class="detail" id="getPhase()">
 <h3>getPhase</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BattleEngine.Phase.html" title="enum class in httyd.battle">BattleEngine.Phase</a></span>&nbsp;<span class="element-name">getPhase</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getPhase</span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the current phase</dd>
@@ -279,7 +506,7 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 <section class="detail" id="getCurrentSide()">
 <h3>getCurrentSide</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Side.html" title="enum class in httyd.battle">Side</a></span>&nbsp;<span class="element-name">getCurrentSide</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Side.html" title="class in httyd.battle">Side</a></span>&nbsp;<span class="element-name">getCurrentSide</span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the side whose turn it is (or whose turn comes after the replacements)</dd>
@@ -291,7 +518,7 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 <section class="detail" id="getOutcome()">
 <h3>getOutcome</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BattleEngine.Outcome.html" title="enum class in httyd.battle">BattleEngine.Outcome</a></span>&nbsp;<span class="element-name">getOutcome</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getOutcome</span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the outcome, or <code>null</code> while the match is running</dd>
@@ -303,7 +530,7 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 <section class="detail" id="getEndReason()">
 <h3>getEndReason</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BattleEngine.EndReason.html" title="enum class in httyd.battle">BattleEngine.EndReason</a></span>&nbsp;<span class="element-name">getEndReason</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getEndReason</span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the reason the match ended, or <code>null</code></dd>
@@ -339,7 +566,7 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 <section class="detail" id="getPlayer(httyd.battle.Side)">
 <h3>getPlayer</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/player/Player.html" title="class in httyd.model.player">Player</a></span>&nbsp;<span class="element-name">getPlayer</span><wbr><span class="parameters">(<a href="Side.html" title="enum class in httyd.battle">Side</a>&nbsp;side)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/player/Player.html" title="class in httyd.model.player">Player</a></span>&nbsp;<span class="element-name">getPlayer</span><wbr><span class="parameters">(<a href="Side.html" title="class in httyd.battle">Side</a>&nbsp;side)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>side</code> - the side</dd>
@@ -353,7 +580,7 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 <section class="detail" id="getTeam(httyd.battle.Side)">
 <h3>getTeam</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Combatant.html" title="class in httyd.battle">Combatant</a>&gt;</span>&nbsp;<span class="element-name">getTeam</span><wbr><span class="parameters">(<a href="Side.html" title="enum class in httyd.battle">Side</a>&nbsp;side)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Combatant.html" title="class in httyd.battle">Combatant</a>&gt;</span>&nbsp;<span class="element-name">getTeam</span><wbr><span class="parameters">(<a href="Side.html" title="class in httyd.battle">Side</a>&nbsp;side)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>side</code> - the side</dd>
@@ -367,7 +594,7 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 <section class="detail" id="getActive(httyd.battle.Side)">
 <h3>getActive</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Combatant.html" title="class in httyd.battle">Combatant</a></span>&nbsp;<span class="element-name">getActive</span><wbr><span class="parameters">(<a href="Side.html" title="enum class in httyd.battle">Side</a>&nbsp;side)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Combatant.html" title="class in httyd.battle">Combatant</a></span>&nbsp;<span class="element-name">getActive</span><wbr><span class="parameters">(<a href="Side.html" title="class in httyd.battle">Side</a>&nbsp;side)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>side</code> - the side</dd>
@@ -381,7 +608,7 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 <section class="detail" id="remaining(httyd.battle.Side)">
 <h3>remaining</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">remaining</span><wbr><span class="parameters">(<a href="Side.html" title="enum class in httyd.battle">Side</a>&nbsp;side)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">remaining</span><wbr><span class="parameters">(<a href="Side.html" title="class in httyd.battle">Side</a>&nbsp;side)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>side</code> - the side</dd>
@@ -395,7 +622,7 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 <section class="detail" id="getPendingReplacements()">
 <h3>getPendingReplacements</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Side.html" title="enum class in httyd.battle">Side</a>&gt;</span>&nbsp;<span class="element-name">getPendingReplacements</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Side.html" title="class in httyd.battle">Side</a>&gt;</span>&nbsp;<span class="element-name">getPendingReplacements</span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the sides that must still choose a replacement dragon</dd>
@@ -407,7 +634,7 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 <section class="detail" id="canPerform(httyd.battle.Side,httyd.battle.BattleAction)">
 <h3>canPerform</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canPerform</span><wbr><span class="parameters">(<a href="Side.html" title="enum class in httyd.battle">Side</a>&nbsp;side,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canPerform</span><wbr><span class="parameters">(<a href="Side.html" title="class in httyd.battle">Side</a>&nbsp;side,
  <a href="BattleAction.html" title="class in httyd.battle">BattleAction</a>&nbsp;action)</span></div>
 <div class="block">Tells whether an action is legal right now.</div>
 <dl class="notes">
@@ -454,7 +681,7 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 <section class="detail" id="chooseReplacement(httyd.battle.Side,int)">
 <h3>chooseReplacement</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="BattleEvent.html" title="class in httyd.battle">BattleEvent</a>&gt;</span>&nbsp;<span class="element-name">chooseReplacement</span><wbr><span class="parameters">(<a href="Side.html" title="enum class in httyd.battle">Side</a>&nbsp;side,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="BattleEvent.html" title="class in httyd.battle">BattleEvent</a>&gt;</span>&nbsp;<span class="element-name">chooseReplacement</span><wbr><span class="parameters">(<a href="Side.html" title="class in httyd.battle">Side</a>&nbsp;side,
  int&nbsp;index)</span></div>
 <div class="block">Sends a new dragon after the previous one fainted.</div>
 <dl class="notes">
@@ -474,7 +701,7 @@ happened. The GUI only draws those events, and the unit tests run whole battles 
 <section class="detail" id="forfeit(httyd.battle.Side)">
 <h3>forfeit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="BattleEvent.html" title="class in httyd.battle">BattleEvent</a>&gt;</span>&nbsp;<span class="element-name">forfeit</span><wbr><span class="parameters">(<a href="Side.html" title="enum class in httyd.battle">Side</a>&nbsp;side)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="BattleEvent.html" title="class in httyd.battle">BattleEvent</a>&gt;</span>&nbsp;<span class="element-name">forfeit</span><wbr><span class="parameters">(<a href="Side.html" title="class in httyd.battle">Side</a>&nbsp;side)</span></div>
 <div class="block">A side gives up.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

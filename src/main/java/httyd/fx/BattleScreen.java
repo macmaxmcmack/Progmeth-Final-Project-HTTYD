@@ -5,6 +5,7 @@ import httyd.battle.BattleEngine;
 import httyd.battle.BattleEvent;
 import httyd.battle.BattleSession;
 import httyd.battle.Combatant;
+import httyd.battle.EventType;
 import httyd.battle.Side;
 import httyd.battle.TypeChart;
 import httyd.model.GameRules;
@@ -31,7 +32,12 @@ import javafx.scene.text.TextAlignment;
  * returned by the {@link BattleSession} one after another.
  */
 public class BattleScreen extends ScreenPane {
-    private enum UiState { ANIMATING, CHOOSING, ITEMS, REPLACING, FINISHED }
+    // what the screen is waiting for
+    private static final int ANIMATING = 0;
+    private static final int CHOOSING = 1;
+    private static final int ITEMS = 2;
+    private static final int REPLACING = 3;
+    private static final int FINISHED = 4;
 
     private static final int BOT_THINK_MILLIS = 650;
     private static final double COMMAND_W = 400;
@@ -60,7 +66,7 @@ public class BattleScreen extends ScreenPane {
     private MatchSetup setup;
     private BattleSession session;
     private BattleEngine engine;
-    private UiState state = UiState.ANIMATING;
+    private int state = ANIMATING;
     private boolean eventActive;
     private double holdLeft;
     private double delayLeft;
@@ -158,7 +164,7 @@ public class BattleScreen extends ScreenPane {
     /** Shows a fixed help text while the mouse is over the button. */
     private void hint(RetroButton button, String text) {
         button.setOnMouseEntered(e -> {
-            if (state == UiState.CHOOSING) {
+            if (state == CHOOSING) {
                 messageBox.showPrompt(text);
             }
         });
@@ -168,7 +174,7 @@ public class BattleScreen extends ScreenPane {
     /** Shows the description of a move while the mouse is over its button. */
     private void moveHint(RetroButton button, MoveKind kind) {
         button.setOnMouseEntered(e -> {
-            if (state == UiState.CHOOSING) {
+            if (state == CHOOSING) {
                 messageBox.showPrompt(describe(kind));
             }
         });
@@ -177,7 +183,7 @@ public class BattleScreen extends ScreenPane {
 
     private void restorePromptOnExit(RetroButton button) {
         button.setOnMouseExited(e -> {
-            if (state == UiState.CHOOSING) {
+            if (state == CHOOSING) {
                 messageBox.showPrompt(prompt());
             }
         });
@@ -203,7 +209,7 @@ public class BattleScreen extends ScreenPane {
         rewarded = false;
         arena.reset(engine, field);
         messageBox.clear();
-        state = UiState.ANIMATING;
+        state = ANIMATING;
         showCard(waitPanel);
     }
 
@@ -224,7 +230,7 @@ public class BattleScreen extends ScreenPane {
     // ------------------------------------------------------------------ event playback
 
     private void enqueue(List<BattleEvent> events) {
-        state = UiState.ANIMATING;
+        state = ANIMATING;
         showCard(waitPanel);
         queue.addAll(events);
     }
@@ -237,11 +243,11 @@ public class BattleScreen extends ScreenPane {
         lastTick = now;
         dt = Math.min(dt, 100);
         arena.advance(dt);
-        if (state != UiState.ANIMATING) {
+        if (state != ANIMATING) {
             messageBox.advance(dt);
         }
 
-        if (state == UiState.ANIMATING) {
+        if (state == ANIMATING) {
             if (eventActive) {
                 if (fastForward) {
                     messageBox.revealAll();
@@ -273,7 +279,7 @@ public class BattleScreen extends ScreenPane {
     }
 
     private void skipCurrent() {
-        if (state == UiState.ANIMATING && eventActive) {
+        if (state == ANIMATING && eventActive) {
             if (!messageBox.isRevealed()) {
                 messageBox.revealAll();
             } else {
@@ -294,56 +300,56 @@ public class BattleScreen extends ScreenPane {
         Side side = e.getSide();
         int value = e.getValue();
         switch (e.getType()) {
-            case MESSAGE:
-                for (Side s : Side.values()) {
+            case EventType.MESSAGE:
+                for (Side s : Side.all()) {
                     Combatant c = engine.getActive(s);
                     if (c != null && e.getText().startsWith(c.getName() + " uses ")) {
                         arena.lunge(s);
-                        sound.play(SoundPlayer.Sound.CLICK);
+                        sound.play(SoundPlayer.CLICK);
                     }
                 }
                 break;
-            case DAMAGE:
-            case REFLECT:
+            case EventType.DAMAGE:
+            case EventType.REFLECT:
                 arena.changeHp(side, -value);
                 arena.floatText(side, "-" + value, Theme.rgb(0xFF5A4D), 30);
-                sound.play(SoundPlayer.Sound.HIT);
+                sound.play(SoundPlayer.HIT);
                 break;
-            case CRIT:
+            case EventType.CRIT:
                 arena.changeHp(side, -value);
                 arena.floatText(side, "-" + value + "!", Theme.rgb(0xFFD23C), 40);
-                sound.play(SoundPlayer.Sound.CRIT);
+                sound.play(SoundPlayer.CRIT);
                 break;
-            case DODGE:
+            case EventType.DODGE:
                 arena.dodge(side);
                 arena.floatText(side, "Dodged!", Theme.rgb(0x7FD6FF), 30);
-                sound.play(SoundPlayer.Sound.DODGE);
+                sound.play(SoundPlayer.DODGE);
                 break;
-            case HEAL:
+            case EventType.HEAL:
                 arena.changeHp(side, value);
                 arena.floatText(side, "+" + value, Theme.rgb(0x66E07A), 30);
-                sound.play(SoundPlayer.Sound.HEAL);
+                sound.play(SoundPlayer.HEAL);
                 break;
-            case STATUS:
-                sound.play(SoundPlayer.Sound.STATUS);
+            case EventType.STATUS:
+                sound.play(SoundPlayer.STATUS);
                 break;
-            case FAINT:
+            case EventType.FAINT:
                 arena.faint(side);
-                sound.play(SoundPlayer.Sound.FAINT);
+                sound.play(SoundPlayer.FAINT);
                 break;
-            case SWITCH_IN:
+            case EventType.SWITCH_IN:
                 arena.sendOut(side, engine.getTeam(side).get(value));
-                sound.play(SoundPlayer.Sound.EGG_OPEN);
+                sound.play(SoundPlayer.EGG_OPEN);
                 break;
-            case FIELD:
+            case EventType.FIELD:
                 arena.setField(engine.getBattlefield().getCurrentField());
-                sound.play(SoundPlayer.Sound.ULTIMATE);
+                sound.play(SoundPlayer.ULTIMATE);
                 break;
-            case ITEM:
-                sound.play(SoundPlayer.Sound.HEAL);
+            case EventType.ITEM:
+                sound.play(SoundPlayer.HEAL);
                 break;
-            case REST:
-                sound.play(SoundPlayer.Sound.CLICK);
+            case EventType.REST:
+                sound.play(SoundPlayer.CLICK);
                 break;
             default:
                 break;
@@ -353,21 +359,21 @@ public class BattleScreen extends ScreenPane {
     /** @return how long an event stays on screen, in milliseconds */
     private double holdFor(BattleEvent e) {
         switch (e.getType()) {
-            case MESSAGE:
+            case EventType.MESSAGE:
                 return 520;
-            case CRIT:
+            case EventType.CRIT:
                 return 800;
-            case STATUS:
-            case ITEM:
-            case REST:
+            case EventType.STATUS:
+            case EventType.ITEM:
+            case EventType.REST:
                 return 600;
-            case FAINT:
+            case EventType.FAINT:
                 return 1000;
-            case SWITCH_IN:
+            case EventType.SWITCH_IN:
                 return 750;
-            case FIELD:
+            case EventType.FIELD:
                 return 850;
-            case END:
+            case EventType.END:
                 return 900;
             default:
                 // DAMAGE, REFLECT, HEAL, DODGE
@@ -377,7 +383,7 @@ public class BattleScreen extends ScreenPane {
 
     private void onQueueDrained() {
         arena.syncWithEngine();
-        if (engine.getPhase() == BattleEngine.Phase.FINISHED) {
+        if (engine.getPhase() == BattleEngine.PHASE_FINISHED) {
             finishMatch();
         } else if (session.playerMustReplace()) {
             showReplacement();
@@ -397,7 +403,7 @@ public class BattleScreen extends ScreenPane {
 
     private void startPlayerTurn() {
         fastForward = false;
-        state = UiState.CHOOSING;
+        state = CHOOSING;
         refreshCommands();
         messageBox.showPrompt(prompt());
         showCard(mainPanel);
@@ -443,15 +449,15 @@ public class BattleScreen extends ScreenPane {
     }
 
     private void perform(BattleAction action) {
-        if (state != UiState.CHOOSING && state != UiState.ITEMS) {
+        if (state != CHOOSING && state != ITEMS) {
             return;
         }
-        context.getSound().play(SoundPlayer.Sound.CLICK);
+        context.getSound().play(SoundPlayer.CLICK);
         enqueue(session.playerAction(action));
     }
 
     private void showItems() {
-        state = UiState.ITEMS;
+        state = ITEMS;
         itemsPanel.getChildren().clear();
         List<Item> bag = engine.getPlayer(Side.PLAYER).getBag();
         for (int i = 0; i < bag.size(); i++) {
@@ -469,7 +475,7 @@ public class BattleScreen extends ScreenPane {
         RetroButton back = new RetroButton("Back", Theme.ACCENT_2);
         back.setFixedSize(COMMAND_W, 62);
         back.setOnAction(e -> {
-            state = UiState.CHOOSING;
+            state = CHOOSING;
             messageBox.showPrompt(prompt());
             showCard(mainPanel);
         });
@@ -486,7 +492,7 @@ public class BattleScreen extends ScreenPane {
     }
 
     private void showReplacement() {
-        state = UiState.REPLACING;
+        state = REPLACING;
         replacePanel.getChildren().clear();
         List<Combatant> team = engine.getTeam(Side.PLAYER);
         for (int i = 0; i < team.size(); i++) {
@@ -500,7 +506,7 @@ public class BattleScreen extends ScreenPane {
             b.setFont(Theme.font(16, true));
             b.setFixedSize(COMMAND_W, 62);
             b.setOnAction(e -> {
-                context.getSound().play(SoundPlayer.Sound.CLICK);
+                context.getSound().play(SoundPlayer.CLICK);
                 enqueue(session.playerReplacement(index));
             });
             replacePanel.getChildren().add(b);
@@ -512,8 +518,8 @@ public class BattleScreen extends ScreenPane {
     // ------------------------------------------------------------------ end of the match
 
     private void finishMatch() {
-        state = UiState.FINISHED;
-        BattleEngine.Outcome outcome = engine.getOutcome();
+        state = FINISHED;
+        int outcome = engine.getOutcome();
         int reward = 0;
         if (!rewarded) {
             rewarded = true;
@@ -522,18 +528,18 @@ public class BattleScreen extends ScreenPane {
         }
         String title;
         Color color;
-        if (outcome == BattleEngine.Outcome.PLAYER_WIN) {
+        if (outcome == BattleEngine.OUTCOME_PLAYER_WIN) {
             title = "Victory!";
             color = Theme.GOLD;
-            context.getSound().play(SoundPlayer.Sound.WIN);
-        } else if (outcome == BattleEngine.Outcome.OPPONENT_WIN) {
+            context.getSound().play(SoundPlayer.WIN);
+        } else if (outcome == BattleEngine.OUTCOME_OPPONENT_WIN) {
             title = "Defeat";
             color = Theme.rgb(0xFF6B5E);
-            context.getSound().play(SoundPlayer.Sound.LOSE);
+            context.getSound().play(SoundPlayer.LOSE);
         } else {
             title = "Draw";
             color = Theme.PAPER;
-            context.getSound().play(SoundPlayer.Sound.LOSE);
+            context.getSound().play(SoundPlayer.LOSE);
         }
         arena.setBanner(title, color);
         messageBox.push(title + "  " + reasonText(outcome) + "\nYou earned " + reward + " coins (balance: "
@@ -541,21 +547,21 @@ public class BattleScreen extends ScreenPane {
         showCard(resultPanel);
     }
 
-    private String reasonText(BattleEngine.Outcome outcome) {
-        BattleEngine.EndReason reason = engine.getEndReason();
-        if (reason == null) {
+    private String reasonText(int outcome) {
+        int reason = engine.getEndReason();
+        if (reason == BattleEngine.NOT_FINISHED) {
             return "";
         }
-        if (reason == BattleEngine.EndReason.FORFEIT) {
+        if (reason == BattleEngine.END_FORFEIT) {
             return "You forfeited";
         }
-        if (reason == BattleEngine.EndReason.TURN_LIMIT) {
+        if (reason == BattleEngine.END_TURN_LIMIT) {
             return "Reached " + GameRules.MAX_ACTIONS + " actions; decided by remaining HP";
         }
-        if (outcome == BattleEngine.Outcome.DRAW) {
+        if (outcome == BattleEngine.OUTCOME_DRAW) {
             return "The last dragons fainted at the same time";
         }
-        if (outcome == BattleEngine.Outcome.PLAYER_WIN) {
+        if (outcome == BattleEngine.OUTCOME_PLAYER_WIN) {
             return "You defeated all of the bot's dragons";
         }
         return "All of your dragons fainted";

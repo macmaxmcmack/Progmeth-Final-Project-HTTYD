@@ -53,9 +53,25 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
-<li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
+<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#CLICK" tabindex="0">CLICK</a></li>
+<li><a href="#HIT" tabindex="0">HIT</a></li>
+<li><a href="#CRIT" tabindex="0">CRIT</a></li>
+<li><a href="#DODGE" tabindex="0">DODGE</a></li>
+<li><a href="#HEAL" tabindex="0">HEAL</a></li>
+<li><a href="#FAINT" tabindex="0">FAINT</a></li>
+<li><a href="#WIN" tabindex="0">WIN</a></li>
+<li><a href="#LOSE" tabindex="0">LOSE</a></li>
+<li><a href="#EGG_CRACK" tabindex="0">EGG_CRACK</a></li>
+<li><a href="#EGG_OPEN" tabindex="0">EGG_OPEN</a></li>
+<li><a href="#ULTIMATE" tabindex="0">ULTIMATE</a></li>
+<li><a href="#STATUS" tabindex="0">STATUS</a></li>
+</ol>
+</li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E()" tabindex="0">SoundPlayer()</a></li>
@@ -65,7 +81,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#isMuted()" tabindex="0">isMuted()</a></li>
 <li><a href="#setMuted(boolean)" tabindex="0">setMuted(boolean)</a></li>
-<li><a href="#play(httyd.fx.SoundPlayer.Sound)" tabindex="0">play(SoundPlayer.Sound)</a></li>
+<li><a href="#play(int)" tabindex="0">play(int)</a></li>
 <li><a href="#startMusic()" tabindex="0">startMusic()</a></li>
 <li><a href="#stopMusic()" tabindex="0">stopMusic()</a></li>
 </ol>
@@ -92,19 +108,74 @@ the game simply stays silent.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
-<!-- ======== NESTED CLASS SUMMARY ======== -->
+<!-- =========== FIELD SUMMARY =========== -->
 <li>
-<section class="nested-class-summary" id="nested-class-summary">
-<h2>Nested Class Summary</h2>
-<div class="caption"><span>Nested Classes</span></div>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Class</div>
+<div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="SoundPlayer.Sound.html" class="type-name-link" title="enum class in httyd.fx">SoundPlayer.Sound</a></code></div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#CLICK" class="member-name-link">CLICK</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The sound effects.</div>
+<div class="block">Button click.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#CRIT" class="member-name-link">CRIT</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">A critical hit.</div>
+</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#DODGE" class="member-name-link">DODGE</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">An attack is dodged.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#EGG_CRACK" class="member-name-link">EGG_CRACK</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">An egg cracks.</div>
+</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#EGG_OPEN" class="member-name-link">EGG_OPEN</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">An egg opens.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#FAINT" class="member-name-link">FAINT</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">A dragon faints.</div>
+</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#HEAL" class="member-name-link">HEAL</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">HP is healed.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#HIT" class="member-name-link">HIT</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">An attack hits.</div>
+</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#LOSE" class="member-name-link">LOSE</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The player loses.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#STATUS" class="member-name-link">STATUS</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">A status effect.</div>
+</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#ULTIMATE" class="member-name-link">ULTIMATE</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">An ultimate move.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#WIN" class="member-name-link">WIN</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The player wins.</div>
 </div>
 </div>
 </section>
@@ -139,7 +210,7 @@ the game simply stays silent.</div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isMuted()" class="member-name-link">isMuted</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#play(httyd.fx.SoundPlayer.Sound)" class="member-name-link">play</a><wbr>(<a href="SoundPlayer.Sound.html" title="enum class in httyd.fx">SoundPlayer.Sound</a>&nbsp;sound)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#play(int)" class="member-name-link">play</a><wbr>(int&nbsp;sound)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Plays a sound effect once.</div>
 </div>
@@ -170,6 +241,218 @@ the game simply stays silent.</div>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="CLICK">
+<h3>CLICK</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">CLICK</span></div>
+<div class="block">Button click.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.fx.SoundPlayer.CLICK">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="HIT">
+<h3>HIT</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">HIT</span></div>
+<div class="block">An attack hits.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.fx.SoundPlayer.HIT">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="CRIT">
+<h3>CRIT</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">CRIT</span></div>
+<div class="block">A critical hit.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.fx.SoundPlayer.CRIT">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="DODGE">
+<h3>DODGE</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">DODGE</span></div>
+<div class="block">An attack is dodged.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.fx.SoundPlayer.DODGE">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="HEAL">
+<h3>HEAL</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">HEAL</span></div>
+<div class="block">HP is healed.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.fx.SoundPlayer.HEAL">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="FAINT">
+<h3>FAINT</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">FAINT</span></div>
+<div class="block">A dragon faints.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.fx.SoundPlayer.FAINT">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="WIN">
+<h3>WIN</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">WIN</span></div>
+<div class="block">The player wins.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.fx.SoundPlayer.WIN">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="LOSE">
+<h3>LOSE</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">LOSE</span></div>
+<div class="block">The player loses.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.fx.SoundPlayer.LOSE">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="EGG_CRACK">
+<h3>EGG_CRACK</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">EGG_CRACK</span></div>
+<div class="block">An egg cracks.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.fx.SoundPlayer.EGG_CRACK">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="EGG_OPEN">
+<h3>EGG_OPEN</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">EGG_OPEN</span></div>
+<div class="block">An egg opens.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.fx.SoundPlayer.EGG_OPEN">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="ULTIMATE">
+<h3>ULTIMATE</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">ULTIMATE</span></div>
+<div class="block">An ultimate move.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.fx.SoundPlayer.ULTIMATE">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="STATUS">
+<h3>STATUS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">STATUS</span></div>
+<div class="block">A status effect.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#httyd.fx.SoundPlayer.STATUS">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -218,14 +501,14 @@ the game simply stays silent.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="play(httyd.fx.SoundPlayer.Sound)">
+<section class="detail" id="play(int)">
 <h3>play</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">play</span><wbr><span class="parameters">(<a href="SoundPlayer.Sound.html" title="enum class in httyd.fx">SoundPlayer.Sound</a>&nbsp;sound)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">play</span><wbr><span class="parameters">(int&nbsp;sound)</span></div>
 <div class="block">Plays a sound effect once.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>sound</code> - the effect</dd>
+<dd><code>sound</code> - one of the sound numbers, for example <a href="#CLICK"><code>CLICK</code></a></dd>
 </dl>
 </div>
 </section>

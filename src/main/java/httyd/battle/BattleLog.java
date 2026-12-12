@@ -43,7 +43,7 @@ public class BattleLog {
     }
 
     /** Adds an arbitrary event. */
-    public void add(EventType type, Side side, String text, int value) {
+    public void add(int type, Side side, String text, int value) {
         events.add(new BattleEvent(type, side, text, value));
     }
 

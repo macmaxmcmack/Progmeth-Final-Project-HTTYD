@@ -61,10 +61,10 @@ public final class EffectFactory {
                 return new StatDebuffEffect(Stat.SPD, num(p, 1, 15),
                         (int) num(p, 2, GameRules.DEFAULT_DEBUFF_TURNS));
             case "SELF_FLAT":
-                return new SelfBuffEffect(Stat.valueOf(p[1].toUpperCase()),
+                return new SelfBuffEffect(Stat.parse(p[1]),
                         (int) num(p, 2, 0), 0, (int) num(p, 3, -1));
             case "SELF_PCT":
-                return new SelfBuffEffect(Stat.valueOf(p[1].toUpperCase()),
+                return new SelfBuffEffect(Stat.parse(p[1]),
                         0, num(p, 2, 0), (int) num(p, 3, 2));
             case "HEAL":
                 return new HealSelfEffect(num(p, 1, 10));

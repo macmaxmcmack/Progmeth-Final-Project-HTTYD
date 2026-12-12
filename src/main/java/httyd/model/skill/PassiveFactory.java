@@ -40,7 +40,7 @@ public final class PassiveFactory {
         } else if (code.equals("CRIT_RESIST")) {
             return new Passives.CritResist(n, d, num(p, 1));
         } else if (code.equals("AURA")) {
-            return new Passives.Aura(n, d, Stat.valueOf(p[1].toUpperCase()), num(p, 2));
+            return new Passives.Aura(n, d, Stat.parse(p[1]), num(p, 2));
         } else if (code.equals("SPARKS")) {
             return new Passives.SparksJet(n, d, (int) num(p, 1), (int) num(p, 2));
         } else if (code.equals("DEF_STACK")) {
@@ -58,11 +58,11 @@ public final class PassiveFactory {
         } else if (code.equals("TYPELESS_CRIT")) {
             return new Passives.TypelessCrit(n, d, num(p, 1));
         } else if (code.equals("IMMUNE")) {
-            return new Passives.DebuffImmunity(n, d, Stat.valueOf(p[1].toUpperCase()));
+            return new Passives.DebuffImmunity(n, d, Stat.parse(p[1]));
         } else if (code.equals("POISON_SIG")) {
             return new Passives.PoisonSignature(n, d, num(p, 1), (int) num(p, 2));
         } else if (code.equals("FLAT")) {
-            return new Passives.FlatBonus(n, d, Stat.valueOf(p[1].toUpperCase()), (int) num(p, 2));
+            return new Passives.FlatBonus(n, d, Stat.parse(p[1]), (int) num(p, 2));
         } else if (code.equals("DMG_UP")) {
             return new Passives.DamageUp(n, d, num(p, 1));
         } else if (code.equals("SURVIVE")) {

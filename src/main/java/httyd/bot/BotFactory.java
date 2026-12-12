@@ -41,7 +41,7 @@ public final class BotFactory {
             team.add(new OwnedDragon(id++, species));
         }
         List<ItemType> types = new ArrayList<>();
-        for (ItemType type : ItemType.values()) {
+        for (ItemType type : ItemType.all()) {
             types.add(type);
         }
         List<Item> bag = new ArrayList<>();
@@ -70,7 +70,7 @@ public final class BotFactory {
         if (random.nextInt(100) < 60) {
             return BattlefieldType.homeOf(bot.getTeam().get(0).getSpecies().getDragonClass());
         }
-        BattlefieldType[] all = BattlefieldType.values();
+        BattlefieldType[] all = BattlefieldType.all();
         return all[random.nextInt(all.length)];
     }
 

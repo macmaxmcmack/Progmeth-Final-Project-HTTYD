@@ -28,21 +28,20 @@ public final class TypeChart {
      * @return true if the attacker has the type advantage
      */
     public static boolean beats(DragonClass attacker, DragonClass defender) {
-        switch (attacker) {
-            case STRIKE:
-                return defender == DragonClass.BOULDER || defender == DragonClass.TIDAL;
-            case BOULDER:
-                return defender == DragonClass.SHARP || defender == DragonClass.MYSTERY;
-            case SHARP:
-                return defender == DragonClass.STOKER || defender == DragonClass.STRIKE;
-            case STOKER:
-                return defender == DragonClass.TRACKER || defender == DragonClass.MYSTERY;
-            case TRACKER:
-                return defender == DragonClass.BOULDER || defender == DragonClass.STRIKE;
-            case TIDAL:
-                return defender == DragonClass.STOKER || defender == DragonClass.TRACKER;
-            default: // MYSTERY
-                return defender == DragonClass.SHARP || defender == DragonClass.TIDAL;
+        if (attacker == DragonClass.STRIKE) {
+            return defender == DragonClass.BOULDER || defender == DragonClass.TIDAL;
+        } else if (attacker == DragonClass.BOULDER) {
+            return defender == DragonClass.SHARP || defender == DragonClass.MYSTERY;
+        } else if (attacker == DragonClass.SHARP) {
+            return defender == DragonClass.STOKER || defender == DragonClass.STRIKE;
+        } else if (attacker == DragonClass.STOKER) {
+            return defender == DragonClass.TRACKER || defender == DragonClass.MYSTERY;
+        } else if (attacker == DragonClass.TRACKER) {
+            return defender == DragonClass.BOULDER || defender == DragonClass.STRIKE;
+        } else if (attacker == DragonClass.TIDAL) {
+            return defender == DragonClass.STOKER || defender == DragonClass.TRACKER;
+        } else {
+            return defender == DragonClass.SHARP || defender == DragonClass.TIDAL;
         }
     }
 

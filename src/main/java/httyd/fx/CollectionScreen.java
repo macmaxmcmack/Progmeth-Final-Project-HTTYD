@@ -68,7 +68,7 @@ public class CollectionScreen extends ScreenPane {
     }
 
     private void onTileClicked(OwnedDragon dragon) {
-        context.getSound().play(SoundPlayer.Sound.CLICK);
+        context.getSound().play(SoundPlayer.CLICK);
         selected = dragon;
         refreshState();
     }

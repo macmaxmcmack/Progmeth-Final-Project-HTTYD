@@ -82,7 +82,7 @@ public class DragonRepository {
                 true, EffectFactory.parseList(c[14]));
         Move ultimate = new Move(c[15], c[16], MoveKind.ULTIMATE, Double.parseDouble(c[17]),
                 c[19].equals("1"), EffectFactory.parseList(c[18]));
-        return new DragonSpecies(c[0], c[2], DragonClass.parse(c[1]), Tier.valueOf(c[3]),
+        return new DragonSpecies(c[0], c[2], DragonClass.parse(c[1]), Tier.parse(c[3]),
                 Integer.parseInt(c[4]), Integer.parseInt(c[5]), Integer.parseInt(c[6]),
                 Integer.parseInt(c[7]), Double.parseDouble(c[8]), Integer.parseInt(c[9]),
                 typeless, signature, ultimate, c[20], c[21], c[22]);

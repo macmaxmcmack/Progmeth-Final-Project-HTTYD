@@ -179,12 +179,12 @@ public class Profile {
      * @param outcome the outcome from the player's point of view
      * @return the coins earned
      */
-    public int recordResult(BattleEngine.Outcome outcome) {
+    public int recordResult(int outcome) {
         int reward;
-        if (outcome == BattleEngine.Outcome.PLAYER_WIN) {
+        if (outcome == BattleEngine.OUTCOME_PLAYER_WIN) {
             wins++;
             reward = WIN_REWARD;
-        } else if (outcome == BattleEngine.Outcome.OPPONENT_WIN) {
+        } else if (outcome == BattleEngine.OUTCOME_OPPONENT_WIN) {
             losses++;
             reward = LOSS_REWARD;
         } else {

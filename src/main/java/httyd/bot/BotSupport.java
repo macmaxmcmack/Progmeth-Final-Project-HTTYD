@@ -19,7 +19,7 @@ final class BotSupport {
     /** @return all legal attack and rest actions (no items) */
     static List<BattleAction> legalBasicActions(BattleEngine engine, Side me) {
         List<BattleAction> result = new ArrayList<>();
-        for (MoveKind kind : MoveKind.values()) {
+        for (MoveKind kind : MoveKind.all()) {
             BattleAction action = new BattleAction.Attack(kind);
             if (engine.canPerform(me, action)) {
                 result.add(action);

@@ -12,21 +12,46 @@ public class SoundPlayer {
     private static final double EFFECT_VOLUME = 0.9;
     private static final double MUSIC_VOLUME = 0.35;
 
-    /** The sound effects. Each one is played from {@code sounds/<name in lower case>.wav}. */
-    public enum Sound {
-        CLICK, HIT, CRIT, DODGE, HEAL, FAINT, WIN, LOSE, EGG_CRACK, EGG_OPEN, ULTIMATE, STATUS
-    }
+    // the sound effects; each number is a position in FILES
+    /** Button click. */
+    public static final int CLICK = 0;
+    /** An attack hits. */
+    public static final int HIT = 1;
+    /** A critical hit. */
+    public static final int CRIT = 2;
+    /** An attack is dodged. */
+    public static final int DODGE = 3;
+    /** HP is healed. */
+    public static final int HEAL = 4;
+    /** A dragon faints. */
+    public static final int FAINT = 5;
+    /** The player wins. */
+    public static final int WIN = 6;
+    /** The player loses. */
+    public static final int LOSE = 7;
+    /** An egg cracks. */
+    public static final int EGG_CRACK = 8;
+    /** An egg opens. */
+    public static final int EGG_OPEN = 9;
+    /** An ultimate move. */
+    public static final int ULTIMATE = 10;
+    /** A status effect. */
+    public static final int STATUS = 11;
 
-    /** One clip per {@link Sound} (index = ordinal()); null if that file could not be loaded. */
-    private final AudioClip[] effects = new AudioClip[Sound.values().length];
+    /** File names in {@code sounds/}, in the same order as the numbers above. */
+    private static final String[] FILES = {"click", "hit", "crit", "dodge", "heal", "faint", "win", "lose",
+        "egg_crack", "egg_open", "ultimate", "status"};
+
+    /** One clip per sound number; null if that file could not be loaded. */
+    private final AudioClip[] effects = new AudioClip[FILES.length];
     private AudioClip music;
     private boolean musicPlaying;
     private boolean muted;
 
     /** Creates the player and loads all sounds. */
     public SoundPlayer() {
-        for (Sound s : Sound.values()) {
-            effects[s.ordinal()] = load(s.name().toLowerCase());
+        for (int i = 0; i < FILES.length; i++) {
+            effects[i] = load(FILES[i]);
         }
         music = load("music");
         if (music != null) {
@@ -68,10 +93,10 @@ public class SoundPlayer {
     /**
      * Plays a sound effect once.
      *
-     * @param sound the effect
+     * @param sound one of the sound numbers, for example {@link #CLICK}
      */
-    public void play(Sound sound) {
-        AudioClip clip = effects[sound.ordinal()];
+    public void play(int sound) {
+        AudioClip clip = effects[sound];
         if (!muted && clip != null) {
             clip.play(EFFECT_VOLUME);
         }

@@ -86,15 +86,14 @@ public final class DragonSpecies {
      * @return the base value
      */
     public int getBase(Stat stat) {
-        switch (stat) {
-            case HP:
-                return baseHp;
-            case ATK:
-                return baseAtk;
-            case DEF:
-                return baseDef;
-            default: // SPD
-                return baseSpd;
+        if (stat == Stat.HP) {
+            return baseHp;
+        } else if (stat == Stat.ATK) {
+            return baseAtk;
+        } else if (stat == Stat.DEF) {
+            return baseDef;
+        } else {
+            return baseSpd;
         }
     }
 
@@ -115,13 +114,12 @@ public final class DragonSpecies {
      * @return the move
      */
     public Move getMove(MoveKind kind) {
-        switch (kind) {
-            case TYPELESS:
-                return typeless;
-            case SIGNATURE:
-                return signature;
-            default: // ULTIMATE
-                return ultimate;
+        if (kind == MoveKind.TYPELESS) {
+            return typeless;
+        } else if (kind == MoveKind.SIGNATURE) {
+            return signature;
+        } else {
+            return ultimate;
         }
     }
 

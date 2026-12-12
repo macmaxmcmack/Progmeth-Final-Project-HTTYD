@@ -19,7 +19,11 @@ import javafx.scene.paint.Color;
  * The egg screen: the player pays coins, the egg shakes and cracks, and a random dragon hatches.
  */
 public class EggScreen extends ScreenPane {
-    private enum Phase { IDLE, SHAKING, FLASH, REVEALED }
+    // what the egg animation is doing now
+    private static final int IDLE = 0;
+    private static final int SHAKING = 1;
+    private static final int FLASH = 2;
+    private static final int REVEALED = 3;
 
     private static final int SHAKE_MILLIS = 2000;
     private static final int FLASH_MILLIS = 350;
@@ -31,7 +35,7 @@ public class EggScreen extends ScreenPane {
     private final RetroButton openButton = new RetroButton("");
     private final RetroButton multiButton = new RetroButton("");
     private final AnimationTimer timer;
-    private Phase phase = Phase.IDLE;
+    private int phase = IDLE;
     private long phaseStart;
     private int lastCrack;
     private List<OwnedDragon> hatched = new ArrayList<>();
@@ -74,7 +78,7 @@ public class EggScreen extends ScreenPane {
 
     @Override
     public void onShow() {
-        phase = Phase.IDLE;
+        phase = IDLE;
         phaseStart = System.currentTimeMillis();
         hatched = new ArrayList<>();
         detail.setHint("The hatched dragon will appear here");
@@ -89,7 +93,7 @@ public class EggScreen extends ScreenPane {
     }
 
     private void refreshButton() {
-        boolean idle = phase == Phase.IDLE || phase == Phase.REVEALED;
+        boolean idle = phase == IDLE || phase == REVEALED;
         openButton.setDisable(!idle || !context.getProfile().canAffordEgg());
         multiButton.setDisable(!idle || !context.getProfile().canAffordEggs(GameRules.MULTI_EGG_COUNT));
         openButton.setText("Open Egg  (" + GameRules.EGG_PRICE + ")");
@@ -114,10 +118,10 @@ public class EggScreen extends ScreenPane {
         }
         selectedIndex = bestIndex();
         context.save();
-        context.getSound().play(SoundPlayer.Sound.CLICK);
+        context.getSound().play(SoundPlayer.CLICK);
         detail.setDragon(null);
         detail.setHint("Hatching...");
-        phase = Phase.SHAKING;
+        phase = SHAKING;
         phaseStart = System.currentTimeMillis();
         lastCrack = 0;
         refreshButton();
@@ -127,7 +131,7 @@ public class EggScreen extends ScreenPane {
     private int bestIndex() {
         int best = 0;
         for (int i = 1; i < hatched.size(); i++) {
-            if (hatched.get(i).getSpecies().getTier().ordinal() > hatched.get(best).getSpecies().getTier().ordinal()) {
+            if (hatched.get(i).getSpecies().getTier().getIndex() > hatched.get(best).getSpecies().getTier().getIndex()) {
                 best = i;
             }
         }
@@ -149,7 +153,7 @@ public class EggScreen extends ScreenPane {
     }
 
     private void pickHatched(double x, double y) {
-        if (phase != Phase.REVEALED || hatched.size() < 2) {
+        if (phase != REVEALED || hatched.size() < 2) {
             return;
         }
         for (int i = 0; i < hatched.size(); i++) {
@@ -157,7 +161,7 @@ public class EggScreen extends ScreenPane {
             double cy = cellY(i);
             if (x >= cx && x < cx + CELL_W - 8 && y >= cy && y < cy + CELL_H) {
                 selectedIndex = i;
-                context.getSound().play(SoundPlayer.Sound.CLICK);
+                context.getSound().play(SoundPlayer.CLICK);
                 detail.setDragon(hatched.get(i));
                 return;
             }
@@ -166,7 +170,7 @@ public class EggScreen extends ScreenPane {
 
     private void tick() {
         long elapsed = System.currentTimeMillis() - phaseStart;
-        if (phase == Phase.SHAKING) {
+        if (phase == SHAKING) {
             // the egg cracks a little more every half second
             int crack = 3;
             if (elapsed < 600) {
@@ -178,15 +182,15 @@ public class EggScreen extends ScreenPane {
             }
             if (crack != lastCrack) {
                 lastCrack = crack;
-                context.getSound().play(SoundPlayer.Sound.EGG_CRACK);
+                context.getSound().play(SoundPlayer.EGG_CRACK);
             }
             if (elapsed >= SHAKE_MILLIS) {
-                phase = Phase.FLASH;
+                phase = FLASH;
                 phaseStart = System.currentTimeMillis();
-                context.getSound().play(SoundPlayer.Sound.EGG_OPEN);
+                context.getSound().play(SoundPlayer.EGG_OPEN);
             }
-        } else if (phase == Phase.FLASH && elapsed >= FLASH_MILLIS) {
-            phase = Phase.REVEALED;
+        } else if (phase == FLASH && elapsed >= FLASH_MILLIS) {
+            phase = REVEALED;
             phaseStart = System.currentTimeMillis();
             detail.setDragon(hatched.get(selectedIndex));
             refreshButton();
@@ -239,14 +243,14 @@ public class EggScreen extends ScreenPane {
         g.setFill(Color.rgb(0, 0, 0, 80 / 255.0));
         g.fillOval(cx - 110, cy + 150, 220, 40);
 
-        if (phase == Phase.IDLE || phase == Phase.SHAKING) {
-            int crack = phase == Phase.SHAKING ? lastCrack : 0;
-            double amplitude = phase == Phase.SHAKING ? 4 + 14.0 * Math.min(1, elapsed / (double) SHAKE_MILLIS) : 0;
-            double dx = Math.round(Math.sin(now / (phase == Phase.SHAKING ? 28.0 : 400.0)) * amplitude);
-            double dy = phase == Phase.IDLE ? Math.round(Math.sin(now / 300.0) * 6) : 0;
+        if (phase == IDLE || phase == SHAKING) {
+            int crack = phase == SHAKING ? lastCrack : 0;
+            double amplitude = phase == SHAKING ? 4 + 14.0 * Math.min(1, elapsed / (double) SHAKE_MILLIS) : 0;
+            double dx = Math.round(Math.sin(now / (phase == SHAKING ? 28.0 : 400.0)) * amplitude);
+            double dy = phase == IDLE ? Math.round(Math.sin(now / 300.0) * 6) : 0;
             // the egg is 22 x 28 units, drawn 10 times bigger
             SpriteFactory.drawEgg(g, Math.round(cx - 110 + dx), Math.round(cy - 140 + dy), 10, crack);
-        } else if (phase == Phase.FLASH) {
+        } else if (phase == FLASH) {
             double alpha = Math.max(0, 1 - elapsed / (double) FLASH_MILLIS);
             g.setFill(Color.rgb(255, 255, 255, alpha));
             g.fillRect(4, 4, w - 8, h - 8);

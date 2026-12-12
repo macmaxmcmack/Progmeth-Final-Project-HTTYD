@@ -48,7 +48,7 @@ class BattleSessionTest {
     void botPlaysWhenItIsItsTurnAndNotBefore() {
         session.start();
         int guard = 0;
-        while (guard++ < 200 && session.getEngine().getPhase() != BattleEngine.Phase.FINISHED) {
+        while (guard++ < 200 && session.getEngine().getPhase() != BattleEngine.PHASE_FINISHED) {
             if (session.botHasDecision()) {
                 assertFalse(session.advanceBot().isEmpty());
             } else if (session.playerMustReplace()) {
@@ -60,7 +60,7 @@ class BattleSessionTest {
                 session.playerAction(new BattleAction.Attack(MoveKind.TYPELESS));
             }
         }
-        assertEquals(BattleEngine.Phase.FINISHED, session.getEngine().getPhase());
+        assertEquals(BattleEngine.PHASE_FINISHED, session.getEngine().getPhase());
     }
 
     private int firstHealthyPlayerDragon() {

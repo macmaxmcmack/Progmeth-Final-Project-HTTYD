@@ -15,5 +15,7 @@ Likely questions
   the abstract class gives empty bodies so each effect overrides only the hooks it needs.
 - How does the bot choose its move? `BotPlayer` holds a `BotStrategy`; Easy, Normal and Hard are three classes that implement it.
 - How do you test random things? The engine takes a `Random`; tests pass a seeded one or `StubRandom` so the result is always the same.
-- Why arrays indexed by `ordinal()`? Each enum constant has a number 0, 1, 2 ..., so it can be the index of an array.
+- How do `Tier.S`, `Stat.ATK` etc. work? Each is a `public static final` object made once inside its class. The constructor
+  is `private`, so no other objects exist, and we can compare with `==`.
+- Why arrays indexed by `getIndex()`? Each of those objects has a number 0, 1, 2 ..., so it can be the index of an array.
 - How does the battle animation work? `BattleScreen` uses an `AnimationTimer` that plays one `BattleEvent` at a time.

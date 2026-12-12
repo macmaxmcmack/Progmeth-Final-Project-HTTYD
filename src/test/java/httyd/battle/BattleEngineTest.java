@@ -25,7 +25,7 @@ class BattleEngineTest {
     private static final BattleAction ULTIMATE = new BattleAction.Attack(MoveKind.ULTIMATE);
 
     /** Counts the events of one type. */
-    private static int count(List<BattleEvent> events, EventType type) {
+    private static int count(List<BattleEvent> events, int type) {
         int n = 0;
         for (BattleEvent e : events) {
             if (e.getType() == type) {
@@ -62,7 +62,7 @@ class BattleEngineTest {
         BattleEngine engine = start(TestData.player("A", plain("a", DragonClass.STRIKE)),
                 TestData.player("B", plain("b", DragonClass.STOKER)), new StubRandom());
         assertEquals(Side.PLAYER, engine.getCurrentSide());
-        assertEquals(BattleEngine.Phase.WAITING_ACTION, engine.getPhase());
+        assertEquals(BattleEngine.PHASE_WAITING_ACTION, engine.getPhase());
     }
 
     @Test
@@ -177,12 +177,12 @@ class BattleEngineTest {
         DragonSpecies weak = TestData.species("w", DragonClass.STOKER, 1, 100, 100, 100, 0, 3, "NONE", "NONE", "NONE");
         BattleEngine engine = start(TestData.player("A", plain("a", DragonClass.STRIKE)), TestData.player("B", weak), new StubRandom());
         List<BattleEvent> events = engine.perform(TYPELESS);
-        assertEquals(BattleEngine.Phase.WAITING_REPLACEMENT, engine.getPhase());
+        assertEquals(BattleEngine.PHASE_WAITING_REPLACEMENT, engine.getPhase());
         assertTrue(engine.getPendingReplacements().contains(Side.OPPONENT));
         assertTrue(count(events, EventType.FAINT) > 0);
         assertThrows(IllegalStateException.class, () -> engine.perform(TYPELESS));
         engine.chooseReplacement(Side.OPPONENT, 1);
-        assertEquals(BattleEngine.Phase.WAITING_ACTION, engine.getPhase());
+        assertEquals(BattleEngine.PHASE_WAITING_ACTION, engine.getPhase());
         assertEquals(Side.OPPONENT, engine.getCurrentSide());
         assertEquals(2, engine.remaining(Side.OPPONENT));
     }
@@ -201,16 +201,16 @@ class BattleEngineTest {
         DragonSpecies weak = TestData.species("w", DragonClass.STOKER, 1, 100, 100, 100, 0, 3, "NONE", "NONE", "NONE");
         BattleEngine engine = start(TestData.player("A", plain("a", DragonClass.STRIKE)), TestData.player("B", weak), new StubRandom());
         int guard = 0;
-        while (engine.getPhase() != BattleEngine.Phase.FINISHED && guard++ < 50) {
-            if (engine.getPhase() == BattleEngine.Phase.WAITING_REPLACEMENT) {
+        while (engine.getPhase() != BattleEngine.PHASE_FINISHED && guard++ < 50) {
+            if (engine.getPhase() == BattleEngine.PHASE_WAITING_REPLACEMENT) {
                 int next = engine.getTeam(Side.OPPONENT).get(1).isFainted() ? 2 : 1;
                 engine.chooseReplacement(Side.OPPONENT, next);
             } else {
                 engine.perform(TYPELESS);
             }
         }
-        assertEquals(BattleEngine.Outcome.PLAYER_WIN, engine.getOutcome());
-        assertEquals(BattleEngine.EndReason.KNOCKOUT, engine.getEndReason());
+        assertEquals(BattleEngine.OUTCOME_PLAYER_WIN, engine.getOutcome());
+        assertEquals(BattleEngine.END_KNOCKOUT, engine.getEndReason());
         assertEquals(0, engine.remaining(Side.OPPONENT));
     }
 
@@ -226,8 +226,8 @@ class BattleEngineTest {
         engine.getTeam(Side.OPPONENT).get(2).takeDamage(999);
         engine.start();
         engine.perform(TYPELESS);
-        assertEquals(BattleEngine.Phase.FINISHED, engine.getPhase());
-        assertEquals(BattleEngine.Outcome.DRAW, engine.getOutcome());
+        assertEquals(BattleEngine.PHASE_FINISHED, engine.getPhase());
+        assertEquals(BattleEngine.OUTCOME_DRAW, engine.getOutcome());
     }
 
     @Test
@@ -235,8 +235,8 @@ class BattleEngineTest {
         BattleEngine engine = start(TestData.player("A", plain("a", DragonClass.STRIKE)),
                 TestData.player("B", plain("b", DragonClass.STOKER)), new StubRandom());
         engine.forfeit(Side.PLAYER);
-        assertEquals(BattleEngine.Outcome.OPPONENT_WIN, engine.getOutcome());
-        assertEquals(BattleEngine.EndReason.FORFEIT, engine.getEndReason());
+        assertEquals(BattleEngine.OUTCOME_OPPONENT_WIN, engine.getOutcome());
+        assertEquals(BattleEngine.END_FORFEIT, engine.getEndReason());
         assertFalse(engine.canPerform(Side.PLAYER, TYPELESS));
     }
 
@@ -311,12 +311,12 @@ class BattleEngineTest {
     void matchStopsAtTheActionLimitAndComparesHp() {
         DragonSpecies tank = TestData.species("t", DragonClass.STRIKE, 99, 1, 1000, 100, 0, 3, "NONE", "NONE", "NONE");
         BattleEngine engine = start(TestData.player("A", tank), TestData.player("B", tank), new StubRandom());
-        while (engine.getPhase() != BattleEngine.Phase.FINISHED) {
+        while (engine.getPhase() != BattleEngine.PHASE_FINISHED) {
             engine.perform(TYPELESS);
         }
-        assertEquals(BattleEngine.EndReason.TURN_LIMIT, engine.getEndReason());
+        assertEquals(BattleEngine.END_TURN_LIMIT, engine.getEndReason());
         assertEquals(GameRules.MAX_ACTIONS, engine.getActionCount());
-        assertEquals(BattleEngine.Outcome.DRAW, engine.getOutcome());
+        assertEquals(BattleEngine.OUTCOME_DRAW, engine.getOutcome());
     }
 
     @Test

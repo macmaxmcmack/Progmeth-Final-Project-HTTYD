@@ -4,7 +4,7 @@ package httyd.battle;
  * One thing that happened in the battle. The engine produces these and the GUI draws them.
  */
 public class BattleEvent {
-    private final EventType type;
+    private final int type;
     private final Side side;
     private final String text;
     private final int value;
@@ -15,7 +15,7 @@ public class BattleEvent {
      * @param text  the message to show
      * @param value an amount such as damage or healing, otherwise 0
      */
-    public BattleEvent(EventType type, Side side, String text, int value) {
+    public BattleEvent(int type, Side side, String text, int value) {
         this.type = type;
         this.side = side;
         this.text = text;
@@ -23,7 +23,7 @@ public class BattleEvent {
     }
 
     /** @return what kind of event it is */
-    public EventType getType() {
+    public int getType() {
         return type;
     }
 

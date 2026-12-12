@@ -93,7 +93,7 @@ public abstract class ScreenPane extends StackPane {
             RetroButton button = new RetroButton(backText, Theme.ACCENT_2);
             button.setFixedSize(170, 42);
             button.setOnAction(e -> {
-                context.getSound().play(SoundPlayer.Sound.CLICK);
+                context.getSound().play(SoundPlayer.CLICK);
                 back.run();
             });
             bar.getChildren().add(button);

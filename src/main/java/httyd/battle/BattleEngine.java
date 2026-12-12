@@ -21,28 +21,42 @@ import java.util.Random;
  */
 public class BattleEngine {
 
-    /** The state of the match. */
-    public enum Phase { WAITING_ACTION, WAITING_REPLACEMENT, FINISHED }
+    /** Phase: waiting for the side whose turn it is to act. */
+    public static final int PHASE_WAITING_ACTION = 0;
+    /** Phase: a fainted dragon must be replaced before the match goes on. */
+    public static final int PHASE_WAITING_REPLACEMENT = 1;
+    /** Phase: the match is over. */
+    public static final int PHASE_FINISHED = 2;
 
-    /** The result of a finished match. */
-    public enum Outcome { PLAYER_WIN, OPPONENT_WIN, DRAW }
+    /** Outcome: the player won. */
+    public static final int OUTCOME_PLAYER_WIN = 0;
+    /** Outcome: the opponent won. */
+    public static final int OUTCOME_OPPONENT_WIN = 1;
+    /** Outcome: nobody won. */
+    public static final int OUTCOME_DRAW = 2;
 
-    /** Why the match ended. */
-    public enum EndReason { KNOCKOUT, FORFEIT, TURN_LIMIT }
+    /** End reason: one side has no dragons left. */
+    public static final int END_KNOCKOUT = 0;
+    /** End reason: one side gave up. */
+    public static final int END_FORFEIT = 1;
+    /** End reason: the action limit was reached. */
+    public static final int END_TURN_LIMIT = 2;
+    /** Value of the outcome and end reason while the match is still running. */
+    public static final int NOT_FINISHED = -1;
 
-    // index 0 is Side.PLAYER and index 1 is Side.OPPONENT (their ordinal() numbers)
-    private final Player[] players = new Player[2];
-    private final List<List<Combatant>> teams = new ArrayList<>();
-    private final int[] activeIndex = new int[2];
+    // index 0 is Side.PLAYER and index 1 is Side.OPPONENT (their getIndex() numbers)
+    private final Player[] players = new Player[2]; //array of players size of 2
+    private final List<List<Combatant>> teams = new ArrayList<>(); //init 2 teams of dragons on each sides
+    private final int[] activeIndex = new int[2]; //
     private final Battlefield field;
     private final BattleLog log = new BattleLog();
     private final Random random;
     private final List<Side> pendingReplacement = new ArrayList<>();
 
     private Side current;
-    private Phase phase = Phase.WAITING_ACTION;
-    private Outcome outcome;
-    private EndReason endReason;
+    private int phase = PHASE_WAITING_ACTION;
+    private int outcome = NOT_FINISHED;
+    private int endReason = NOT_FINISHED;
     private int actionCount;
     private boolean started;
 
@@ -55,24 +69,24 @@ public class BattleEngine {
      * @param random    the random source (a seeded one makes the match repeatable)
      */
     public BattleEngine(Player player, Player opponent, BattlefieldType fieldType, Random random) {
-        players[Side.PLAYER.ordinal()] = player;
-        players[Side.OPPONENT.ordinal()] = opponent;
+        players[Side.PLAYER.getIndex()] = player;
+        players[Side.OPPONENT.getIndex()] = opponent;
         this.field = new Battlefield(fieldType);
         this.random = random;
-        for (Side side : Side.values()) {
+        for (Side side : Side.all()) {
             List<Combatant> list = new ArrayList<>();
-            for (OwnedDragon d : players[side.ordinal()].getTeam()) {
+            for (OwnedDragon d : players[side.getIndex()].getTeam()) {
                 list.add(new Combatant(side, d));
             }
             teams.add(list);
-            activeIndex[side.ordinal()] = 0;
+            activeIndex[side.getIndex()] = 0;
         }
     }
 
     // ------------------------------------------------------------------ queries
 
     /** @return the current phase */
-    public Phase getPhase() {
+    public int getPhase() {
         return phase;
     }
 
@@ -82,12 +96,12 @@ public class BattleEngine {
     }
 
     /** @return the outcome, or {@code null} while the match is running */
-    public Outcome getOutcome() {
+    public int getOutcome() {
         return outcome;
     }
 
     /** @return the reason the match ended, or {@code null} */
-    public EndReason getEndReason() {
+    public int getEndReason() {
         return endReason;
     }
 
@@ -106,7 +120,7 @@ public class BattleEngine {
      * @return the participant of that side
      */
     public Player getPlayer(Side side) {
-        return players[side.ordinal()];
+        return players[side.getIndex()];
     }
 
     /**
@@ -114,7 +128,7 @@ public class BattleEngine {
      * @return all three dragons of that side, fainted or not
      */
     public List<Combatant> getTeam(Side side) {
-        return new ArrayList<>(teams.get(side.ordinal()));
+        return new ArrayList<>(teams.get(side.getIndex()));
     }
 
     /**
@@ -122,7 +136,7 @@ public class BattleEngine {
      * @return the dragon on the field
      */
     public Combatant getActive(Side side) {
-        return teams.get(side.ordinal()).get(activeIndex[side.ordinal()]);
+        return teams.get(side.getIndex()).get(activeIndex[side.getIndex()]);
     }
 
     /**
@@ -131,7 +145,7 @@ public class BattleEngine {
      */
     public int remaining(Side side) {
         int count = 0;
-        for (Combatant c : teams.get(side.ordinal())) {
+        for (Combatant c : teams.get(side.getIndex())) {
             if (!c.isFainted()) {
                 count++;
             }
@@ -152,7 +166,7 @@ public class BattleEngine {
      * @return true if the action can be performed
      */
     public boolean canPerform(Side side, BattleAction action) {
-        if (phase != Phase.WAITING_ACTION || side != current) {
+        if (phase != PHASE_WAITING_ACTION || side != current) {
             return false;
         }
         Combatant me = getActive(side);
@@ -168,7 +182,7 @@ public class BattleEngine {
         }
         if (action instanceof BattleAction.UseItem) {
             int index = ((BattleAction.UseItem) action).getBagIndex();
-            List<Item> bag = players[side.ordinal()].getBag();
+            List<Item> bag = players[side.getIndex()].getBag();
             return index >= 0 && index < bag.size() && bag.get(index).isUseful(me);
         }
         // Rest
@@ -229,8 +243,8 @@ public class BattleEngine {
             terrainShifted = attack(me, foe, ((BattleAction.Attack) action).getKind());
         } else if (action instanceof BattleAction.UseItem) {
             int index = ((BattleAction.UseItem) action).getBagIndex();
-            Item item = players[actor.ordinal()].getBag().remove(index);
-            log.add(EventType.ITEM, actor, players[actor.ordinal()].getName() + " uses " + item.getDisplayName(), 0);
+            Item item = players[actor.getIndex()].getBag().remove(index);
+            log.add(EventType.ITEM, actor, players[actor.getIndex()].getName() + " uses " + item.getDisplayName(), 0);
             item.use(me, log);
         } else {
             int added = me.addShots(GameRules.REST_RELOAD_SHOTS);
@@ -257,10 +271,10 @@ public class BattleEngine {
      * @throws IllegalArgumentException if the dragon cannot fight
      */
     public List<BattleEvent> chooseReplacement(Side side, int index) {
-        if (phase != Phase.WAITING_REPLACEMENT || !pendingReplacement.contains(side)) {
+        if (phase != PHASE_WAITING_REPLACEMENT || !pendingReplacement.contains(side)) {
             throw new IllegalStateException(side + " does not need a replacement");
         }
-        if (index < 0 || index >= teams.get(side.ordinal()).size() || teams.get(side.ordinal()).get(index).isFainted()) {
+        if (index < 0 || index >= teams.get(side.getIndex()).size() || teams.get(side.getIndex()).get(index).isFainted()) {
             throw new IllegalArgumentException("that dragon cannot fight");
         }
         sendOut(side, index);
@@ -278,12 +292,12 @@ public class BattleEngine {
      * @return the events
      */
     public List<BattleEvent> forfeit(Side side) {
-        if (phase != Phase.FINISHED) {
-            log.message(players[side.ordinal()].getName() + " gives up");
+        if (phase != PHASE_FINISHED) {
+            log.message(players[side.getIndex()].getName() + " gives up");
             if (side == Side.PLAYER) {
-                finish(Outcome.OPPONENT_WIN, EndReason.FORFEIT);
+                finish(OUTCOME_OPPONENT_WIN, END_FORFEIT);
             } else {
-                finish(Outcome.PLAYER_WIN, EndReason.FORFEIT);
+                finish(OUTCOME_PLAYER_WIN, END_FORFEIT);
             }
         }
         return log.drain();
@@ -293,13 +307,13 @@ public class BattleEngine {
 
     private void beginTurn(Side side) {
         current = side;
-        phase = Phase.WAITING_ACTION;
+        phase = PHASE_WAITING_ACTION;
     }
 
     private void sendOut(Side side, int index) {
-        activeIndex[side.ordinal()] = index;
-        Combatant dragon = teams.get(side.ordinal()).get(index);
-        log.add(EventType.SWITCH_IN, side, players[side.ordinal()].getName() + " sends out " + dragon.getName() + "!", index);
+        activeIndex[side.getIndex()] = index;
+        Combatant dragon = teams.get(side.getIndex()).get(index);
+        log.add(EventType.SWITCH_IN, side, players[side.getIndex()].getName() + " sends out " + dragon.getName() + "!", index);
         dragon.getPassive().onSwitchIn(dragon, log);
     }
 
@@ -405,7 +419,7 @@ public class BattleEngine {
 
     private void resolveKnockouts(Side actor) {
         List<Side> fainted = new ArrayList<>();
-        for (Side side : Side.values()) {
+        for (Side side : Side.all()) {
             Combatant active = getActive(side);
             if (active.isFainted()) {
                 fainted.add(side);
@@ -415,15 +429,15 @@ public class BattleEngine {
         boolean playerOut = remaining(Side.PLAYER) == 0;
         boolean opponentOut = remaining(Side.OPPONENT) == 0;
         if (playerOut && opponentOut) {
-            finish(Outcome.DRAW, EndReason.KNOCKOUT);
+            finish(OUTCOME_DRAW, END_KNOCKOUT);
             return;
         }
         if (playerOut) {
-            finish(Outcome.OPPONENT_WIN, EndReason.KNOCKOUT);
+            finish(OUTCOME_OPPONENT_WIN, END_KNOCKOUT);
             return;
         }
         if (opponentOut) {
-            finish(Outcome.PLAYER_WIN, EndReason.KNOCKOUT);
+            finish(OUTCOME_PLAYER_WIN, END_KNOCKOUT);
             return;
         }
         if (actionCount >= GameRules.MAX_ACTIONS) {
@@ -431,11 +445,11 @@ public class BattleEngine {
             double playerHp = hpRatio(Side.PLAYER);
             double opponentHp = hpRatio(Side.OPPONENT);
             if (Math.abs(playerHp - opponentHp) < 1e-9) {
-                finish(Outcome.DRAW, EndReason.TURN_LIMIT);
+                finish(OUTCOME_DRAW, END_TURN_LIMIT);
             } else if (playerHp > opponentHp) {
-                finish(Outcome.PLAYER_WIN, EndReason.TURN_LIMIT);
+                finish(OUTCOME_PLAYER_WIN, END_TURN_LIMIT);
             } else {
-                finish(Outcome.OPPONENT_WIN, EndReason.TURN_LIMIT);
+                finish(OUTCOME_OPPONENT_WIN, END_TURN_LIMIT);
             }
             return;
         }
@@ -443,28 +457,28 @@ public class BattleEngine {
         if (fainted.isEmpty()) {
             beginTurn(current);
         } else {
-            phase = Phase.WAITING_REPLACEMENT;
+            phase = PHASE_WAITING_REPLACEMENT;
             pendingReplacement.addAll(fainted);
         }
     }
 
     private double hpRatio(Side side) {
         double sum = 0;
-        for (Combatant c : teams.get(side.ordinal())) {
+        for (Combatant c : teams.get(side.getIndex())) {
             sum += (double) c.getCurrentHp() / c.getMaxHp();
         }
         return sum;
     }
 
-    private void finish(Outcome result, EndReason reason) {
-        phase = Phase.FINISHED;
+    private void finish(int result, int reason) {
+        phase = PHASE_FINISHED;
         outcome = result;
         endReason = reason;
         pendingReplacement.clear();
         String text;
-        if (result == Outcome.PLAYER_WIN) {
+        if (result == OUTCOME_PLAYER_WIN) {
             text = "The player wins!";
-        } else if (result == Outcome.OPPONENT_WIN) {
+        } else if (result == OUTCOME_OPPONENT_WIN) {
             text = "The player is defeated";
         } else {
             text = "It's a draw!";

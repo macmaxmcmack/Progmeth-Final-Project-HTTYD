@@ -21,7 +21,10 @@ The game was cut down so the team can explain every line, and rewritten to use o
 | `Optional` | `null` |
 | method references (`window::showMenu`) | lambdas (`() -> window.showMenu()`) |
 | interface `default` methods | abstract classes `AbstractPassive` and `BaseMoveEffect` |
-| `HashMap`, `HashSet`, `EnumMap`, `EnumSet` | `ArrayList` and arrays indexed by `ordinal()` |
+| `enum` with data (`Tier`, `Stat`, `DragonClass`, `MoveKind`, `Difficulty`, `ItemType`, `Side`, `DotType`, `BattlefieldType`) | a `final` class with a private constructor and one `public static final` object per value, plus `getIndex()` and a static `all()` |
+| `enum` used as a simple list of states (`EventType`, battle phase / outcome / end reason, screen states, sounds) | `public static final int` constants |
+| `switch` on an enum | `if` / `else if` with `==` (or a `switch` on the `int` constants) |
+| `HashMap`, `HashSet`, `EnumMap`, `EnumSet` | `ArrayList` and arrays indexed by `getIndex()` |
 | `BufferedReader`, `Files` | `Scanner`, `File`, `FileWriter` |
 | `fx/retro.css` | inline `setStyle(...)` |
 | `PauseTransition` | a `Thread` + `Platform.runLater` |

@@ -5,7 +5,7 @@ Course project for 2110215 Programming Methodology. Hatch dragon eggs with the c
 of 3 from 28 dragons, and fight a bot on three difficulty levels across 7 battlefields with trainer items.
 Progress is saved automatically.
 
-The code uses only what the course teaches: classes, inheritance, abstract classes, interfaces, enums,
+The code uses only what the course teaches: classes, inheritance, abstract classes, interfaces, `static final` constants,
 `ArrayList` and arrays, lambdas, threads, and JavaFX built in code (no CSS file).
 
 ![menu](docs/screenshots/01_menu.png)

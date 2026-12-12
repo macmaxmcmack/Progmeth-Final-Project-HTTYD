@@ -31,8 +31,8 @@ class DragonRepositoryTest {
 
     @Test
     void everyClassHasFourDragons() {
-        for (DragonClass c : DragonClass.values()) {
-            assertEquals(4, repo.byClass(c).size(), c.name());
+        for (DragonClass c : DragonClass.all()) {
+            assertEquals(4, repo.byClass(c).size(), c.getEnglishName());
         }
     }
 
@@ -60,7 +60,7 @@ class DragonRepositoryTest {
     @Test
     void everyDragonHasThreeMovesAndAWorkingPassive() {
         for (DragonSpecies s : repo.all()) {
-            for (MoveKind kind : MoveKind.values()) {
+            for (MoveKind kind : MoveKind.all()) {
                 assertFalse(s.getMove(kind).getName().trim().isEmpty(), s.getName() + " " + kind);
             }
             assertEquals(MoveKind.ULTIMATE, s.getMove(MoveKind.ULTIMATE).getKind());

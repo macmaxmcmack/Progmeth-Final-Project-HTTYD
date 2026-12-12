@@ -26,17 +26,17 @@ class FullMatchSimulationTest {
 
     @Test
     void randomPlayAlwaysEndsWithAnOutcome() {
-        for (Difficulty difficulty : Difficulty.values()) {
+        for (Difficulty difficulty : Difficulty.all()) {
             for (int seed = 0; seed < 40; seed++) {
-                Random random = new Random(seed * 31L + difficulty.ordinal());
+                Random random = new Random(seed * 31L + difficulty.getIndex());
                 BotPlayer bot = BotFactory.create(difficulty, REPO, random);
                 BotPlayer stand = BotFactory.create(Difficulty.EASY, REPO, random);
                 Player human = new Player("Player", stand.getTeam(), stand.getBag());
-                BattlefieldType field = BattlefieldType.values()[random.nextInt(BattlefieldType.values().length)];
+                BattlefieldType field = BattlefieldType.all()[random.nextInt(BattlefieldType.all().length)];
                 BattleSession session = new BattleSession(human, bot, field, random);
                 session.start();
                 int guard = 0;
-                while (session.getEngine().getPhase() != BattleEngine.Phase.FINISHED) {
+                while (session.getEngine().getPhase() != BattleEngine.PHASE_FINISHED) {
                     assertTrue(guard++ < 1000, "match did not end, seed " + seed);
                     playOneStep(session, random);
                 }
@@ -66,7 +66,7 @@ class FullMatchSimulationTest {
 
     private List<BattleAction> legalActions(BattleEngine engine) {
         List<BattleAction> result = new ArrayList<>();
-        for (MoveKind kind : MoveKind.values()) {
+        for (MoveKind kind : MoveKind.all()) {
             result.add(new BattleAction.Attack(kind));
         }
         result.add(new BattleAction.Rest());
@@ -91,16 +91,16 @@ class FullMatchSimulationTest {
         Player human = new Player("Player", stand.getTeam(), stand.getBag());
         BattleSession session = new BattleSession(human, bot, BattlefieldType.PLAINS, random);
         session.start();
-        while (session.getEngine().getPhase() != BattleEngine.Phase.FINISHED) {
+        while (session.getEngine().getPhase() != BattleEngine.PHASE_FINISHED) {
             playOneStep(session, random);
         }
         BattleEngine engine = session.getEngine();
-        if (engine.getEndReason() == BattleEngine.EndReason.KNOCKOUT) {
+        if (engine.getEndReason() == BattleEngine.END_KNOCKOUT) {
             int mine = engine.remaining(Side.PLAYER);
             int theirs = engine.remaining(Side.OPPONENT);
-            if (engine.getOutcome() == BattleEngine.Outcome.PLAYER_WIN) {
+            if (engine.getOutcome() == BattleEngine.OUTCOME_PLAYER_WIN) {
                 assertEquals(0, theirs);
-            } else if (engine.getOutcome() == BattleEngine.Outcome.OPPONENT_WIN) {
+            } else if (engine.getOutcome() == BattleEngine.OUTCOME_OPPONENT_WIN) {
                 assertEquals(0, mine);
             }
         }
