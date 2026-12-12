@@ -9,8 +9,8 @@ class TypeChartTest {
 
     @Test
     void advantageAndDisadvantageAreMirrored() {
-        assertEquals(1.25, TypeChart.multiplier(DragonClass.STRIKE, DragonClass.BOULDER), 1e-9);
-        assertEquals(0.8, TypeChart.multiplier(DragonClass.BOULDER, DragonClass.STRIKE), 1e-9);
+        assertEquals(1.5, TypeChart.multiplier(DragonClass.STRIKE, DragonClass.TIDAL), 1e-9);
+        assertEquals(0.67, TypeChart.multiplier(DragonClass.TIDAL, DragonClass.STRIKE), 1e-9);
     }
 
     @Test
@@ -21,7 +21,13 @@ class TypeChartTest {
     }
 
     @Test
-    void everyClassBeatsTwoAndLosesToTwo() {
+    void triangleGoesStrikeTidalStokerStrike() {
+        assertEquals(1.5, TypeChart.multiplier(DragonClass.TIDAL, DragonClass.STOKER), 1e-9);
+        assertEquals(1.5, TypeChart.multiplier(DragonClass.STOKER, DragonClass.STRIKE), 1e-9);
+    }
+
+    @Test
+    void everyClassBeatsOneAndLosesToOne() {
         for (DragonClass a : DragonClass.all()) {
             int wins = 0;
             int losses = 0;
@@ -34,8 +40,8 @@ class TypeChartTest {
                     losses++;
                 }
             }
-            assertEquals(2, wins, a + " wins");
-            assertEquals(2, losses, a + " losses");
+            assertEquals(1, wins, a + " wins");
+            assertEquals(1, losses, a + " losses");
         }
     }
 }

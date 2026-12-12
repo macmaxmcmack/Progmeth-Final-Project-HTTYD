@@ -26,8 +26,8 @@ public class CollectionScreen extends ScreenPane {
      */
     public CollectionScreen(GameWindow window, GameContext context) {
         super(window, context);
-        detail = new DragonDetailPane(context.getRepository());
-        content.setTop(header("Dragon Collection", "Main Menu", () -> window.showMenu()));
+        detail = new DragonDetailPane(getContext().getRepository());
+        getContent().setTop(header("Dragon Collection", "Main Menu", () -> getWindow().showMenu()));
 
         infoLabel.setTextFill(Theme.PAPER);
         infoLabel.setFont(Theme.font(15, false));
@@ -37,7 +37,7 @@ public class CollectionScreen extends ScreenPane {
 
         HBox center = new HBox(18, left, detail);
         center.setPadding(new Insets(4, 24, 18, 24));
-        content.setCenter(center);
+        getContent().setCenter(center);
     }
 
     @Override
@@ -47,7 +47,7 @@ public class CollectionScreen extends ScreenPane {
     }
 
     private void rebuild() {
-        List<OwnedDragon> dragons = context.getProfile().getDragons();
+        List<OwnedDragon> dragons = getContext().getProfile().getDragons();
         // OwnedDragon implements Comparable: rarest tier first, then by name
         Collections.sort(dragons);
         tiles.clear();
@@ -63,13 +63,43 @@ public class CollectionScreen extends ScreenPane {
             tile.setSelected(selected != null && tile.getDragon().getId() == selected.getId());
         }
         detail.setDragon(selected);
-        infoLabel.setText("Dragons: " + context.getProfile().getDragons().size() + "  |  Coins: "
-                + context.getProfile().getCoins());
+        infoLabel.setText("Dragons: " + getContext().getProfile().getDragons().size() + "  |  Coins: "
+                + getContext().getProfile().getCoins());
     }
 
     private void onTileClicked(OwnedDragon dragon) {
-        context.getSound().play(SoundPlayer.CLICK);
+        getContext().getSound().play(SoundPlayer.CLICK);
         selected = dragon;
         refreshState();
+    }
+
+    /** @return the scroll */
+    public TileScroll getScroll() {
+        return scroll;
+    }
+
+    /** @return the detail */
+    public DragonDetailPane getDetail() {
+        return detail;
+    }
+
+    /** @return the infoLabel */
+    public Label getInfoLabel() {
+        return infoLabel;
+    }
+
+    /** @return the tiles */
+    public List<DragonTile> getTiles() {
+        return tiles;
+    }
+
+    /** @return the selected */
+    public OwnedDragon getSelected() {
+        return selected;
+    }
+
+    /** @param selected the new selected */
+    public void setSelected(OwnedDragon selected) {
+        this.selected = selected;
     }
 }

@@ -21,8 +21,8 @@ class BattlefieldTest {
         BattlefieldType thunder = BattlefieldType.THUNDERSTORM_PEAK;
         assertEquals(1.15, thunder.multiplier(DragonClass.STRIKE, Stat.ATK), 1e-9);
         assertEquals(1.10, thunder.multiplier(DragonClass.STRIKE, Stat.SPD), 1e-9);
-        assertEquals(0.90, thunder.multiplier(DragonClass.BOULDER, Stat.DEF), 1e-9);
-        assertEquals(1.0, thunder.multiplier(DragonClass.TIDAL, Stat.ATK), 1e-9);
+        assertEquals(0.90, thunder.multiplier(DragonClass.TIDAL, Stat.DEF), 1e-9);
+        assertEquals(1.0, thunder.multiplier(DragonClass.STOKER, Stat.ATK), 1e-9);
     }
 
     @Test
@@ -35,10 +35,10 @@ class BattlefieldTest {
     }
 
     @Test
-    void deepCaveBuffsBoulderAttackAndDefence() {
-        assertEquals(1.15, BattlefieldType.DEEP_CAVE.multiplier(DragonClass.BOULDER, Stat.ATK), 1e-9);
-        assertEquals(1.15, BattlefieldType.DEEP_CAVE.multiplier(DragonClass.BOULDER, Stat.DEF), 1e-9);
-        assertEquals(0.9, BattlefieldType.DEEP_CAVE.multiplier(DragonClass.SHARP, Stat.SPD), 1e-9);
+    void openOceanBuffsTidalAndWeakensStoker() {
+        assertEquals(1.15, BattlefieldType.OPEN_OCEAN.multiplier(DragonClass.TIDAL, Stat.ATK), 1e-9);
+        assertEquals(1.10, BattlefieldType.OPEN_OCEAN.multiplier(DragonClass.TIDAL, Stat.SPD), 1e-9);
+        assertEquals(0.9, BattlefieldType.OPEN_OCEAN.multiplier(DragonClass.STOKER, Stat.ATK), 1e-9);
     }
 
     @Test
@@ -66,15 +66,15 @@ class BattlefieldTest {
         Battlefield field = new Battlefield(BattlefieldType.PLAINS);
         field.shiftTo(BattlefieldType.OPEN_OCEAN);
         field.endAction();
-        field.shiftTo(BattlefieldType.DEEP_CAVE);
-        assertSame(BattlefieldType.DEEP_CAVE, field.getCurrentField());
+        field.shiftTo(BattlefieldType.VOLCANO_CRATER);
+        assertSame(BattlefieldType.VOLCANO_CRATER, field.getCurrentField());
         assertEquals(2, field.getOverrideTurnsLeft());
     }
 
     @Test
     void drawPicksOneOfThreeCandidates() {
         List<BattlefieldType> picks = new ArrayList<>();
-        picks.add(BattlefieldType.DEEP_CAVE);
+        picks.add(BattlefieldType.VOLCANO_CRATER);
         picks.add(BattlefieldType.OPEN_OCEAN);
         for (int seed = 0; seed < 20; seed++) {
             BattlefieldType result = Battlefield.draw(picks, BattlefieldType.PLAINS, new Random(seed));

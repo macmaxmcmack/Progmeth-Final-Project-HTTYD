@@ -82,15 +82,12 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">TypeChart</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">The elemental advantage table. Every class beats two classes, loses to two classes and is
-neutral against the rest, so there is no strongest class. An elemental move that hits a
-weakness deals 25% more damage; one that hits a resistance deals 20% less.
+<div class="block">The type triangle. Each class beats one class and loses to the other, like rock-paper-scissors,
+so there is no strongest class. An elemental move that hits a weakness deals 1.5 times the
+damage; one that hits a resistance deals 0.67 times the damage.
 
 <pre>
-Strike &gt; Boulder, Tidal      Tracker &gt; Boulder, Strike
-Boulder &gt; Sharp, Mystery     Tidal &gt; Stoker, Tracker
-Sharp &gt; Stoker, Strike       Mystery &gt; Sharp, Tidal
-Stoker &gt; Tracker, Mystery
+Strike (lightning) &gt; Tidal (water) &gt; Stoker (fire) &gt; Strike
 </pre></div>
 </div>
 </section>
@@ -229,7 +226,7 @@ Stoker &gt; Tracker, Mystery
 <dd><code>attacker</code> - the class of the attacking dragon</dd>
 <dd><code>defender</code> - the class of the defending dragon</dd>
 <dt>Returns:</dt>
-<dd>1.25, 0.8 or 1.0</dd>
+<dd>1.5, 0.67 or 1.0</dd>
 </dl>
 </div>
 </section>

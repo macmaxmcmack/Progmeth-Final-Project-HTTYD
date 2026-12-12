@@ -75,6 +75,14 @@ loadScripts(document, 'script');</script>
 <li><a href="#getPassiveDescription()" tabindex="0">getPassiveDescription()</a></li>
 <li><a href="#createPassive()" tabindex="0">createPassive()</a></li>
 <li><a href="#toString()" tabindex="0">toString()</a></li>
+<li><a href="#getBaseHp()" tabindex="0">getBaseHp()</a></li>
+<li><a href="#getBaseAtk()" tabindex="0">getBaseAtk()</a></li>
+<li><a href="#getBaseDef()" tabindex="0">getBaseDef()</a></li>
+<li><a href="#getBaseSpd()" tabindex="0">getBaseSpd()</a></li>
+<li><a href="#getTypeless()" tabindex="0">getTypeless()</a></li>
+<li><a href="#getSignature()" tabindex="0">getSignature()</a></li>
+<li><a href="#getUltimate()" tabindex="0">getUltimate()</a></li>
+<li><a href="#getPassiveSpec()" tabindex="0">getPassiveSpec()</a></li>
 </ol>
 </li>
 </ol>
@@ -149,6 +157,18 @@ dragon is a rolled variation of one species.</div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the base value of a stat before any roll.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBaseAtk()" class="member-name-link">getBaseAtk</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBaseDef()" class="member-name-link">getBaseDef</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBaseHp()" class="member-name-link">getBaseHp</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBaseSpd()" class="member-name-link">getBaseSpd</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCritRate()" class="member-name-link">getCritRate</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -173,13 +193,25 @@ dragon is a rolled variation of one species.</div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPassiveName()" class="member-name-link">getPassiveName</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getShortName()" class="member-name-link">getShortName</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPassiveSpec()" class="member-name-link">getPassiveSpec</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getShotLimit()" class="member-name-link">getShotLimit</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getShortName()" class="member-name-link">getShortName</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getShotLimit()" class="member-name-link">getShotLimit</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../skill/Move.html" title="class in httyd.model.skill">Move</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSignature()" class="member-name-link">getSignature</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Tier.html" title="class in httyd.model.dragon">Tier</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTier()" class="member-name-link">getTier</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../skill/Move.html" title="class in httyd.model.skill">Move</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTypeless()" class="member-name-link">getTypeless</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../skill/Move.html" title="class in httyd.model.skill">Move</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUltimate()" class="member-name-link">getUltimate</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
@@ -392,6 +424,102 @@ dragon is a rolled variation of one species.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getBaseHp()">
+<h3>getBaseHp</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getBaseHp</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the baseHp</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getBaseAtk()">
+<h3>getBaseAtk</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getBaseAtk</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the baseAtk</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getBaseDef()">
+<h3>getBaseDef</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getBaseDef</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the baseDef</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getBaseSpd()">
+<h3>getBaseSpd</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getBaseSpd</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the baseSpd</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getTypeless()">
+<h3>getTypeless</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../skill/Move.html" title="class in httyd.model.skill">Move</a></span>&nbsp;<span class="element-name">getTypeless</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the typeless</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getSignature()">
+<h3>getSignature</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../skill/Move.html" title="class in httyd.model.skill">Move</a></span>&nbsp;<span class="element-name">getSignature</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the signature</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getUltimate()">
+<h3>getUltimate</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../skill/Move.html" title="class in httyd.model.skill">Move</a></span>&nbsp;<span class="element-name">getUltimate</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the ultimate</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getPassiveSpec()">
+<h3>getPassiveSpec</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getPassiveSpec</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the passiveSpec</dd>
 </dl>
 </div>
 </section>

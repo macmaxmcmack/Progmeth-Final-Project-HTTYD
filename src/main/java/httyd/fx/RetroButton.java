@@ -88,4 +88,14 @@ public class RetroButton extends Button {
         setPadding(new Insets(dy + 3, 3, SHADOW - dy + 3, 3));
         setTextFill(isDisabled() ? DISABLED_TEXT : Color.WHITE);
     }
+
+    /** @return the baseColor */
+    public Color getBaseColor() {
+        return baseColor;
+    }
+
+    /** @param baseColor the new baseColor */
+    public void setBaseColor(Color baseColor) {
+        this.baseColor = baseColor;
+    }
 }

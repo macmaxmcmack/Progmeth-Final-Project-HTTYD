@@ -35,19 +35,6 @@ public abstract class AbstractPassive implements PassiveSkill {
     }
 
     @Override
-    public void onSwitchIn(Combatant self, BattleLog log) {
-    }
-
-    @Override
-    public void onTurnStart(Combatant self, BattleLog log) {
-    }
-
-    @Override
-    public double dodgeBonus(Combatant self) {
-        return 0;
-    }
-
-    @Override
     public double flatStatBonus(Combatant self, Combatant foe, Stat stat) {
         return 0;
     }
@@ -63,13 +50,8 @@ public abstract class AbstractPassive implements PassiveSkill {
     }
 
     @Override
-    public double incomingDamageMultiplier(MoveKind kind, boolean crit) {
+    public double incomingDamageMultiplier(MoveKind kind) {
         return 1.0;
-    }
-
-    @Override
-    public double critChanceBonus(MoveKind kind) {
-        return 0;
     }
 
     @Override
@@ -85,10 +67,6 @@ public abstract class AbstractPassive implements PassiveSkill {
     @Override
     public List<MoveEffect> extraEffects(MoveKind kind) {
         return new ArrayList<>();
-    }
-
-    @Override
-    public void onMoveUsed(Combatant self, MoveKind kind, BattleLog log) {
     }
 
     @Override

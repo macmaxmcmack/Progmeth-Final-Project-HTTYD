@@ -64,6 +64,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#isUseful(httyd.battle.Combatant)" tabindex="0">isUseful(Combatant)</a></li>
 <li><a href="#use(httyd.battle.Combatant,httyd.battle.BattleLog)" tabindex="0">use(Combatant, BattleLog)</a></li>
+<li><a href="#getShots()" tabindex="0">getShots()</a></li>
 </ol>
 </li>
 </ol>
@@ -114,15 +115,18 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isUseful(httyd.battle.Combatant)" class="member-name-link">isUseful</a><wbr>(<a href="../../battle/Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;target)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getShots()" class="member-name-link">getShots</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isUseful(httyd.battle.Combatant)" class="member-name-link">isUseful</a><wbr>(<a href="../../battle/Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;target)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Tells whether using the item now would change anything.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#use(httyd.battle.Combatant,httyd.battle.BattleLog)" class="member-name-link">use</a><wbr>(<a href="../../battle/Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;target,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#use(httyd.battle.Combatant,httyd.battle.BattleLog)" class="member-name-link">use</a><wbr>(<a href="../../battle/Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;target,
  <a href="../../battle/BattleLog.html" title="class in httyd.battle">BattleLog</a>&nbsp;log)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Uses the item on the active dragon.</div>
 </div>
 </div>
@@ -205,6 +209,18 @@ a turn is never wasted by mistake.</div>
 <dt>Returns:</dt>
 <dd>true if the item had an effect and is consumed; false if it would do nothing, in
         which case the turn is not spent</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getShots()">
+<h3>getShots</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getShots</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the shots</dd>
 </dl>
 </div>
 </section>

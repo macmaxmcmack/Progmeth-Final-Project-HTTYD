@@ -150,4 +150,64 @@ public class MessageBox extends Canvas {
             g.fillPolygon(new double[] {bx, bx + 14, bx + 7}, new double[] {by, by, by + 8}, 3);
         }
     }
+
+    /** @return the history */
+    public List<String> getHistory() {
+        return history;
+    }
+
+    /** @return the historyLines */
+    public List<String> getHistoryLines() {
+        return historyLines;
+    }
+
+    /** @param historyLines the new historyLines */
+    public void setHistoryLines(List<String> historyLines) {
+        this.historyLines = historyLines;
+    }
+
+    /** @return the text */
+    public String getText() {
+        return text;
+    }
+
+    /** @param text the new text */
+    public void setText(String text) {
+        this.text = text;
+    }
+
+    /** @return the wrapped */
+    public List<String> getWrapped() {
+        return wrapped;
+    }
+
+    /** @param wrapped the new wrapped */
+    public void setWrapped(List<String> wrapped) {
+        this.wrapped = wrapped;
+    }
+
+    /** @return the totalChars */
+    public int getTotalChars() {
+        return totalChars;
+    }
+
+    /** @param totalChars the new totalChars */
+    public void setTotalChars(int totalChars) {
+        this.totalChars = totalChars;
+    }
+
+    /** @param revealed the new revealed */
+    public void setRevealed(double revealed) {
+        this.revealed = revealed;
+    }
+
+    /** @return the isPrompt */
+    public boolean isPrompt() {
+        return isPrompt;
+    }
+
+    /** @param isPrompt the new isPrompt */
+    public void setPrompt(boolean isPrompt) {
+        this.isPrompt = isPrompt;
+    }
 }

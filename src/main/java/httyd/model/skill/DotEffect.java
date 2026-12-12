@@ -26,4 +26,19 @@ public class DotEffect extends BaseMoveEffect {
         ctx.getLog().status(ctx.getDefender(),
                 ctx.getDefender().getName() + " is " + type.getDisplayName());
     }
+
+    /** @return the type */
+    public DotType getType() {
+        return type;
+    }
+
+    /** @return the percentOfMaxHp */
+    public double getPercentOfMaxHp() {
+        return percentOfMaxHp;
+    }
+
+    /** @return the turns */
+    public int getTurns() {
+        return turns;
+    }
 }

@@ -12,8 +12,6 @@ public final class GameRules {
     public static final double CRIT_MULTIPLIER = 1.5;
     /** Maximum dodge chance coming from the speed difference formula, in percent. */
     public static final double MAX_SPEED_DODGE = 25.0;
-    /** Hard cap of the total dodge chance including bonuses, in percent. */
-    public static final double MAX_TOTAL_DODGE = 40.0;
     /** Power multipliers of the three attack types. */
     public static final double TYPELESS_POWER = 1.0;
     /** Default power of a Signature move that has no status effect. */

@@ -103,4 +103,14 @@ public class SaveManager {
             profile.add(new OwnedDragon(Integer.parseInt(p[0]), repository.byId(p[1])));
         }
     }
+
+    /** @return the file */
+    public File getFile() {
+        return file;
+    }
+
+    /** @return the repository */
+    public DragonRepository getRepository() {
+        return repository;
+    }
 }

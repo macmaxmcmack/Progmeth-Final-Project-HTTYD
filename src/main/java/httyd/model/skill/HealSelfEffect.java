@@ -16,4 +16,9 @@ public class HealSelfEffect extends BaseMoveEffect {
         int amount = ctx.getAttacker().heal((int) Math.round(ctx.getAttacker().getMaxHp() * percent / 100.0));
         ctx.getLog().heal(ctx.getAttacker(), amount);
     }
+
+    /** @return the percent */
+    public double getPercent() {
+        return percent;
+    }
 }

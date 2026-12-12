@@ -58,7 +58,6 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#baseDamage(double,double)" tabindex="0">baseDamage(double, double)</a></li>
 <li><a href="#speedDodgePercent(double,double)" tabindex="0">speedDodgePercent(double, double)</a></li>
-<li><a href="#totalDodgePercent(double,double)" tabindex="0">totalDodgePercent(double, double)</a></li>
 <li><a href="#toDamage(double)" tabindex="0">toDamage(double)</a></li>
 </ol>
 </li>
@@ -110,12 +109,6 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Rounds a damage value; every hit that connects deals at least 1 damage.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#totalDodgePercent(double,double)" class="member-name-link">totalDodgePercent</a><wbr>(double&nbsp;speedDodge,
- double&nbsp;bonus)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Adds the dodge bonuses to the speed dodge and applies the overall cap.</div>
-</div>
 </div>
 </div>
 </div>
@@ -163,23 +156,6 @@ loadScripts(document, 'script');</script>
 <dd><code>defenderSpeed</code> - effective speed of the defender</dd>
 <dt>Returns:</dt>
 <dd>the chance in percent</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="totalDodgePercent(double,double)">
-<h3>totalDodgePercent</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">totalDodgePercent</span><wbr><span class="parameters">(double&nbsp;speedDodge,
- double&nbsp;bonus)</span></div>
-<div class="block">Adds the dodge bonuses to the speed dodge and applies the overall cap.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>speedDodge</code> - dodge from the speed formula, in percent</dd>
-<dd><code>bonus</code> - dodge bonus from passives and effects, in percent</dd>
-<dt>Returns:</dt>
-<dd>the total chance in percent</dd>
 </dl>
 </div>
 </section>

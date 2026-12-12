@@ -31,12 +31,12 @@ public class Arena extends Canvas {
 
     /** A number or word that floats up and fades. */
     private static final class Floater {
-        final String text;
-        final double x;
-        double y;
-        final Color color;
-        final int size;
-        double life = 1.0;
+        private final String text;
+        private final double x;
+        private double y;
+        private final Color color;
+        private final int size;
+        private double life = 1.0;
 
         Floater(String text, double x, double y, Color color, int size) {
             this.text = text;
@@ -44,6 +44,46 @@ public class Arena extends Canvas {
             this.y = y;
             this.color = color;
             this.size = size;
+        }
+
+        /** @return the text */
+        public String getText() {
+            return text;
+        }
+
+        /** @return the x */
+        public double getX() {
+            return x;
+        }
+
+        /** @return the y */
+        public double getY() {
+            return y;
+        }
+
+        /** @param y the new y */
+        public void setY(double y) {
+            this.y = y;
+        }
+
+        /** @return the color */
+        public Color getColor() {
+            return color;
+        }
+
+        /** @return the size */
+        public int getSize() {
+            return size;
+        }
+
+        /** @return the life */
+        public double getLife() {
+            return life;
+        }
+
+        /** @param life the new life */
+        public void setLife(double life) {
+            this.life = life;
         }
     }
 
@@ -227,9 +267,9 @@ public class Arena extends Canvas {
         Iterator<Floater> it = floaters.iterator();
         while (it.hasNext()) {
             Floater f = it.next();
-            f.life -= s / 1.1;
-            f.y -= 38 * s;
-            if (f.life <= 0) {
+            f.setLife(f.getLife() - s / 1.1);
+            f.setY(f.getY() - 38 * s);
+            if (f.getLife() <= 0) {
                 it.remove();
             }
         }
@@ -258,13 +298,13 @@ public class Arena extends Canvas {
             drawTopBar(g, w);
         }
         for (Floater f : floaters) {
-            g.setFont(Theme.font(f.size, true));
-            double tw = Draw.width(g.getFont(), f.text);
-            double a = Math.max(0, Math.min(1, f.life * 400 / 255.0));
+            g.setFont(Theme.font(f.getSize(), true));
+            double tw = Draw.width(g.getFont(), f.getText());
+            double a = Math.max(0, Math.min(1, f.getLife() * 400 / 255.0));
             g.setFill(Color.color(0, 0, 0, a));
-            g.fillText(f.text, Math.floor(f.x - tw / 2 + 2), Math.floor(f.y + 2));
-            g.setFill(Color.color(f.color.getRed(), f.color.getGreen(), f.color.getBlue(), a));
-            g.fillText(f.text, Math.floor(f.x - tw / 2), Math.floor(f.y));
+            g.fillText(f.getText(), Math.floor(f.getX() - tw / 2 + 2), Math.floor(f.getY() + 2));
+            g.setFill(Color.color(f.getColor().getRed(), f.getColor().getGreen(), f.getColor().getBlue(), a));
+            g.fillText(f.getText(), Math.floor(f.getX() - tw / 2), Math.floor(f.getY()));
         }
         if (banner != null) {
             double pop = Math.min(1.0, bannerAge / 0.35);
@@ -419,12 +459,95 @@ public class Arena extends Canvas {
             }
             sx += Draw.chip(g, label, sx, sy, 20, m.isDebuff() ? Theme.rgb(0xD9534F) : Theme.rgb(0x4C9F5B), Color.WHITE) + 4;
         }
-        if (c.getDodgeBonus() > 0) {
-            String label = "Dodge +" + Math.round(c.getDodgeBonus()) + "%";
-            double cw = Draw.width(g.getFont(), label) + 14;
-            if (sx + cw <= x + w - 10) {
-                Draw.chip(g, label, sx, sy, 20, Theme.ACCENT_2, Color.WHITE);
-            }
-        }
+    }
+
+    /** @return the engine */
+    public BattleEngine getEngine() {
+        return engine;
+    }
+
+    /** @param engine the new engine */
+    public void setEngine(BattleEngine engine) {
+        this.engine = engine;
+    }
+
+    /** @return the field */
+    public BattlefieldType getField() {
+        return field;
+    }
+
+    /** @return the shown */
+    public Combatant[] getShown() {
+        return shown;
+    }
+
+    /** @return the hpShown */
+    public double[] getHpShown() {
+        return hpShown;
+    }
+
+    /** @return the hpTarget */
+    public double[] getHpTarget() {
+        return hpTarget;
+    }
+
+    /** @return the lunge */
+    public double[] getLunge() {
+        return lunge;
+    }
+
+    /** @return the blink */
+    public double[] getBlink() {
+        return blink;
+    }
+
+    /** @return the dodge */
+    public double[] getDodge() {
+        return dodge;
+    }
+
+    /** @return the enter */
+    public double[] getEnter() {
+        return enter;
+    }
+
+    /** @return the faint */
+    public double[] getFaint() {
+        return faint;
+    }
+
+    /** @return the gone */
+    public boolean[] getGone() {
+        return gone;
+    }
+
+    /** @return the floaters */
+    public List<Floater> getFloaters() {
+        return floaters;
+    }
+
+    /** @return the banner */
+    public String getBanner() {
+        return banner;
+    }
+
+    /** @return the bannerColor */
+    public Color getBannerColor() {
+        return bannerColor;
+    }
+
+    /** @param bannerColor the new bannerColor */
+    public void setBannerColor(Color bannerColor) {
+        this.bannerColor = bannerColor;
+    }
+
+    /** @return the bannerAge */
+    public double getBannerAge() {
+        return bannerAge;
+    }
+
+    /** @param bannerAge the new bannerAge */
+    public void setBannerAge(double bannerAge) {
+        this.bannerAge = bannerAge;
     }
 }

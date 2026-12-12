@@ -71,4 +71,9 @@ public class SmartBotStrategy implements BotStrategy {
     public int chooseReplacement(BattleEngine engine, Side me, Random random) {
         return fallback.chooseReplacement(engine, me, random);
     }
+
+    /** @return the fallback */
+    public GreedyBotStrategy getFallback() {
+        return fallback;
+    }
 }

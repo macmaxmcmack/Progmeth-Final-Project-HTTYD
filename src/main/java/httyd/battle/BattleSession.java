@@ -92,4 +92,14 @@ public class BattleSession {
         }
         return events;
     }
+
+    /** @return the bot */
+    public BotPlayer getBot() {
+        return bot;
+    }
+
+    /** @return the random */
+    public Random getRandom() {
+        return random;
+    }
 }

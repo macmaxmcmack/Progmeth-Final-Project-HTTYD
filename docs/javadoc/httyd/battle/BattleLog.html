@@ -67,9 +67,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#damage(httyd.battle.Combatant,int,boolean)" tabindex="0">damage(Combatant, int, boolean)</a></li>
 <li><a href="#heal(httyd.battle.Combatant,int)" tabindex="0">heal(Combatant, int)</a></li>
 <li><a href="#dodge(httyd.battle.Combatant)" tabindex="0">dodge(Combatant)</a></li>
-<li><a href="#reflect(httyd.battle.Combatant,httyd.battle.Combatant,int)" tabindex="0">reflect(Combatant, Combatant, int)</a></li>
 <li><a href="#add(int,httyd.battle.Side,java.lang.String,int)" tabindex="0">add(int, Side, String, int)</a></li>
 <li><a href="#drain()" tabindex="0">drain()</a></li>
+<li><a href="#getEvents()" tabindex="0">getEvents()</a></li>
 </ol>
 </li>
 </ol>
@@ -142,23 +142,19 @@ GUI reads and clears it after every action.</div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Removes and returns all collected events.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#heal(httyd.battle.Combatant,int)" class="member-name-link">heal</a><wbr>(<a href="Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;who,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="BattleEvent.html" title="class in httyd.battle">BattleEvent</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEvents()" class="member-name-link">getEvents</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#heal(httyd.battle.Combatant,int)" class="member-name-link">heal</a><wbr>(<a href="Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;who,
  int&nbsp;amount)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds a healing event.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#message(java.lang.String)" class="member-name-link">message</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Adds a general message.</div>
-</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reflect(httyd.battle.Combatant,httyd.battle.Combatant,int)" class="member-name-link">reflect</a><wbr>(<a href="Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;source,
- <a href="Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;target,
- int&nbsp;amount)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#message(java.lang.String)" class="member-name-link">message</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Adds a damage-reflection event.</div>
+<div class="block">Adds a general message.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#status(httyd.battle.Combatant,java.lang.String)" class="member-name-link">status</a><wbr>(<a href="Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;who,
@@ -249,17 +245,6 @@ GUI reads and clears it after every action.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="reflect(httyd.battle.Combatant,httyd.battle.Combatant,int)">
-<h3>reflect</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">reflect</span><wbr><span class="parameters">(<a href="Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;source,
- <a href="Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;target,
- int&nbsp;amount)</span></div>
-<div class="block">Adds a damage-reflection event.</div>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="add(int,httyd.battle.Side,java.lang.String,int)">
 <h3>add</h3>
 <div class="horizontal-scroll">
@@ -280,6 +265,18 @@ GUI reads and clears it after every action.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the events in the order they happened</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getEvents()">
+<h3>getEvents</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="BattleEvent.html" title="class in httyd.battle">BattleEvent</a>&gt;</span>&nbsp;<span class="element-name">getEvents</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the events</dd>
 </dl>
 </div>
 </section>

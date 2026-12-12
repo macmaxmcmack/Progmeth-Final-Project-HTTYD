@@ -65,6 +65,12 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#prepare(httyd.fx.MatchSetup)" tabindex="0">prepare(MatchSetup)</a></li>
+<li><a href="#getCards()" tabindex="0">getCards()</a></li>
+<li><a href="#getPicks()" tabindex="0">getPicks()</a></li>
+<li><a href="#getInfo()" tabindex="0">getInfo()</a></li>
+<li><a href="#getStartButton()" tabindex="0">getStartButton()</a></li>
+<li><a href="#getSetup()" tabindex="0">getSetup()</a></li>
+<li><a href="#setSetup(httyd.fx.MatchSetup)" tabindex="0">setSetup(MatchSetup)</a></li>
 </ol>
 </li>
 </ol>
@@ -127,9 +133,6 @@ drawn from these three.</div>
 <section class="field-summary" id="field-summary">
 <h2>Field Summary</h2>
 <div class="inherited-list">
-<h3 id="fields-inherited-from-class-httyd.fx.ScreenPane">Fields inherited from class&nbsp;<a href="ScreenPane.html#field-summary" title="class in httyd.fx">ScreenPane</a></h3>
-<code><a href="ScreenPane.html#content">content</a>, <a href="ScreenPane.html#context">context</a>, <a href="ScreenPane.html#window">window</a></code></div>
-<div class="inherited-list">
 <h3 id="fields-inherited-from-class-javafx.scene.layout.Region">Fields inherited from class&nbsp;javafx.scene.layout.Region</h3>
 <code>USE_COMPUTED_SIZE, USE_PREF_SIZE</code></div>
 <div class="inherited-list">
@@ -162,17 +165,35 @@ drawn from these three.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepare(httyd.fx.MatchSetup)" class="member-name-link">prepare</a><wbr>(<a href="MatchSetup.html" title="class in httyd.fx">MatchSetup</a>&nbsp;setup)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;httyd.fx.FieldSelectScreen.FieldCard&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCards()" class="member-name-link">getCards</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.control.Label</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getInfo()" class="member-name-link">getInfo</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../model/field/BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPicks()" class="member-name-link">getPicks</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="MatchSetup.html" title="class in httyd.fx">MatchSetup</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSetup()" class="member-name-link">getSetup</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStartButton()" class="member-name-link">getStartButton</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepare(httyd.fx.MatchSetup)" class="member-name-link">prepare</a><wbr>(<a href="MatchSetup.html" title="class in httyd.fx">MatchSetup</a>&nbsp;setup)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Stores the choices made so far and clears the battlefield picks.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSetup(httyd.fx.MatchSetup)" class="member-name-link">setSetup</a><wbr>(<a href="MatchSetup.html" title="class in httyd.fx">MatchSetup</a>&nbsp;setup)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-httyd.fx.ScreenPane">Methods inherited from class&nbsp;<a href="ScreenPane.html#method-summary" title="class in httyd.fx">ScreenPane</a></h3>
-<code><a href="ScreenPane.html#header(java.lang.String,java.lang.String,java.lang.Runnable)" title="header(String, String, Runnable)">header</a>, <a href="ScreenPane.html#onHide()" title="onHide()">onHide</a>, <a href="ScreenPane.html#onShow()" title="onShow()">onShow</a></code></div>
+<code><a href="ScreenPane.html#getContent()" title="getContent()">getContent</a>, <a href="ScreenPane.html#getContext()" title="getContext()">getContext</a>, <a href="ScreenPane.html#getWindow()" title="getWindow()">getWindow</a>, <a href="ScreenPane.html#header(java.lang.String,java.lang.String,java.lang.Runnable)" title="header(String, String, Runnable)">header</a>, <a href="ScreenPane.html#onHide()" title="onHide()">onHide</a>, <a href="ScreenPane.html#onShow()" title="onShow()">onShow</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-javafx.scene.layout.StackPane">Methods inherited from class&nbsp;javafx.scene.layout.StackPane</h3>
 <code>alignmentProperty, clearConstraints, computeMinHeight, computeMinWidth, computePrefHeight, computePrefWidth, getAlignment, getAlignment, getClassCssMetaData, getContentBias, getCssMetaData, getMargin, layoutChildren, requestLayout, setAlignment, setAlignment, setMargin</code></div>
@@ -236,6 +257,78 @@ drawn from these three.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>setup</code> - the player's team, items and difficulty</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getCards()">
+<h3>getCards</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;httyd.fx.FieldSelectScreen.FieldCard&gt;</span>&nbsp;<span class="element-name">getCards</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the cards</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getPicks()">
+<h3>getPicks</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/field/BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a>&gt;</span>&nbsp;<span class="element-name">getPicks</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the picks</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getInfo()">
+<h3>getInfo</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">getInfo</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the info</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getStartButton()">
+<h3>getStartButton</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></span>&nbsp;<span class="element-name">getStartButton</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the startButton</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getSetup()">
+<h3>getSetup</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="MatchSetup.html" title="class in httyd.fx">MatchSetup</a></span>&nbsp;<span class="element-name">getSetup</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the setup</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setSetup(httyd.fx.MatchSetup)">
+<h3>setSetup</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setSetup</span><wbr><span class="parameters">(<a href="MatchSetup.html" title="class in httyd.fx">MatchSetup</a>&nbsp;setup)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>setup</code> - the new setup</dd>
 </dl>
 </div>
 </section>

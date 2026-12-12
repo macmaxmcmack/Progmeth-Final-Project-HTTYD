@@ -18,25 +18,6 @@ public interface PassiveSkill {
     String getDescription();
 
     /**
-     * Called when the dragon enters the battlefield.
-     *
-     * @param self the dragon owning the passive
-     * @param log  the battle log
-     */
-    void onSwitchIn(Combatant self, BattleLog log);
-
-    /**
-     * Called at the start of the owner's turn.
-     *
-     * @param self the dragon owning the passive
-     * @param log  the battle log
-     */
-    void onTurnStart(Combatant self, BattleLog log);
-
-    /** @return extra dodge chance in percent */
-    double dodgeBonus(Combatant self);
-
-    /**
      * Flat bonus added to one of the owner's stats.
      *
      * @param self the owner
@@ -65,13 +46,7 @@ public interface PassiveSkill {
      * @param crit true if the hit is critical
      * @return damage multiplier for the damage the owner receives
      */
-    double incomingDamageMultiplier(MoveKind kind, boolean crit);
-
-    /**
-     * @param kind the kind of move the owner uses
-     * @return extra critical chance from 0 to 1
-     */
-    double critChanceBonus(MoveKind kind);
+    double incomingDamageMultiplier(MoveKind kind);
 
     /** @return true if the owner's attacks can never be dodged */
     boolean attacksIgnoreDodge();
@@ -89,15 +64,6 @@ public interface PassiveSkill {
      * @return additional effects, possibly empty
      */
     List<MoveEffect> extraEffects(MoveKind kind);
-
-    /**
-     * Called after the owner used a move.
-     *
-     * @param self the owner
-     * @param kind the move kind
-     * @param log  the battle log
-     */
-    void onMoveUsed(Combatant self, MoveKind kind, BattleLog log);
 
     /**
      * Called after the owner received damage.

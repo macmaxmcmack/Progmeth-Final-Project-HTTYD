@@ -19,7 +19,7 @@ public class DragonTile extends Canvas {
 
     private final OwnedDragon dragon;
     private boolean selected;
-    private boolean hover;
+    private boolean hovered;
     private boolean dimmed;
     private int badge;
 
@@ -32,11 +32,11 @@ public class DragonTile extends Canvas {
         this.dragon = dragon;
         setCursor(Cursor.HAND);
         setOnMouseEntered(e -> {
-            hover = true;
+            hovered = true;
             redraw();
         });
         setOnMouseExited(e -> {
-            hover = false;
+            hovered = false;
             redraw();
         });
         setOnMouseClicked(e -> {
@@ -79,7 +79,7 @@ public class DragonTile extends Canvas {
         g.clearRect(0, 0, w, h);
         g.setFill(selected ? Theme.GOLD : Theme.INK);
         g.fillRect(0, 0, w, h);
-        g.setFill(hover ? Theme.mix(Theme.PAPER, Color.WHITE, 0.5) : Theme.PAPER);
+        g.setFill(hovered ? Theme.mix(Theme.PAPER, Color.WHITE, 0.5) : Theme.PAPER);
         double inset = selected ? 5 : 3;
         g.fillRect(inset, inset, w - 2 * inset, h - 2 * inset);
         g.setFill(classColor);
@@ -113,5 +113,32 @@ public class DragonTile extends Canvas {
             g.setFill(Color.rgb(40, 44, 58, 150 / 255.0));
             g.fillRect(0, 0, w, h);
         }
+    }
+
+    /** @return the selected */
+    public boolean isSelected() {
+        return selected;
+    }
+
+
+
+    /** @return the dimmed */
+    public boolean isDimmed() {
+        return dimmed;
+    }
+
+    /** @return the badge */
+    public int getBadge() {
+        return badge;
+    }
+
+    /** @return the hovered */
+    public boolean isHovered() {
+        return hovered;
+    }
+
+    /** @param hovered the new hovered */
+    public void setHovered(boolean hovered) {
+        this.hovered = hovered;
     }
 }

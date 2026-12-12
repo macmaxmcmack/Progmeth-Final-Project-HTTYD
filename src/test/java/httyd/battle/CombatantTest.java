@@ -22,7 +22,7 @@ class CombatantTest {
     @BeforeEach
     void setUp() {
         strike = new Combatant(Side.PLAYER, TestData.owned(1, TestData.basic("strike", DragonClass.STRIKE)));
-        boulder = new Combatant(Side.OPPONENT, TestData.owned(2, TestData.basic("boulder", DragonClass.BOULDER)));
+        boulder = new Combatant(Side.OPPONENT, TestData.owned(2, TestData.basic("boulder", DragonClass.TIDAL)));
         log = new BattleLog();
     }
 
@@ -146,16 +146,5 @@ class CombatantTest {
         assertEquals(GameRules.ULTIMATE_CHARGE_NEEDED, strike.getUltimateCharge());
         strike.resetCharge();
         assertFalse(strike.isUltimateReady());
-    }
-
-    @Test
-    void dodgeBonusLastsItsTurns() {
-        strike.addDodgeBonus(25, 2);
-        assertEquals(25.0, strike.getDodgeBonus(), 1e-9);
-        strike.endOwnTurn(log);
-        strike.endOwnTurn(log);
-        assertEquals(25.0, strike.getDodgeBonus(), 1e-9);
-        strike.endOwnTurn(log);
-        assertEquals(0.0, strike.getDodgeBonus(), 1e-9);
     }
 }

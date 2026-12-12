@@ -31,4 +31,9 @@ public class HealItem extends Item {
         log.heal(target, healed);
         return true;
     }
+
+    /** @return the percent */
+    public double getPercent() {
+        return percent;
+    }
 }

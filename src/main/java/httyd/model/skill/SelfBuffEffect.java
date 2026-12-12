@@ -29,4 +29,24 @@ public class SelfBuffEffect extends BaseMoveEffect {
         ctx.getLog().status(ctx.getAttacker(), ctx.getAttacker().getName() + " "
                 + stat.getDisplayName() + " increased");
     }
+
+    /** @return the stat */
+    public Stat getStat() {
+        return stat;
+    }
+
+    /** @return the flat */
+    public int getFlat() {
+        return flat;
+    }
+
+    /** @return the percent */
+    public double getPercent() {
+        return percent;
+    }
+
+    /** @return the turns */
+    public int getTurns() {
+        return turns;
+    }
 }

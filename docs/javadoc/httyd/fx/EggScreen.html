@@ -66,6 +66,23 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#onShow()" tabindex="0">onShow()</a></li>
 <li><a href="#onHide()" tabindex="0">onHide()</a></li>
+<li><a href="#getStage()" tabindex="0">getStage()</a></li>
+<li><a href="#getDetail()" tabindex="0">getDetail()</a></li>
+<li><a href="#getOpenButton()" tabindex="0">getOpenButton()</a></li>
+<li><a href="#getMultiButton()" tabindex="0">getMultiButton()</a></li>
+<li><a href="#getTimer()" tabindex="0">getTimer()</a></li>
+<li><a href="#getPhase()" tabindex="0">getPhase()</a></li>
+<li><a href="#setPhase(int)" tabindex="0">setPhase(int)</a></li>
+<li><a href="#getPhaseStart()" tabindex="0">getPhaseStart()</a></li>
+<li><a href="#setPhaseStart(long)" tabindex="0">setPhaseStart(long)</a></li>
+<li><a href="#getLastCrack()" tabindex="0">getLastCrack()</a></li>
+<li><a href="#setLastCrack(int)" tabindex="0">setLastCrack(int)</a></li>
+<li><a href="#getHatched()" tabindex="0">getHatched()</a></li>
+<li><a href="#setHatched(java.util.List)" tabindex="0">setHatched(List)</a></li>
+<li><a href="#getNewSpecies()" tabindex="0">getNewSpecies()</a></li>
+<li><a href="#setNewSpecies(java.util.List)" tabindex="0">setNewSpecies(List)</a></li>
+<li><a href="#getSelectedIndex()" tabindex="0">getSelectedIndex()</a></li>
+<li><a href="#setSelectedIndex(int)" tabindex="0">setSelectedIndex(int)</a></li>
 </ol>
 </li>
 </ol>
@@ -127,9 +144,6 @@ loadScripts(document, 'script');</script>
 <section class="field-summary" id="field-summary">
 <h2>Field Summary</h2>
 <div class="inherited-list">
-<h3 id="fields-inherited-from-class-httyd.fx.ScreenPane">Fields inherited from class&nbsp;<a href="ScreenPane.html#field-summary" title="class in httyd.fx">ScreenPane</a></h3>
-<code><a href="ScreenPane.html#content">content</a>, <a href="ScreenPane.html#context">context</a>, <a href="ScreenPane.html#window">window</a></code></div>
-<div class="inherited-list">
 <h3 id="fields-inherited-from-class-javafx.scene.layout.Region">Fields inherited from class&nbsp;javafx.scene.layout.Region</h3>
 <code>USE_COMPUTED_SIZE, USE_PREF_SIZE</code></div>
 <div class="inherited-list">
@@ -162,22 +176,73 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onHide()" class="member-name-link">onHide</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DragonDetailPane.html" title="class in httyd.fx">DragonDetailPane</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDetail()" class="member-name-link">getDetail</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../model/dragon/OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHatched()" class="member-name-link">getHatched</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLastCrack()" class="member-name-link">getLastCrack</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMultiButton()" class="member-name-link">getMultiButton</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNewSpecies()" class="member-name-link">getNewSpecies</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOpenButton()" class="member-name-link">getOpenButton</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPhase()" class="member-name-link">getPhase</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPhaseStart()" class="member-name-link">getPhaseStart</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSelectedIndex()" class="member-name-link">getSelectedIndex</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.canvas.Canvas</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStage()" class="member-name-link">getStage</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.animation.AnimationTimer</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTimer()" class="member-name-link">getTimer</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onHide()" class="member-name-link">onHide</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Called when another screen replaces this one, to stop animation timers.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onShow()" class="member-name-link">onShow</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onShow()" class="member-name-link">onShow</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Called every time the screen is shown, to refresh its data.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHatched(java.util.List)" class="member-name-link">setHatched</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/dragon/OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a>&gt;&nbsp;hatched)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setLastCrack(int)" class="member-name-link">setLastCrack</a><wbr>(int&nbsp;lastCrack)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setNewSpecies(java.util.List)" class="member-name-link">setNewSpecies</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>&gt;&nbsp;newSpecies)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPhase(int)" class="member-name-link">setPhase</a><wbr>(int&nbsp;phase)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPhaseStart(long)" class="member-name-link">setPhaseStart</a><wbr>(long&nbsp;phaseStart)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSelectedIndex(int)" class="member-name-link">setSelectedIndex</a><wbr>(int&nbsp;selectedIndex)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-httyd.fx.ScreenPane">Methods inherited from class&nbsp;<a href="ScreenPane.html#method-summary" title="class in httyd.fx">ScreenPane</a></h3>
-<code><a href="ScreenPane.html#header(java.lang.String,java.lang.String,java.lang.Runnable)" title="header(String, String, Runnable)">header</a></code></div>
+<code><a href="ScreenPane.html#getContent()" title="getContent()">getContent</a>, <a href="ScreenPane.html#getContext()" title="getContext()">getContext</a>, <a href="ScreenPane.html#getWindow()" title="getWindow()">getWindow</a>, <a href="ScreenPane.html#header(java.lang.String,java.lang.String,java.lang.Runnable)" title="header(String, String, Runnable)">header</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-javafx.scene.layout.StackPane">Methods inherited from class&nbsp;javafx.scene.layout.StackPane</h3>
 <code>alignmentProperty, clearConstraints, computeMinHeight, computeMinWidth, computePrefHeight, computePrefWidth, getAlignment, getAlignment, getClassCssMetaData, getContentBias, getCssMetaData, getMargin, layoutChildren, requestLayout, setAlignment, setAlignment, setMargin</code></div>
@@ -256,6 +321,210 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="ScreenPane.html#onHide()">onHide</a></code>&nbsp;in class&nbsp;<code><a href="ScreenPane.html" title="class in httyd.fx">ScreenPane</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getStage()">
+<h3>getStage</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.canvas.Canvas</span>&nbsp;<span class="element-name">getStage</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the stage</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getDetail()">
+<h3>getDetail</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DragonDetailPane.html" title="class in httyd.fx">DragonDetailPane</a></span>&nbsp;<span class="element-name">getDetail</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the detail</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getOpenButton()">
+<h3>getOpenButton</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></span>&nbsp;<span class="element-name">getOpenButton</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the openButton</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getMultiButton()">
+<h3>getMultiButton</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></span>&nbsp;<span class="element-name">getMultiButton</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the multiButton</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getTimer()">
+<h3>getTimer</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.animation.AnimationTimer</span>&nbsp;<span class="element-name">getTimer</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the timer</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getPhase()">
+<h3>getPhase</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getPhase</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the phase</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setPhase(int)">
+<h3>setPhase</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setPhase</span><wbr><span class="parameters">(int&nbsp;phase)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>phase</code> - the new phase</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getPhaseStart()">
+<h3>getPhaseStart</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">getPhaseStart</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the phaseStart</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setPhaseStart(long)">
+<h3>setPhaseStart</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setPhaseStart</span><wbr><span class="parameters">(long&nbsp;phaseStart)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>phaseStart</code> - the new phaseStart</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getLastCrack()">
+<h3>getLastCrack</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getLastCrack</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the lastCrack</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setLastCrack(int)">
+<h3>setLastCrack</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setLastCrack</span><wbr><span class="parameters">(int&nbsp;lastCrack)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>lastCrack</code> - the new lastCrack</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getHatched()">
+<h3>getHatched</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/dragon/OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a>&gt;</span>&nbsp;<span class="element-name">getHatched</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the hatched</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setHatched(java.util.List)">
+<h3>setHatched</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setHatched</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/dragon/OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a>&gt;&nbsp;hatched)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>hatched</code> - the new hatched</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getNewSpecies()">
+<h3>getNewSpecies</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>&gt;</span>&nbsp;<span class="element-name">getNewSpecies</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the newSpecies</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setNewSpecies(java.util.List)">
+<h3>setNewSpecies</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setNewSpecies</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>&gt;&nbsp;newSpecies)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>newSpecies</code> - the new newSpecies</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getSelectedIndex()">
+<h3>getSelectedIndex</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getSelectedIndex</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the selectedIndex</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setSelectedIndex(int)">
+<h3>setSelectedIndex</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setSelectedIndex</span><wbr><span class="parameters">(int&nbsp;selectedIndex)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>selectedIndex</code> - the new selectedIndex</dd>
 </dl>
 </div>
 </section>

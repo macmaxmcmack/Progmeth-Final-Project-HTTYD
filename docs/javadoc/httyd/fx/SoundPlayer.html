@@ -84,6 +84,11 @@ loadScripts(document, 'script');</script>
 <li><a href="#play(int)" tabindex="0">play(int)</a></li>
 <li><a href="#startMusic()" tabindex="0">startMusic()</a></li>
 <li><a href="#stopMusic()" tabindex="0">stopMusic()</a></li>
+<li><a href="#getEffects()" tabindex="0">getEffects()</a></li>
+<li><a href="#getMusic()" tabindex="0">getMusic()</a></li>
+<li><a href="#setMusic(javafx.scene.media.AudioClip)" tabindex="0">setMusic(AudioClip)</a></li>
+<li><a href="#isMusicPlaying()" tabindex="0">isMusicPlaying()</a></li>
+<li><a href="#setMusicPlaying(boolean)" tabindex="0">setMusicPlaying(boolean)</a></li>
 </ol>
 </li>
 </ol>
@@ -206,27 +211,42 @@ the game simply stays silent.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isMuted()" class="member-name-link">isMuted</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.media.AudioClip[]</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEffects()" class="member-name-link">getEffects</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#play(int)" class="member-name-link">play</a><wbr>(int&nbsp;sound)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.media.AudioClip</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMusic()" class="member-name-link">getMusic</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isMusicPlaying()" class="member-name-link">isMusicPlaying</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isMuted()" class="member-name-link">isMuted</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#play(int)" class="member-name-link">play</a><wbr>(int&nbsp;sound)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Plays a sound effect once.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setMusic(javafx.scene.media.AudioClip)" class="member-name-link">setMusic</a><wbr>(javafx.scene.media.AudioClip&nbsp;music)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setMuted(boolean)" class="member-name-link">setMuted</a><wbr>(boolean&nbsp;muted)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setMusicPlaying(boolean)" class="member-name-link">setMusicPlaying</a><wbr>(boolean&nbsp;musicPlaying)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setMuted(boolean)" class="member-name-link">setMuted</a><wbr>(boolean&nbsp;muted)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Switches sound on or off.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startMusic()" class="member-name-link">startMusic</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startMusic()" class="member-name-link">startMusic</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Starts the looping background music.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stopMusic()" class="member-name-link">stopMusic</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stopMusic()" class="member-name-link">stopMusic</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Stops the background music.</div>
 </div>
 </div>
@@ -528,6 +548,66 @@ the game simply stays silent.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">stopMusic</span>()</div>
 <div class="block">Stops the background music.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getEffects()">
+<h3>getEffects</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.media.AudioClip[]</span>&nbsp;<span class="element-name">getEffects</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the effects</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getMusic()">
+<h3>getMusic</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.media.AudioClip</span>&nbsp;<span class="element-name">getMusic</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the music</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setMusic(javafx.scene.media.AudioClip)">
+<h3>setMusic</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setMusic</span><wbr><span class="parameters">(javafx.scene.media.AudioClip&nbsp;music)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>music</code> - the new music</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isMusicPlaying()">
+<h3>isMusicPlaying</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isMusicPlaying</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the musicPlaying</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setMusicPlaying(boolean)">
+<h3>setMusicPlaying</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setMusicPlaying</span><wbr><span class="parameters">(boolean&nbsp;musicPlaying)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>musicPlaying</code> - the new musicPlaying</dd>
+</dl>
 </div>
 </section>
 </li>

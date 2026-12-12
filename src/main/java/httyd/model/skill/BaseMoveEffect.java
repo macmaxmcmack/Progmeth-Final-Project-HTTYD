@@ -9,10 +9,6 @@ import httyd.battle.AttackContext;
 public abstract class BaseMoveEffect implements MoveEffect {
 
     @Override
-    public void modifyAttack(AttackContext ctx) {
-    }
-
-    @Override
     public void onUse(AttackContext ctx) {
     }
 

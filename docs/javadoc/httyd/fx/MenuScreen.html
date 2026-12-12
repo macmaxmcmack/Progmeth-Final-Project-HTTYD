@@ -66,6 +66,13 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#onShow()" tabindex="0">onShow()</a></li>
 <li><a href="#onHide()" tabindex="0">onHide()</a></li>
+<li><a href="#getSoundButton()" tabindex="0">getSoundButton()</a></li>
+<li><a href="#getInfo()" tabindex="0">getInfo()</a></li>
+<li><a href="#getFlyers()" tabindex="0">getFlyers()</a></li>
+<li><a href="#getDragons()" tabindex="0">getDragons()</a></li>
+<li><a href="#getAnimation()" tabindex="0">getAnimation()</a></li>
+<li><a href="#getShowcase()" tabindex="0">getShowcase()</a></li>
+<li><a href="#setShowcase(httyd.model.dragon.DragonSpecies%5B%5D)" tabindex="0">setShowcase(DragonSpecies[])</a></li>
 </ol>
 </li>
 </ol>
@@ -127,9 +134,6 @@ loadScripts(document, 'script');</script>
 <section class="field-summary" id="field-summary">
 <h2>Field Summary</h2>
 <div class="inherited-list">
-<h3 id="fields-inherited-from-class-httyd.fx.ScreenPane">Fields inherited from class&nbsp;<a href="ScreenPane.html#field-summary" title="class in httyd.fx">ScreenPane</a></h3>
-<code><a href="ScreenPane.html#content">content</a>, <a href="ScreenPane.html#context">context</a>, <a href="ScreenPane.html#window">window</a></code></div>
-<div class="inherited-list">
 <h3 id="fields-inherited-from-class-javafx.scene.layout.Region">Fields inherited from class&nbsp;javafx.scene.layout.Region</h3>
 <code>USE_COMPUTED_SIZE, USE_PREF_SIZE</code></div>
 <div class="inherited-list">
@@ -162,6 +166,24 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.animation.AnimationTimer</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAnimation()" class="member-name-link">getAnimation</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.image.ImageView[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDragons()" class="member-name-link">getDragons</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.layout.Pane</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFlyers()" class="member-name-link">getFlyers</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.control.Label</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getInfo()" class="member-name-link">getInfo</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>[]</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getShowcase()" class="member-name-link">getShowcase</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSoundButton()" class="member-name-link">getSoundButton</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onHide()" class="member-name-link">onHide</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -172,12 +194,15 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Called every time the screen is shown, to refresh its data.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setShowcase(httyd.model.dragon.DragonSpecies%5B%5D)" class="member-name-link">setShowcase</a><wbr>(<a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>[]&nbsp;showcase)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-httyd.fx.ScreenPane">Methods inherited from class&nbsp;<a href="ScreenPane.html#method-summary" title="class in httyd.fx">ScreenPane</a></h3>
-<code><a href="ScreenPane.html#header(java.lang.String,java.lang.String,java.lang.Runnable)" title="header(String, String, Runnable)">header</a></code></div>
+<code><a href="ScreenPane.html#getContent()" title="getContent()">getContent</a>, <a href="ScreenPane.html#getContext()" title="getContext()">getContext</a>, <a href="ScreenPane.html#getWindow()" title="getWindow()">getWindow</a>, <a href="ScreenPane.html#header(java.lang.String,java.lang.String,java.lang.Runnable)" title="header(String, String, Runnable)">header</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-javafx.scene.layout.StackPane">Methods inherited from class&nbsp;javafx.scene.layout.StackPane</h3>
 <code>alignmentProperty, clearConstraints, computeMinHeight, computeMinWidth, computePrefHeight, computePrefWidth, getAlignment, getAlignment, getClassCssMetaData, getContentBias, getCssMetaData, getMargin, layoutChildren, requestLayout, setAlignment, setAlignment, setMargin</code></div>
@@ -256,6 +281,90 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="ScreenPane.html#onHide()">onHide</a></code>&nbsp;in class&nbsp;<code><a href="ScreenPane.html" title="class in httyd.fx">ScreenPane</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getSoundButton()">
+<h3>getSoundButton</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></span>&nbsp;<span class="element-name">getSoundButton</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the soundButton</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getInfo()">
+<h3>getInfo</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">getInfo</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the info</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getFlyers()">
+<h3>getFlyers</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.layout.Pane</span>&nbsp;<span class="element-name">getFlyers</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the flyers</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getDragons()">
+<h3>getDragons</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.image.ImageView[]</span>&nbsp;<span class="element-name">getDragons</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the dragons</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getAnimation()">
+<h3>getAnimation</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.animation.AnimationTimer</span>&nbsp;<span class="element-name">getAnimation</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the animation</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getShowcase()">
+<h3>getShowcase</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>[]</span>&nbsp;<span class="element-name">getShowcase</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the showcase</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setShowcase(httyd.model.dragon.DragonSpecies[])">
+<h3>setShowcase</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setShowcase</span><wbr><span class="parameters">(<a href="../model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a>[]&nbsp;showcase)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>showcase</code> - the new showcase</dd>
 </dl>
 </div>
 </section>

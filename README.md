@@ -2,7 +2,7 @@
 
 A turn-based, Pokémon-style battle game themed on *How to Train Your Dragon*, written in **Java 21+ / JavaFX**.
 Course project for 2110215 Programming Methodology. Hatch dragon eggs with the coins you win, build a team
-of 3 from 28 dragons, and fight a bot on three difficulty levels across 7 battlefields with trainer items.
+of 3 from 14 dragons in 3 classes, and fight a bot on three difficulty levels across 4 battlefields with trainer items.
 Progress is saved automatically.
 
 The code uses only what the course teaches: classes, inheritance, abstract classes, interfaces, `static final` constants,
@@ -35,7 +35,7 @@ JavaFX (Windows, Linux and Apple Silicon macOS) is bundled inside the jar, so no
 - [What changed in the course-scope version](docs/changes-course-scope.md)
 - [User manual](docs/user-manual.md)
 - [Design notes: OOP summary for the report](docs/design-notes.md)
-- [All 28 dragons with stats and moves](docs/dragons-reference.md)
+- [All 14 dragons with stats and moves](docs/dragons-reference.md)
 - [10-minute presentation script](docs/presentation-outline.md)
 - UML diagrams: [`docs/uml/`](docs/uml) (generated from the compiled classes by `docs/uml/make_uml.py`; needs Graphviz)
 - JavaDoc: [`docs/javadoc/index.html`](docs/javadoc/index.html). Enable GitHub Pages on the `/docs` folder and the link becomes
@@ -51,10 +51,10 @@ src/main/java/httyd/
   data/    DragonRepository, GachaService, Profile, SaveManager
   fx/      JavaFX: every screen, Canvas drawing and sound
   app/     Main
-src/main/resources/data/dragons.csv     <- 28 dragons
+src/main/resources/data/dragons.csv     <- 14 dragons
 src/main/resources/sprites/<id>.png     <- dragon pictures
 src/main/resources/sounds/<name>.wav    <- sound effects and music
-src/test/java/httyd/                    <- JUnit 5 (133 tests in 19 test classes)
+src/test/java/httyd/                    <- JUnit 5 (124 tests in 19 test classes)
 ```
 
 ## Coins

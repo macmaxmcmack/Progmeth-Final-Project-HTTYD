@@ -29,34 +29,20 @@ public final class PassiveFactory {
         String n = name;
         String d = description;
         String code = p[0].toUpperCase();
-        if (code.equals("DODGE")) {
-            return new Passives.DodgeUp(n, d, num(p, 1), (int) num(p, 2));
-        } else if (code.equals("REFLECT_DMG")) {
-            return new Passives.ReflectDamage(n, d, num(p, 1));
-        } else if (code.equals("REFLECT_ATK")) {
-            return new Passives.ReflectAttack(n, d, num(p, 1));
-        } else if (code.equals("CONDUCTOR")) {
+        if (code.equals("CONDUCTOR")) {
             return new Passives.Conductor(n, d, (int) num(p, 1));
-        } else if (code.equals("CRIT_RESIST")) {
-            return new Passives.CritResist(n, d, num(p, 1));
         } else if (code.equals("AURA")) {
             return new Passives.Aura(n, d, Stat.parse(p[1]), num(p, 2));
-        } else if (code.equals("SPARKS")) {
-            return new Passives.SparksJet(n, d, (int) num(p, 1), (int) num(p, 2));
         } else if (code.equals("DEF_STACK")) {
             return new Passives.DefStack(n, d, (int) num(p, 1), (int) num(p, 2));
         } else if (code.equals("REDUCE_ALL")) {
             return new Passives.DamageReduction(n, d, num(p, 1));
-        } else if (code.equals("LAZY")) {
-            return new Passives.LazySlumber(n, d, num(p, 1));
         } else if (code.equals("NEVER_DODGED")) {
             return new Passives.NeverDodged(n, d);
         } else if (code.equals("LOWHP_DEF")) {
             return new Passives.LowHpDefense(n, d, (int) num(p, 1), num(p, 2));
         } else if (code.equals("FASTER_ATK")) {
             return new Passives.FasterAttack(n, d, (int) num(p, 1));
-        } else if (code.equals("TYPELESS_CRIT")) {
-            return new Passives.TypelessCrit(n, d, num(p, 1));
         } else if (code.equals("IMMUNE")) {
             return new Passives.DebuffImmunity(n, d, Stat.parse(p[1]));
         } else if (code.equals("POISON_SIG")) {

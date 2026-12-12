@@ -4,44 +4,29 @@ import httyd.model.dragon.DragonClass;
 import httyd.model.dragon.Stat;
 
 /**
- * The seven battlefields. Each one buffs some dragon classes and debuffs others.
+ * The four battlefields. Each one buffs some dragon classes and debuffs others.
  * <p>
  * Each battlefield is a fixed object made once in this class (the constructor is private), so
  * battlefields can be compared with {@code ==}.
  */
 public final class BattlefieldType {
-    /** Battlefield number 0. */
+    /** Neutral battlefield. */
     public static final BattlefieldType PLAINS = new BattlefieldType(0, "Open Plains", "Plains",
             "No buffs or debuffs. A pure test of skill",
             new DragonClass[0], 0, 0, 0, new DragonClass[0], Stat.ATK, 0);
-    /** Battlefield number 1. */
-    public static final BattlefieldType THUNDERSTORM_PEAK = new BattlefieldType(1, "Thunderstorm Peak", "Thunderstorm Peak",
-            "Strike: Atk +15%, Spd +10% | Boulder: Def -10%",
+    /** Home of the Strike class. */
+    public static final BattlefieldType THUNDERSTORM_PEAK = new BattlefieldType(1, "Thunderstorm Peak",
+            "Thunderstorm Peak", "Strike: Atk +15%, Spd +10% | Tidal: Def -10%",
             new DragonClass[] {DragonClass.STRIKE}, 0.15, 0, 0.10,
-            new DragonClass[] {DragonClass.BOULDER}, Stat.DEF, -0.10);
-    /** Battlefield number 2. */
-    public static final BattlefieldType VOLCANO_CRATER = new BattlefieldType(2, "Volcano Crater", "Volcano Crater",
-            "Stoker: Atk +15%, Spd +10% | Tidal: Def -10%",
-            new DragonClass[] {DragonClass.STOKER}, 0.15, 0, 0.10,
             new DragonClass[] {DragonClass.TIDAL}, Stat.DEF, -0.10);
-    /** Battlefield number 3. */
-    public static final BattlefieldType DEEP_CAVE = new BattlefieldType(3, "Deep Cave", "Deep Cave",
-            "Boulder: Atk +15%, Def +15% | Sharp: Spd -10%",
-            new DragonClass[] {DragonClass.BOULDER}, 0.15, 0.15, 0,
-            new DragonClass[] {DragonClass.SHARP}, Stat.SPD, -0.10);
-    /** Battlefield number 4. */
-    public static final BattlefieldType DEEP_FOREST = new BattlefieldType(4, "Deep Forest", "Deep Forest",
-            "Tracker & Sharp: Atk +15%, Spd +10% | Boulder: Spd -10%",
-            new DragonClass[] {DragonClass.TRACKER, DragonClass.SHARP}, 0.15, 0, 0.10,
-            new DragonClass[] {DragonClass.BOULDER}, Stat.SPD, -0.10);
-    /** Battlefield number 5. */
-    public static final BattlefieldType TOXIC_RUINS = new BattlefieldType(5, "Toxic Ruins", "Toxic Ruins",
-            "Mystery: Atk +15%, Spd +10% | Sharp: Def -10%",
-            new DragonClass[] {DragonClass.MYSTERY}, 0.15, 0, 0.10,
-            new DragonClass[] {DragonClass.SHARP}, Stat.DEF, -0.10);
-    /** Battlefield number 6. */
-    public static final BattlefieldType OPEN_OCEAN = new BattlefieldType(6, "Open Ocean", "Open Ocean",
-            "Tidal: Atk +15%, Spd +10% | Stoker: Atk -10%",
+    /** Home of the Stoker class. */
+    public static final BattlefieldType VOLCANO_CRATER = new BattlefieldType(2, "Volcano Crater",
+            "Volcano Crater", "Stoker: Atk +15%, Spd +10% | Strike: Def -10%",
+            new DragonClass[] {DragonClass.STOKER}, 0.15, 0, 0.10,
+            new DragonClass[] {DragonClass.STRIKE}, Stat.DEF, -0.10);
+    /** Home of the Tidal class. */
+    public static final BattlefieldType OPEN_OCEAN = new BattlefieldType(3, "Open Ocean",
+            "Open Ocean", "Tidal: Atk +15%, Spd +10% | Stoker: Atk -10%",
             new DragonClass[] {DragonClass.TIDAL}, 0.15, 0, 0.10,
             new DragonClass[] {DragonClass.STOKER}, Stat.ATK, -0.10);
 
@@ -73,13 +58,12 @@ public final class BattlefieldType {
         this.debuffValue = debuffValue;
     }
 
-    /** @return all seven battlefields */
+    /** @return all four battlefields */
     public static BattlefieldType[] all() {
-        return new BattlefieldType[] {PLAINS, THUNDERSTORM_PEAK, VOLCANO_CRATER, DEEP_CAVE, DEEP_FOREST,
-            TOXIC_RUINS, OPEN_OCEAN};
+        return new BattlefieldType[] {PLAINS, THUNDERSTORM_PEAK, VOLCANO_CRATER, OPEN_OCEAN};
     }
 
-    /** @return 0 to 6, the position in {@link #all()} */
+    /** @return 0 to 3, the position in {@link #all()} */
     public int getIndex() {
         return index;
     }
@@ -149,14 +133,43 @@ public final class BattlefieldType {
             return THUNDERSTORM_PEAK;
         } else if (dragonClass == DragonClass.STOKER) {
             return VOLCANO_CRATER;
-        } else if (dragonClass == DragonClass.BOULDER) {
-            return DEEP_CAVE;
-        } else if (dragonClass == DragonClass.TRACKER || dragonClass == DragonClass.SHARP) {
-            return DEEP_FOREST;
-        } else if (dragonClass == DragonClass.MYSTERY) {
-            return TOXIC_RUINS;
         } else {
             return OPEN_OCEAN;
         }
+    }
+
+    /** @return the buffed */
+    public DragonClass[] getBuffed() {
+        return buffed;
+    }
+
+    /** @return the buffAtk */
+    public double getBuffAtk() {
+        return buffAtk;
+    }
+
+    /** @return the buffDef */
+    public double getBuffDef() {
+        return buffDef;
+    }
+
+    /** @return the buffSpd */
+    public double getBuffSpd() {
+        return buffSpd;
+    }
+
+    /** @return the debuffed */
+    public DragonClass[] getDebuffed() {
+        return debuffed;
+    }
+
+    /** @return the debuffStat */
+    public Stat getDebuffStat() {
+        return debuffStat;
+    }
+
+    /** @return the debuffValue */
+    public double getDebuffValue() {
+        return debuffValue;
     }
 }

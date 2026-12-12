@@ -151,4 +151,59 @@ public final class GameWindow {
     public Stage getStage() {
         return stage;
     }
+
+    /** @return the context */
+    public GameContext getContext() {
+        return context;
+    }
+
+    /** @return the area */
+    public StackPane getArea() {
+        return area;
+    }
+
+    /** @return the menu */
+    public MenuScreen getMenu() {
+        return menu;
+    }
+
+    /** @return the egg */
+    public EggScreen getEgg() {
+        return egg;
+    }
+
+    /** @return the collection */
+    public CollectionScreen getCollection() {
+        return collection;
+    }
+
+    /** @return the teamSelect */
+    public TeamSelectScreen getTeamSelect() {
+        return teamSelect;
+    }
+
+    /** @return the fieldSelect */
+    public FieldSelectScreen getFieldSelect() {
+        return fieldSelect;
+    }
+
+    /** @return the battle */
+    public BattleScreen getBattle() {
+        return battle;
+    }
+
+    /** @return the howTo */
+    public HowToScreen getHowTo() {
+        return howTo;
+    }
+
+    /** @return the current */
+    public ScreenPane getCurrent() {
+        return current;
+    }
+
+    /** @param current the new current */
+    public void setCurrent(ScreenPane current) {
+        this.current = current;
+    }
 }

@@ -66,6 +66,9 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#setDragon(httyd.model.dragon.OwnedDragon)" tabindex="0">setDragon(OwnedDragon)</a></li>
 <li><a href="#setHint(java.lang.String)" tabindex="0">setHint(String)</a></li>
+<li><a href="#getMaxBase()" tabindex="0">getMaxBase()</a></li>
+<li><a href="#getDragon()" tabindex="0">getDragon()</a></li>
+<li><a href="#getHint()" tabindex="0">getHint()</a></li>
 </ol>
 </li>
 </ol>
@@ -142,12 +145,21 @@ three moves.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDragon(httyd.model.dragon.OwnedDragon)" class="member-name-link">setDragon</a><wbr>(<a href="../model/dragon/OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a>&nbsp;dragon)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/dragon/OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDragon()" class="member-name-link">getDragon</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHint()" class="member-name-link">getHint</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int[]</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxBase()" class="member-name-link">getMaxBase</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHint(java.lang.String)" class="member-name-link">setHint</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;hint)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDragon(httyd.model.dragon.OwnedDragon)" class="member-name-link">setDragon</a><wbr>(<a href="../model/dragon/OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a>&nbsp;dragon)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHint(java.lang.String)" class="member-name-link">setHint</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;hint)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -214,6 +226,42 @@ three moves.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>hint</code> - the text shown when no dragon is selected</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getMaxBase()">
+<h3>getMaxBase</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name">getMaxBase</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the maxBase</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getDragon()">
+<h3>getDragon</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/dragon/OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a></span>&nbsp;<span class="element-name">getDragon</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the dragon</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getHint()">
+<h3>getHint</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getHint</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the hint</dd>
 </dl>
 </div>
 </section>

@@ -50,7 +50,7 @@ public class HowToScreen extends ScreenPane {
         "",
         "End of the match",
         "  - If 140 actions pass without a winner, the side with more HP left wins.",
-        "  - If the last dragons of both sides faint at the same time (for example through reflected damage), the match is a draw."
+        "  - If the last dragons of both sides faint at the same time (for example when a burn finishes off the attacker), the match is a draw."
     );
 
     /**
@@ -59,7 +59,7 @@ public class HowToScreen extends ScreenPane {
      */
     public HowToScreen(GameWindow window, GameContext context) {
         super(window, context);
-        content.setTop(header("How to Play", "Main Menu", () -> window.showMenu()));
+        getContent().setTop(header("How to Play", "Main Menu", () -> getWindow().showMenu()));
         Label label = new Label(TEXT);
         label.setFont(Theme.font(17, false));
         label.setTextFill(Theme.INK);
@@ -82,6 +82,6 @@ public class HowToScreen extends ScreenPane {
 
         StackPane holder = new StackPane(scroll);
         holder.setPadding(new Insets(6, 30, 26, 30));
-        content.setCenter(holder);
+        getContent().setCenter(holder);
     }
 }

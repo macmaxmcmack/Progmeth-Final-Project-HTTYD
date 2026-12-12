@@ -41,4 +41,9 @@ public final class Side {
     public String toString() {
         return name;
     }
+
+    /** @return the name */
+    public String getName() {
+        return name;
+    }
 }

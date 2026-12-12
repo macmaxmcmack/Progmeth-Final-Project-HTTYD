@@ -63,15 +63,15 @@ public final class MenuScreen extends ScreenPane {
         heading.setPadding(new Insets(150, 0, 0, 0));
 
         VBox buttons = new VBox(0,
-                button("Battle a Bot", Theme.ACCENT, () -> window.showTeamSelect()),
-                button("Hatch a Dragon Egg", Theme.GOLD.darker(), () -> window.showEgg()),
-                button("Dragon Collection", Theme.ACCENT_2, () -> window.showCollection()),
-                button("How to Play", Theme.rgb(0x5A6FD6), () -> window.showHowTo()));
+                button("Battle a Bot", Theme.ACCENT, () -> getWindow().showTeamSelect()),
+                button("Hatch a Dragon Egg", Theme.GOLD.darker(), () -> getWindow().showEgg()),
+                button("Dragon Collection", Theme.ACCENT_2, () -> getWindow().showCollection()),
+                button("How to Play", Theme.rgb(0x5A6FD6), () -> getWindow().showHowTo()));
         soundButton.setFixedSize(300, 44);
         soundButton.setOnAction(e -> toggleSound());
         VBox.setMargin(soundButton, new Insets(10, 0, 10, 0));
         buttons.getChildren().add(soundButton);
-        buttons.getChildren().add(button("Quit", Theme.rgb(0x7A4A4A), () -> window.quit()));
+        buttons.getChildren().add(button("Quit", Theme.rgb(0x7A4A4A), () -> getWindow().quit()));
         buttons.setAlignment(Pos.BOTTOM_CENTER);
         buttons.setPickOnBounds(false);
         buttons.setPadding(new Insets(0, 0, 40, 0));
@@ -80,7 +80,7 @@ public final class MenuScreen extends ScreenPane {
         layers.setAlignment(Pos.TOP_LEFT);
         StackPane.setAlignment(heading, Pos.TOP_CENTER);
         StackPane.setAlignment(buttons, Pos.BOTTOM_CENTER);
-        content.setCenter(layers);
+        getContent().setCenter(layers);
 
         animation = new AnimationTimer() {
             @Override
@@ -99,14 +99,14 @@ public final class MenuScreen extends ScreenPane {
         RetroButton b = new RetroButton(text, color);
         b.setFixedSize(300, 44);
         b.setOnAction(e -> {
-            context.getSound().play(SoundPlayer.CLICK);
+            getContext().getSound().play(SoundPlayer.CLICK);
             action.run();
         });
         return b;
     }
 
     private void toggleSound() {
-        SoundPlayer sound = context.getSound();
+        SoundPlayer sound = getContext().getSound();
         sound.setMuted(!sound.isMuted());
         if (!sound.isMuted()) {
             sound.startMusic();
@@ -116,8 +116,8 @@ public final class MenuScreen extends ScreenPane {
     }
 
     private void refreshTexts() {
-        soundButton.setText(context.getSound().isMuted() ? "Sound: Off" : "Sound: On");
-        Profile profile = context.getProfile();
+        soundButton.setText(getContext().getSound().isMuted() ? "Sound: Off" : "Sound: On");
+        Profile profile = getContext().getProfile();
         info.setText("Coins " + profile.getCoins() + "   |   Wins " + profile.getWins()
                 + "  Losses " + profile.getLosses() + "  Draws " + profile.getDraws()
                 + "   |   Dragons " + profile.getDragons().size());
@@ -127,9 +127,9 @@ public final class MenuScreen extends ScreenPane {
     public void onShow() {
         refreshTexts();
         if (showcase == null) {
-            showcase = new DragonSpecies[] {context.getRepository().byId("toothless"),
-                    context.getRepository().byId("bewilderbeast"),
-                    context.getRepository().byId("stormfly")};
+            showcase = new DragonSpecies[] {getContext().getRepository().byId("toothless"),
+                    getContext().getRepository().byId("bewilderbeast"),
+                    getContext().getRepository().byId("stormfly")};
             for (int i = 0; i < showcase.length; i++) {
                 Image img = SpriteFactory.dragon(showcase[i], i == 2 ? 3 : 6);
                 ImageView view = new ImageView(img);
@@ -149,5 +149,40 @@ public final class MenuScreen extends ScreenPane {
     @Override
     public void onHide() {
         animation.stop();
+    }
+
+    /** @return the soundButton */
+    public RetroButton getSoundButton() {
+        return soundButton;
+    }
+
+    /** @return the info */
+    public Label getInfo() {
+        return info;
+    }
+
+    /** @return the flyers */
+    public Pane getFlyers() {
+        return flyers;
+    }
+
+    /** @return the dragons */
+    public ImageView[] getDragons() {
+        return dragons;
+    }
+
+    /** @return the animation */
+    public AnimationTimer getAnimation() {
+        return animation;
+    }
+
+    /** @return the showcase */
+    public DragonSpecies[] getShowcase() {
+        return showcase;
+    }
+
+    /** @param showcase the new showcase */
+    public void setShowcase(DragonSpecies[] showcase) {
+        this.showcase = showcase;
     }
 }

@@ -33,7 +33,11 @@ The game was cut down so the team can explain every line, and rewritten to use o
 
 ## Other changes
 - The jar now contains the `.java` sources next to the `.class` files.
-- Tests: 133 in 19 classes (tests of removed features were deleted, a few new ones were added).
+- Tests: 124 in 19 classes (tests of removed features were deleted, a few new ones were added).
+- Roster cut to 3 classes (Strike, Stoker, Tidal) and 14 dragons; 4 battlefields (Plains + one home field per class).
+- Type chart is now a triangle: Strike > Tidal > Stoker > Strike, advantage x1.5, disadvantage x0.67.
+- Removed from battle: dodge buffs, damage reflection, pierce, forced/bonus crits, sure-hit and multi-hit moves.
+- Every field has a getter, and every non-`final` field a setter.
 - Old save files still load; the removed fields are ignored.
 
 ## How to regenerate the docs

@@ -10,14 +10,6 @@ import httyd.battle.AttackContext;
 public interface MoveEffect {
 
     /**
-     * Called before the damage is calculated. Effects can change the parameters of the attack
-     * (pierce, critical chance, number of hits...).
-     *
-     * @param ctx the attack in progress
-     */
-    void modifyAttack(AttackContext ctx);
-
-    /**
      * Called once when the move is used, whether or not it hits. Used for self effects.
      *
      * @param ctx the attack in progress

@@ -58,18 +58,13 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#getName()" tabindex="0">getName()</a></li>
 <li><a href="#getDescription()" tabindex="0">getDescription()</a></li>
-<li><a href="#onSwitchIn(httyd.battle.Combatant,httyd.battle.BattleLog)" tabindex="0">onSwitchIn(Combatant, BattleLog)</a></li>
-<li><a href="#onTurnStart(httyd.battle.Combatant,httyd.battle.BattleLog)" tabindex="0">onTurnStart(Combatant, BattleLog)</a></li>
-<li><a href="#dodgeBonus(httyd.battle.Combatant)" tabindex="0">dodgeBonus(Combatant)</a></li>
 <li><a href="#flatStatBonus(httyd.battle.Combatant,httyd.battle.Combatant,httyd.model.dragon.Stat)" tabindex="0">flatStatBonus(Combatant, Combatant, Stat)</a></li>
 <li><a href="#statMultiplierOnOpponent(httyd.model.dragon.Stat)" tabindex="0">statMultiplierOnOpponent(Stat)</a></li>
 <li><a href="#outgoingDamageMultiplier(httyd.model.skill.MoveKind)" tabindex="0">outgoingDamageMultiplier(MoveKind)</a></li>
-<li><a href="#incomingDamageMultiplier(httyd.model.skill.MoveKind,boolean)" tabindex="0">incomingDamageMultiplier(MoveKind, boolean)</a></li>
-<li><a href="#critChanceBonus(httyd.model.skill.MoveKind)" tabindex="0">critChanceBonus(MoveKind)</a></li>
+<li><a href="#incomingDamageMultiplier(httyd.model.skill.MoveKind)" tabindex="0">incomingDamageMultiplier(MoveKind)</a></li>
 <li><a href="#attacksIgnoreDodge()" tabindex="0">attacksIgnoreDodge()</a></li>
 <li><a href="#immuneToDebuff(httyd.model.dragon.Stat)" tabindex="0">immuneToDebuff(Stat)</a></li>
 <li><a href="#extraEffects(httyd.model.skill.MoveKind)" tabindex="0">extraEffects(MoveKind)</a></li>
-<li><a href="#onMoveUsed(httyd.battle.Combatant,httyd.model.skill.MoveKind,httyd.battle.BattleLog)" tabindex="0">onMoveUsed(Combatant, MoveKind, BattleLog)</a></li>
 <li><a href="#onAttacked(httyd.battle.Combatant,httyd.battle.Combatant,int,httyd.model.skill.MoveKind,httyd.battle.BattleLog)" tabindex="0">onAttacked(Combatant, Combatant, int, MoveKind, BattleLog)</a></li>
 <li><a href="#preventFaint(httyd.battle.Combatant)" tabindex="0">preventFaint(Combatant)</a></li>
 </ol>
@@ -84,7 +79,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <dl class="notes">
 <dt>All Known Implementing Classes:</dt>
-<dd><code><a href="AbstractPassive.html" title="class in httyd.model.skill">AbstractPassive</a>, <a href="Passives.Aura.html" title="class in httyd.model.skill">Passives.Aura</a>, <a href="Passives.Conductor.html" title="class in httyd.model.skill">Passives.Conductor</a>, <a href="Passives.CritResist.html" title="class in httyd.model.skill">Passives.CritResist</a>, <a href="Passives.DamageReduction.html" title="class in httyd.model.skill">Passives.DamageReduction</a>, <a href="Passives.DamageUp.html" title="class in httyd.model.skill">Passives.DamageUp</a>, <a href="Passives.DebuffImmunity.html" title="class in httyd.model.skill">Passives.DebuffImmunity</a>, <a href="Passives.DefStack.html" title="class in httyd.model.skill">Passives.DefStack</a>, <a href="Passives.DodgeUp.html" title="class in httyd.model.skill">Passives.DodgeUp</a>, <a href="Passives.FasterAttack.html" title="class in httyd.model.skill">Passives.FasterAttack</a>, <a href="Passives.FlatBonus.html" title="class in httyd.model.skill">Passives.FlatBonus</a>, <a href="Passives.LazySlumber.html" title="class in httyd.model.skill">Passives.LazySlumber</a>, <a href="Passives.LowHpDefense.html" title="class in httyd.model.skill">Passives.LowHpDefense</a>, <a href="Passives.NeverDodged.html" title="class in httyd.model.skill">Passives.NeverDodged</a>, <a href="Passives.NoPassive.html" title="class in httyd.model.skill">Passives.NoPassive</a>, <a href="Passives.PoisonSignature.html" title="class in httyd.model.skill">Passives.PoisonSignature</a>, <a href="Passives.ReflectAttack.html" title="class in httyd.model.skill">Passives.ReflectAttack</a>, <a href="Passives.ReflectDamage.html" title="class in httyd.model.skill">Passives.ReflectDamage</a>, <a href="Passives.SparksJet.html" title="class in httyd.model.skill">Passives.SparksJet</a>, <a href="Passives.SurviveOnce.html" title="class in httyd.model.skill">Passives.SurviveOnce</a>, <a href="Passives.TypelessCrit.html" title="class in httyd.model.skill">Passives.TypelessCrit</a></code></dd>
+<dd><code><a href="AbstractPassive.html" title="class in httyd.model.skill">AbstractPassive</a>, <a href="Passives.Aura.html" title="class in httyd.model.skill">Passives.Aura</a>, <a href="Passives.Conductor.html" title="class in httyd.model.skill">Passives.Conductor</a>, <a href="Passives.DamageReduction.html" title="class in httyd.model.skill">Passives.DamageReduction</a>, <a href="Passives.DamageUp.html" title="class in httyd.model.skill">Passives.DamageUp</a>, <a href="Passives.DebuffImmunity.html" title="class in httyd.model.skill">Passives.DebuffImmunity</a>, <a href="Passives.DefStack.html" title="class in httyd.model.skill">Passives.DefStack</a>, <a href="Passives.FasterAttack.html" title="class in httyd.model.skill">Passives.FasterAttack</a>, <a href="Passives.FlatBonus.html" title="class in httyd.model.skill">Passives.FlatBonus</a>, <a href="Passives.LowHpDefense.html" title="class in httyd.model.skill">Passives.LowHpDefense</a>, <a href="Passives.NeverDodged.html" title="class in httyd.model.skill">Passives.NeverDodged</a>, <a href="Passives.NoPassive.html" title="class in httyd.model.skill">Passives.NoPassive</a>, <a href="Passives.PoisonSignature.html" title="class in httyd.model.skill">Passives.PoisonSignature</a>, <a href="Passives.SurviveOnce.html" title="class in httyd.model.skill">Passives.SurviveOnce</a></code></dd>
 </dl>
 <hr>
 <div class="horizontal-scroll">
@@ -109,12 +104,6 @@ every hook a neutral body, so a concrete passive only overrides what it needs.</
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#attacksIgnoreDodge()" class="member-name-link">attacksIgnoreDodge</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#critChanceBonus(httyd.model.skill.MoveKind)" class="member-name-link">critChanceBonus</a><wbr>(<a href="MoveKind.html" title="class in httyd.model.skill">MoveKind</a>&nbsp;kind)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#dodgeBonus(httyd.battle.Combatant)" class="member-name-link">dodgeBonus</a><wbr>(<a href="../../battle/Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;self)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="MoveEffect.html" title="interface in httyd.model.skill">MoveEffect</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#extraEffects(httyd.model.skill.MoveKind)" class="member-name-link">extraEffects</a><wbr>(<a href="MoveKind.html" title="class in httyd.model.skill">MoveKind</a>&nbsp;kind)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
@@ -137,8 +126,7 @@ every hook a neutral body, so a concrete passive only overrides what it needs.</
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#immuneToDebuff(httyd.model.dragon.Stat)" class="member-name-link">immuneToDebuff</a><wbr>(<a href="../dragon/Stat.html" title="class in httyd.model.dragon">Stat</a>&nbsp;stat)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#incomingDamageMultiplier(httyd.model.skill.MoveKind,boolean)" class="member-name-link">incomingDamageMultiplier</a><wbr>(<a href="MoveKind.html" title="class in httyd.model.skill">MoveKind</a>&nbsp;kind,
- boolean&nbsp;crit)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#incomingDamageMultiplier(httyd.model.skill.MoveKind)" class="member-name-link">incomingDamageMultiplier</a><wbr>(<a href="MoveKind.html" title="class in httyd.model.skill">MoveKind</a>&nbsp;kind)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onAttacked(httyd.battle.Combatant,httyd.battle.Combatant,int,httyd.model.skill.MoveKind,httyd.battle.BattleLog)" class="member-name-link">onAttacked</a><wbr>(<a href="../../battle/Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;self,
@@ -149,36 +137,17 @@ every hook a neutral body, so a concrete passive only overrides what it needs.</
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Called after the owner received damage.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onMoveUsed(httyd.battle.Combatant,httyd.model.skill.MoveKind,httyd.battle.BattleLog)" class="member-name-link">onMoveUsed</a><wbr>(<a href="../../battle/Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;self,
- <a href="MoveKind.html" title="class in httyd.model.skill">MoveKind</a>&nbsp;kind,
- <a href="../../battle/BattleLog.html" title="class in httyd.battle">BattleLog</a>&nbsp;log)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Called after the owner used a move.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onSwitchIn(httyd.battle.Combatant,httyd.battle.BattleLog)" class="member-name-link">onSwitchIn</a><wbr>(<a href="../../battle/Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;self,
- <a href="../../battle/BattleLog.html" title="class in httyd.battle">BattleLog</a>&nbsp;log)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#outgoingDamageMultiplier(httyd.model.skill.MoveKind)" class="member-name-link">outgoingDamageMultiplier</a><wbr>(<a href="MoveKind.html" title="class in httyd.model.skill">MoveKind</a>&nbsp;kind)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#preventFaint(httyd.battle.Combatant)" class="member-name-link">preventFaint</a><wbr>(<a href="../../battle/Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;self)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Called when the dragon enters the battlefield.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onTurnStart(httyd.battle.Combatant,httyd.battle.BattleLog)" class="member-name-link">onTurnStart</a><wbr>(<a href="../../battle/Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;self,
- <a href="../../battle/BattleLog.html" title="class in httyd.battle">BattleLog</a>&nbsp;log)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Called at the start of the owner's turn.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#outgoingDamageMultiplier(httyd.model.skill.MoveKind)" class="member-name-link">outgoingDamageMultiplier</a><wbr>(<a href="MoveKind.html" title="class in httyd.model.skill">MoveKind</a>&nbsp;kind)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#preventFaint(httyd.battle.Combatant)" class="member-name-link">preventFaint</a><wbr>(<a href="../../battle/Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;self)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Asks whether the owner survives a lethal hit with 1 HP.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#statMultiplierOnOpponent(httyd.model.dragon.Stat)" class="member-name-link">statMultiplierOnOpponent</a><wbr>(<a href="../dragon/Stat.html" title="class in httyd.model.dragon">Stat</a>&nbsp;stat)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#statMultiplierOnOpponent(httyd.model.dragon.Stat)" class="member-name-link">statMultiplierOnOpponent</a><wbr>(<a href="../dragon/Stat.html" title="class in httyd.model.dragon">Stat</a>&nbsp;stat)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Multiplier this passive applies to a stat of the opposing dragon (an aura).</div>
 </div>
 </div>
@@ -215,48 +184,6 @@ every hook a neutral body, so a concrete passive only overrides what it needs.</
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the description of the passive</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="onSwitchIn(httyd.battle.Combatant,httyd.battle.BattleLog)">
-<h3>onSwitchIn</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">onSwitchIn</span><wbr><span class="parameters">(<a href="../../battle/Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;self,
- <a href="../../battle/BattleLog.html" title="class in httyd.battle">BattleLog</a>&nbsp;log)</span></div>
-<div class="block">Called when the dragon enters the battlefield.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>self</code> - the dragon owning the passive</dd>
-<dd><code>log</code> - the battle log</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="onTurnStart(httyd.battle.Combatant,httyd.battle.BattleLog)">
-<h3>onTurnStart</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">onTurnStart</span><wbr><span class="parameters">(<a href="../../battle/Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;self,
- <a href="../../battle/BattleLog.html" title="class in httyd.battle">BattleLog</a>&nbsp;log)</span></div>
-<div class="block">Called at the start of the owner's turn.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>self</code> - the dragon owning the passive</dd>
-<dd><code>log</code> - the battle log</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="dodgeBonus(httyd.battle.Combatant)">
-<h3>dodgeBonus</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">dodgeBonus</span><wbr><span class="parameters">(<a href="../../battle/Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;self)</span></div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>extra dodge chance in percent</dd>
 </dl>
 </div>
 </section>
@@ -310,31 +237,16 @@ every hook a neutral body, so a concrete passive only overrides what it needs.</
 </section>
 </li>
 <li>
-<section class="detail" id="incomingDamageMultiplier(httyd.model.skill.MoveKind,boolean)">
+<section class="detail" id="incomingDamageMultiplier(httyd.model.skill.MoveKind)">
 <h3>incomingDamageMultiplier</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">incomingDamageMultiplier</span><wbr><span class="parameters">(<a href="MoveKind.html" title="class in httyd.model.skill">MoveKind</a>&nbsp;kind,
- boolean&nbsp;crit)</span></div>
+<div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">incomingDamageMultiplier</span><wbr><span class="parameters">(<a href="MoveKind.html" title="class in httyd.model.skill">MoveKind</a>&nbsp;kind)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>kind</code> - the kind of move hitting the owner</dd>
 <dd><code>crit</code> - true if the hit is critical</dd>
 <dt>Returns:</dt>
 <dd>damage multiplier for the damage the owner receives</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="critChanceBonus(httyd.model.skill.MoveKind)">
-<h3>critChanceBonus</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">critChanceBonus</span><wbr><span class="parameters">(<a href="MoveKind.html" title="class in httyd.model.skill">MoveKind</a>&nbsp;kind)</span></div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>kind</code> - the kind of move the owner uses</dd>
-<dt>Returns:</dt>
-<dd>extra critical chance from 0 to 1</dd>
 </dl>
 </div>
 </section>
@@ -376,23 +288,6 @@ every hook a neutral body, so a concrete passive only overrides what it needs.</
 <dd><code>kind</code> - the kind of move the owner uses</dd>
 <dt>Returns:</dt>
 <dd>additional effects, possibly empty</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="onMoveUsed(httyd.battle.Combatant,httyd.model.skill.MoveKind,httyd.battle.BattleLog)">
-<h3>onMoveUsed</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">onMoveUsed</span><wbr><span class="parameters">(<a href="../../battle/Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;self,
- <a href="MoveKind.html" title="class in httyd.model.skill">MoveKind</a>&nbsp;kind,
- <a href="../../battle/BattleLog.html" title="class in httyd.battle">BattleLog</a>&nbsp;log)</span></div>
-<div class="block">Called after the owner used a move.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>self</code> - the owner</dd>
-<dd><code>kind</code> - the move kind</dd>
-<dd><code>log</code> - the battle log</dd>
 </dl>
 </div>
 </section>

@@ -3,22 +3,19 @@ package httyd.battle;
 import httyd.model.dragon.DragonClass;
 
 /**
- * The elemental advantage table. Every class beats two classes, loses to two classes and is
- * neutral against the rest, so there is no strongest class. An elemental move that hits a
- * weakness deals 25% more damage; one that hits a resistance deals 20% less.
+ * The type triangle. Each class beats one class and loses to the other, like rock-paper-scissors,
+ * so there is no strongest class. An elemental move that hits a weakness deals 1.5 times the
+ * damage; one that hits a resistance deals 0.67 times the damage.
  *
  * <pre>
- * Strike &gt; Boulder, Tidal      Tracker &gt; Boulder, Strike
- * Boulder &gt; Sharp, Mystery     Tidal &gt; Stoker, Tracker
- * Sharp &gt; Stoker, Strike       Mystery &gt; Sharp, Tidal
- * Stoker &gt; Tracker, Mystery
+ * Strike (lightning) &gt; Tidal (water) &gt; Stoker (fire) &gt; Strike
  * </pre>
  */
 public final class TypeChart {
     /** Multiplier when the attacker's class is strong against the defender's. */
-    public static final double ADVANTAGE = 1.25;
+    public static final double ADVANTAGE = 1.5;
     /** Multiplier when the attacker's class is weak against the defender's. */
-    public static final double DISADVANTAGE = 0.8;
+    public static final double DISADVANTAGE = 0.67;
 
     /**
      * Tells whether one class is strong against another.
@@ -28,20 +25,13 @@ public final class TypeChart {
      * @return true if the attacker has the type advantage
      */
     public static boolean beats(DragonClass attacker, DragonClass defender) {
+        // the type triangle: Strike beats Tidal, Tidal beats Stoker, Stoker beats Strike
         if (attacker == DragonClass.STRIKE) {
-            return defender == DragonClass.BOULDER || defender == DragonClass.TIDAL;
-        } else if (attacker == DragonClass.BOULDER) {
-            return defender == DragonClass.SHARP || defender == DragonClass.MYSTERY;
-        } else if (attacker == DragonClass.SHARP) {
-            return defender == DragonClass.STOKER || defender == DragonClass.STRIKE;
-        } else if (attacker == DragonClass.STOKER) {
-            return defender == DragonClass.TRACKER || defender == DragonClass.MYSTERY;
-        } else if (attacker == DragonClass.TRACKER) {
-            return defender == DragonClass.BOULDER || defender == DragonClass.STRIKE;
+            return defender == DragonClass.TIDAL;
         } else if (attacker == DragonClass.TIDAL) {
-            return defender == DragonClass.STOKER || defender == DragonClass.TRACKER;
+            return defender == DragonClass.STOKER;
         } else {
-            return defender == DragonClass.SHARP || defender == DragonClass.TIDAL;
+            return defender == DragonClass.STRIKE;
         }
     }
 
@@ -53,7 +43,7 @@ public final class TypeChart {
      *
      * @param attacker the class of the attacking dragon
      * @param defender the class of the defending dragon
-     * @return 1.25, 0.8 or 1.0
+     * @return 1.5, 0.67 or 1.0
      */
     public static double multiplier(DragonClass attacker, DragonClass defender) {
         if (beats(attacker, defender)) {

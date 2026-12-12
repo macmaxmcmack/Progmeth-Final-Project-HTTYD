@@ -67,6 +67,46 @@ loadScripts(document, 'script');</script>
 <li><a href="#prepare(httyd.fx.MatchSetup,httyd.battle.BattleSession,httyd.model.field.BattlefieldType)" tabindex="0">prepare(MatchSetup, BattleSession, BattlefieldType)</a></li>
 <li><a href="#begin()" tabindex="0">begin()</a></li>
 <li><a href="#onHide()" tabindex="0">onHide()</a></li>
+<li><a href="#getArena()" tabindex="0">getArena()</a></li>
+<li><a href="#getMessageBox()" tabindex="0">getMessageBox()</a></li>
+<li><a href="#getCommandArea()" tabindex="0">getCommandArea()</a></li>
+<li><a href="#getItemsPanel()" tabindex="0">getItemsPanel()</a></li>
+<li><a href="#getReplacePanel()" tabindex="0">getReplacePanel()</a></li>
+<li><a href="#getMainPanel()" tabindex="0">getMainPanel()</a></li>
+<li><a href="#getWaitPanel()" tabindex="0">getWaitPanel()</a></li>
+<li><a href="#getResultPanel()" tabindex="0">getResultPanel()</a></li>
+<li><a href="#getAttackButton()" tabindex="0">getAttackButton()</a></li>
+<li><a href="#getSignatureButton()" tabindex="0">getSignatureButton()</a></li>
+<li><a href="#getUltimateButton()" tabindex="0">getUltimateButton()</a></li>
+<li><a href="#getItemButton()" tabindex="0">getItemButton()</a></li>
+<li><a href="#getRestButton()" tabindex="0">getRestButton()</a></li>
+<li><a href="#getForfeitButton()" tabindex="0">getForfeitButton()</a></li>
+<li><a href="#getTimer()" tabindex="0">getTimer()</a></li>
+<li><a href="#getQueue()" tabindex="0">getQueue()</a></li>
+<li><a href="#getSetup()" tabindex="0">getSetup()</a></li>
+<li><a href="#setSetup(httyd.fx.MatchSetup)" tabindex="0">setSetup(MatchSetup)</a></li>
+<li><a href="#getSession()" tabindex="0">getSession()</a></li>
+<li><a href="#setSession(httyd.battle.BattleSession)" tabindex="0">setSession(BattleSession)</a></li>
+<li><a href="#getEngine()" tabindex="0">getEngine()</a></li>
+<li><a href="#setEngine(httyd.battle.BattleEngine)" tabindex="0">setEngine(BattleEngine)</a></li>
+<li><a href="#getState()" tabindex="0">getState()</a></li>
+<li><a href="#setState(int)" tabindex="0">setState(int)</a></li>
+<li><a href="#isEventActive()" tabindex="0">isEventActive()</a></li>
+<li><a href="#setEventActive(boolean)" tabindex="0">setEventActive(boolean)</a></li>
+<li><a href="#getHoldLeft()" tabindex="0">getHoldLeft()</a></li>
+<li><a href="#setHoldLeft(double)" tabindex="0">setHoldLeft(double)</a></li>
+<li><a href="#getDelayLeft()" tabindex="0">getDelayLeft()</a></li>
+<li><a href="#setDelayLeft(double)" tabindex="0">setDelayLeft(double)</a></li>
+<li><a href="#getAfterDelay()" tabindex="0">getAfterDelay()</a></li>
+<li><a href="#setAfterDelay(java.lang.Runnable)" tabindex="0">setAfterDelay(Runnable)</a></li>
+<li><a href="#isFastForward()" tabindex="0">isFastForward()</a></li>
+<li><a href="#setFastForward(boolean)" tabindex="0">setFastForward(boolean)</a></li>
+<li><a href="#isRewarded()" tabindex="0">isRewarded()</a></li>
+<li><a href="#setRewarded(boolean)" tabindex="0">setRewarded(boolean)</a></li>
+<li><a href="#isRunning()" tabindex="0">isRunning()</a></li>
+<li><a href="#setRunning(boolean)" tabindex="0">setRunning(boolean)</a></li>
+<li><a href="#getLastTick()" tabindex="0">getLastTick()</a></li>
+<li><a href="#setLastTick(long)" tabindex="0">setLastTick(long)</a></li>
 </ol>
 </li>
 </ol>
@@ -129,9 +169,6 @@ returned by the <a href="../battle/BattleSession.html" title="class in httyd.bat
 <section class="field-summary" id="field-summary">
 <h2>Field Summary</h2>
 <div class="inherited-list">
-<h3 id="fields-inherited-from-class-httyd.fx.ScreenPane">Fields inherited from class&nbsp;<a href="ScreenPane.html#field-summary" title="class in httyd.fx">ScreenPane</a></h3>
-<code><a href="ScreenPane.html#content">content</a>, <a href="ScreenPane.html#context">context</a>, <a href="ScreenPane.html#window">window</a></code></div>
-<div class="inherited-list">
 <h3 id="fields-inherited-from-class-javafx.scene.layout.Region">Fields inherited from class&nbsp;javafx.scene.layout.Region</h3>
 <code>USE_COMPUTED_SIZE, USE_PREF_SIZE</code></div>
 <div class="inherited-list">
@@ -169,6 +206,90 @@ returned by the <a href="../battle/BattleSession.html" title="class in httyd.bat
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Starts the match: plays the opening events.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAfterDelay()" class="member-name-link">getAfterDelay</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Arena.html" title="class in httyd.fx">Arena</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getArena()" class="member-name-link">getArena</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAttackButton()" class="member-name-link">getAttackButton</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.layout.StackPane</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCommandArea()" class="member-name-link">getCommandArea</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDelayLeft()" class="member-name-link">getDelayLeft</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../battle/BattleEngine.html" title="class in httyd.battle">BattleEngine</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEngine()" class="member-name-link">getEngine</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getForfeitButton()" class="member-name-link">getForfeitButton</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHoldLeft()" class="member-name-link">getHoldLeft</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getItemButton()" class="member-name-link">getItemButton</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.layout.VBox</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getItemsPanel()" class="member-name-link">getItemsPanel</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLastTick()" class="member-name-link">getLastTick</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.layout.GridPane</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMainPanel()" class="member-name-link">getMainPanel</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="MessageBox.html" title="class in httyd.fx">MessageBox</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMessageBox()" class="member-name-link">getMessageBox</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../battle/BattleEvent.html" title="class in httyd.battle">BattleEvent</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getQueue()" class="member-name-link">getQueue</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.layout.VBox</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getReplacePanel()" class="member-name-link">getReplacePanel</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRestButton()" class="member-name-link">getRestButton</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.layout.VBox</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getResultPanel()" class="member-name-link">getResultPanel</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../battle/BattleSession.html" title="class in httyd.battle">BattleSession</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSession()" class="member-name-link">getSession</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="MatchSetup.html" title="class in httyd.fx">MatchSetup</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSetup()" class="member-name-link">getSetup</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSignatureButton()" class="member-name-link">getSignatureButton</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getState()" class="member-name-link">getState</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.animation.AnimationTimer</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTimer()" class="member-name-link">getTimer</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUltimateButton()" class="member-name-link">getUltimateButton</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.layout.VBox</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getWaitPanel()" class="member-name-link">getWaitPanel</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isEventActive()" class="member-name-link">isEventActive</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isFastForward()" class="member-name-link">isFastForward</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isRewarded()" class="member-name-link">isRewarded</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isRunning()" class="member-name-link">isRunning</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onHide()" class="member-name-link">onHide</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -181,12 +302,48 @@ returned by the <a href="../battle/BattleSession.html" title="class in httyd.bat
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Prepares a new match.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setAfterDelay(java.lang.Runnable)" class="member-name-link">setAfterDelay</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;afterDelay)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDelayLeft(double)" class="member-name-link">setDelayLeft</a><wbr>(double&nbsp;delayLeft)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setEngine(httyd.battle.BattleEngine)" class="member-name-link">setEngine</a><wbr>(<a href="../battle/BattleEngine.html" title="class in httyd.battle">BattleEngine</a>&nbsp;engine)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setEventActive(boolean)" class="member-name-link">setEventActive</a><wbr>(boolean&nbsp;eventActive)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setFastForward(boolean)" class="member-name-link">setFastForward</a><wbr>(boolean&nbsp;fastForward)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHoldLeft(double)" class="member-name-link">setHoldLeft</a><wbr>(double&nbsp;holdLeft)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setLastTick(long)" class="member-name-link">setLastTick</a><wbr>(long&nbsp;lastTick)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRewarded(boolean)" class="member-name-link">setRewarded</a><wbr>(boolean&nbsp;rewarded)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRunning(boolean)" class="member-name-link">setRunning</a><wbr>(boolean&nbsp;running)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSession(httyd.battle.BattleSession)" class="member-name-link">setSession</a><wbr>(<a href="../battle/BattleSession.html" title="class in httyd.battle">BattleSession</a>&nbsp;session)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSetup(httyd.fx.MatchSetup)" class="member-name-link">setSetup</a><wbr>(<a href="MatchSetup.html" title="class in httyd.fx">MatchSetup</a>&nbsp;setup)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setState(int)" class="member-name-link">setState</a><wbr>(int&nbsp;state)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-httyd.fx.ScreenPane">Methods inherited from class&nbsp;<a href="ScreenPane.html#method-summary" title="class in httyd.fx">ScreenPane</a></h3>
-<code><a href="ScreenPane.html#header(java.lang.String,java.lang.String,java.lang.Runnable)" title="header(String, String, Runnable)">header</a>, <a href="ScreenPane.html#onShow()" title="onShow()">onShow</a></code></div>
+<code><a href="ScreenPane.html#getContent()" title="getContent()">getContent</a>, <a href="ScreenPane.html#getContext()" title="getContext()">getContext</a>, <a href="ScreenPane.html#getWindow()" title="getWindow()">getWindow</a>, <a href="ScreenPane.html#header(java.lang.String,java.lang.String,java.lang.Runnable)" title="header(String, String, Runnable)">header</a>, <a href="ScreenPane.html#onShow()" title="onShow()">onShow</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-javafx.scene.layout.StackPane">Methods inherited from class&nbsp;javafx.scene.layout.StackPane</h3>
 <code>alignmentProperty, clearConstraints, computeMinHeight, computeMinWidth, computePrefHeight, computePrefWidth, getAlignment, getAlignment, getClassCssMetaData, getContentBias, getCssMetaData, getMargin, layoutChildren, requestLayout, setAlignment, setAlignment, setMargin</code></div>
@@ -277,6 +434,486 @@ returned by the <a href="../battle/BattleSession.html" title="class in httyd.bat
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="ScreenPane.html#onHide()">onHide</a></code>&nbsp;in class&nbsp;<code><a href="ScreenPane.html" title="class in httyd.fx">ScreenPane</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getArena()">
+<h3>getArena</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Arena.html" title="class in httyd.fx">Arena</a></span>&nbsp;<span class="element-name">getArena</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the arena</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getMessageBox()">
+<h3>getMessageBox</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="MessageBox.html" title="class in httyd.fx">MessageBox</a></span>&nbsp;<span class="element-name">getMessageBox</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the messageBox</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getCommandArea()">
+<h3>getCommandArea</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.layout.StackPane</span>&nbsp;<span class="element-name">getCommandArea</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the commandArea</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getItemsPanel()">
+<h3>getItemsPanel</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.layout.VBox</span>&nbsp;<span class="element-name">getItemsPanel</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the itemsPanel</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getReplacePanel()">
+<h3>getReplacePanel</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.layout.VBox</span>&nbsp;<span class="element-name">getReplacePanel</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the replacePanel</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getMainPanel()">
+<h3>getMainPanel</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.layout.GridPane</span>&nbsp;<span class="element-name">getMainPanel</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the mainPanel</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getWaitPanel()">
+<h3>getWaitPanel</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.layout.VBox</span>&nbsp;<span class="element-name">getWaitPanel</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the waitPanel</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getResultPanel()">
+<h3>getResultPanel</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.layout.VBox</span>&nbsp;<span class="element-name">getResultPanel</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the resultPanel</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getAttackButton()">
+<h3>getAttackButton</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></span>&nbsp;<span class="element-name">getAttackButton</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the attackButton</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getSignatureButton()">
+<h3>getSignatureButton</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></span>&nbsp;<span class="element-name">getSignatureButton</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the signatureButton</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getUltimateButton()">
+<h3>getUltimateButton</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></span>&nbsp;<span class="element-name">getUltimateButton</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the ultimateButton</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getItemButton()">
+<h3>getItemButton</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></span>&nbsp;<span class="element-name">getItemButton</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the itemButton</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getRestButton()">
+<h3>getRestButton</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></span>&nbsp;<span class="element-name">getRestButton</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the restButton</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getForfeitButton()">
+<h3>getForfeitButton</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></span>&nbsp;<span class="element-name">getForfeitButton</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the forfeitButton</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getTimer()">
+<h3>getTimer</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.animation.AnimationTimer</span>&nbsp;<span class="element-name">getTimer</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the timer</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getQueue()">
+<h3>getQueue</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../battle/BattleEvent.html" title="class in httyd.battle">BattleEvent</a>&gt;</span>&nbsp;<span class="element-name">getQueue</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the queue</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getSetup()">
+<h3>getSetup</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="MatchSetup.html" title="class in httyd.fx">MatchSetup</a></span>&nbsp;<span class="element-name">getSetup</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the setup</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setSetup(httyd.fx.MatchSetup)">
+<h3>setSetup</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setSetup</span><wbr><span class="parameters">(<a href="MatchSetup.html" title="class in httyd.fx">MatchSetup</a>&nbsp;setup)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>setup</code> - the new setup</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getSession()">
+<h3>getSession</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../battle/BattleSession.html" title="class in httyd.battle">BattleSession</a></span>&nbsp;<span class="element-name">getSession</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the session</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setSession(httyd.battle.BattleSession)">
+<h3>setSession</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setSession</span><wbr><span class="parameters">(<a href="../battle/BattleSession.html" title="class in httyd.battle">BattleSession</a>&nbsp;session)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>session</code> - the new session</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getEngine()">
+<h3>getEngine</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../battle/BattleEngine.html" title="class in httyd.battle">BattleEngine</a></span>&nbsp;<span class="element-name">getEngine</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the engine</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setEngine(httyd.battle.BattleEngine)">
+<h3>setEngine</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setEngine</span><wbr><span class="parameters">(<a href="../battle/BattleEngine.html" title="class in httyd.battle">BattleEngine</a>&nbsp;engine)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>engine</code> - the new engine</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getState()">
+<h3>getState</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getState</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the state</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setState(int)">
+<h3>setState</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setState</span><wbr><span class="parameters">(int&nbsp;state)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>state</code> - the new state</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isEventActive()">
+<h3>isEventActive</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isEventActive</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the eventActive</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setEventActive(boolean)">
+<h3>setEventActive</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setEventActive</span><wbr><span class="parameters">(boolean&nbsp;eventActive)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>eventActive</code> - the new eventActive</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getHoldLeft()">
+<h3>getHoldLeft</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getHoldLeft</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the holdLeft</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setHoldLeft(double)">
+<h3>setHoldLeft</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setHoldLeft</span><wbr><span class="parameters">(double&nbsp;holdLeft)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>holdLeft</code> - the new holdLeft</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getDelayLeft()">
+<h3>getDelayLeft</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getDelayLeft</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the delayLeft</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setDelayLeft(double)">
+<h3>setDelayLeft</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setDelayLeft</span><wbr><span class="parameters">(double&nbsp;delayLeft)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>delayLeft</code> - the new delayLeft</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getAfterDelay()">
+<h3>getAfterDelay</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a></span>&nbsp;<span class="element-name">getAfterDelay</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the afterDelay</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setAfterDelay(java.lang.Runnable)">
+<h3>setAfterDelay</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setAfterDelay</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;afterDelay)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>afterDelay</code> - the new afterDelay</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isFastForward()">
+<h3>isFastForward</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isFastForward</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the fastForward</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setFastForward(boolean)">
+<h3>setFastForward</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setFastForward</span><wbr><span class="parameters">(boolean&nbsp;fastForward)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>fastForward</code> - the new fastForward</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isRewarded()">
+<h3>isRewarded</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isRewarded</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the rewarded</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setRewarded(boolean)">
+<h3>setRewarded</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setRewarded</span><wbr><span class="parameters">(boolean&nbsp;rewarded)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>rewarded</code> - the new rewarded</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isRunning()">
+<h3>isRunning</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isRunning</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the running</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setRunning(boolean)">
+<h3>setRunning</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setRunning</span><wbr><span class="parameters">(boolean&nbsp;running)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>running</code> - the new running</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getLastTick()">
+<h3>getLastTick</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">getLastTick</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the lastTick</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setLastTick(long)">
+<h3>setLastTick</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setLastTick</span><wbr><span class="parameters">(long&nbsp;lastTick)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>lastTick</code> - the new lastTick</dd>
 </dl>
 </div>
 </section>

@@ -63,6 +63,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#use(httyd.battle.Combatant,httyd.battle.BattleLog)" tabindex="0">use(Combatant, BattleLog)</a></li>
+<li><a href="#getStat()" tabindex="0">getStat()</a></li>
+<li><a href="#getPercent()" tabindex="0">getPercent()</a></li>
+<li><a href="#getTurns()" tabindex="0">getTurns()</a></li>
 </ol>
 </li>
 </ol>
@@ -115,10 +118,19 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#use(httyd.battle.Combatant,httyd.battle.BattleLog)" class="member-name-link">use</a><wbr>(<a href="../../battle/Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;target,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPercent()" class="member-name-link">getPercent</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../dragon/Stat.html" title="class in httyd.model.dragon">Stat</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStat()" class="member-name-link">getStat</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTurns()" class="member-name-link">getTurns</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#use(httyd.battle.Combatant,httyd.battle.BattleLog)" class="member-name-link">use</a><wbr>(<a href="../../battle/Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;target,
  <a href="../../battle/BattleLog.html" title="class in httyd.battle">BattleLog</a>&nbsp;log)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Uses the item on the active dragon.</div>
 </div>
 </div>
@@ -186,6 +198,42 @@ loadScripts(document, 'script');</script>
 <dt>Returns:</dt>
 <dd>true if the item had an effect and is consumed; false if it would do nothing, in
         which case the turn is not spent</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getStat()">
+<h3>getStat</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../dragon/Stat.html" title="class in httyd.model.dragon">Stat</a></span>&nbsp;<span class="element-name">getStat</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the stat</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getPercent()">
+<h3>getPercent</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getPercent</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the percent</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getTurns()">
+<h3>getTurns</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getTurns</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the turns</dd>
 </dl>
 </div>
 </section>

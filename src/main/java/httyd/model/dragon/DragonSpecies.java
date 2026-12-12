@@ -146,4 +146,44 @@ public final class DragonSpecies {
     public String toString() {
         return name;
     }
+
+    /** @return the baseHp */
+    public int getBaseHp() {
+        return baseHp;
+    }
+
+    /** @return the baseAtk */
+    public int getBaseAtk() {
+        return baseAtk;
+    }
+
+    /** @return the baseDef */
+    public int getBaseDef() {
+        return baseDef;
+    }
+
+    /** @return the baseSpd */
+    public int getBaseSpd() {
+        return baseSpd;
+    }
+
+    /** @return the typeless */
+    public Move getTypeless() {
+        return typeless;
+    }
+
+    /** @return the signature */
+    public Move getSignature() {
+        return signature;
+    }
+
+    /** @return the ultimate */
+    public Move getUltimate() {
+        return ultimate;
+    }
+
+    /** @return the passiveSpec */
+    public String getPassiveSpec() {
+        return passiveSpec;
+    }
 }

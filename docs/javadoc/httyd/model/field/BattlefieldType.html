@@ -60,9 +60,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#PLAINS" tabindex="0">PLAINS</a></li>
 <li><a href="#THUNDERSTORM_PEAK" tabindex="0">THUNDERSTORM_PEAK</a></li>
 <li><a href="#VOLCANO_CRATER" tabindex="0">VOLCANO_CRATER</a></li>
-<li><a href="#DEEP_CAVE" tabindex="0">DEEP_CAVE</a></li>
-<li><a href="#DEEP_FOREST" tabindex="0">DEEP_FOREST</a></li>
-<li><a href="#TOXIC_RUINS" tabindex="0">TOXIC_RUINS</a></li>
 <li><a href="#OPEN_OCEAN" tabindex="0">OPEN_OCEAN</a></li>
 </ol>
 </li>
@@ -76,6 +73,13 @@ loadScripts(document, 'script');</script>
 <li><a href="#getDescription()" tabindex="0">getDescription()</a></li>
 <li><a href="#multiplier(httyd.model.dragon.DragonClass,httyd.model.dragon.Stat)" tabindex="0">multiplier(DragonClass, Stat)</a></li>
 <li><a href="#homeOf(httyd.model.dragon.DragonClass)" tabindex="0">homeOf(DragonClass)</a></li>
+<li><a href="#getBuffed()" tabindex="0">getBuffed()</a></li>
+<li><a href="#getBuffAtk()" tabindex="0">getBuffAtk()</a></li>
+<li><a href="#getBuffDef()" tabindex="0">getBuffDef()</a></li>
+<li><a href="#getBuffSpd()" tabindex="0">getBuffSpd()</a></li>
+<li><a href="#getDebuffed()" tabindex="0">getDebuffed()</a></li>
+<li><a href="#getDebuffStat()" tabindex="0">getDebuffStat()</a></li>
+<li><a href="#getDebuffValue()" tabindex="0">getDebuffValue()</a></li>
 </ol>
 </li>
 </ol>
@@ -93,7 +97,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">BattlefieldType</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">The seven battlefields. Each one buffs some dragon classes and debuffs others.
+<div class="block">The four battlefields. Each one buffs some dragon classes and debuffs others.
 <p>
 Each battlefield is a fixed object made once in this class (the constructor is private), so
 battlefields can be compared with <code>==</code>.</div>
@@ -111,39 +115,24 @@ battlefields can be compared with <code>==</code>.</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final <a href="BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a></code></div>
-<div class="col-second even-row-color"><code><a href="#DEEP_CAVE" class="member-name-link">DEEP_CAVE</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Battlefield number 3.</div>
-</div>
-<div class="col-first odd-row-color"><code>static final <a href="BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#DEEP_FOREST" class="member-name-link">DEEP_FOREST</a></code></div>
-<div class="col-last odd-row-color">
-<div class="block">Battlefield number 4.</div>
-</div>
-<div class="col-first even-row-color"><code>static final <a href="BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a></code></div>
 <div class="col-second even-row-color"><code><a href="#OPEN_OCEAN" class="member-name-link">OPEN_OCEAN</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Battlefield number 6.</div>
+<div class="block">Home of the Tidal class.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final <a href="BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#PLAINS" class="member-name-link">PLAINS</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Battlefield number 0.</div>
+<div class="block">Neutral battlefield.</div>
 </div>
 <div class="col-first even-row-color"><code>static final <a href="BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a></code></div>
 <div class="col-second even-row-color"><code><a href="#THUNDERSTORM_PEAK" class="member-name-link">THUNDERSTORM_PEAK</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Battlefield number 1.</div>
+<div class="block">Home of the Strike class.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final <a href="BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#TOXIC_RUINS" class="member-name-link">TOXIC_RUINS</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#VOLCANO_CRATER" class="member-name-link">VOLCANO_CRATER</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Battlefield number 5.</div>
-</div>
-<div class="col-first even-row-color"><code>static final <a href="BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a></code></div>
-<div class="col-second even-row-color"><code><a href="#VOLCANO_CRATER" class="member-name-link">VOLCANO_CRATER</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Battlefield number 2.</div>
+<div class="block">Home of the Stoker class.</div>
 </div>
 </div>
 </section>
@@ -162,32 +151,53 @@ battlefields can be compared with <code>==</code>.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a>[]</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#all()" class="member-name-link">all</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDescription()" class="member-name-link">getDescription</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBuffAtk()" class="member-name-link">getBuffAtk</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBuffDef()" class="member-name-link">getBuffDef</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../dragon/DragonClass.html" title="class in httyd.model.dragon">DragonClass</a>[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBuffed()" class="member-name-link">getBuffed</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBuffSpd()" class="member-name-link">getBuffSpd</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../dragon/DragonClass.html" title="class in httyd.model.dragon">DragonClass</a>[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDebuffed()" class="member-name-link">getDebuffed</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../dragon/Stat.html" title="class in httyd.model.dragon">Stat</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDebuffStat()" class="member-name-link">getDebuffStat</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDebuffValue()" class="member-name-link">getDebuffValue</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDisplayName()" class="member-name-link">getDisplayName</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDescription()" class="member-name-link">getDescription</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEnglishName()" class="member-name-link">getEnglishName</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDisplayName()" class="member-name-link">getDisplayName</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getIndex()" class="member-name-link">getIndex</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEnglishName()" class="member-name-link">getEnglishName</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#homeOf(httyd.model.dragon.DragonClass)" class="member-name-link">homeOf</a><wbr>(<a href="../dragon/DragonClass.html" title="class in httyd.model.dragon">DragonClass</a>&nbsp;dragonClass)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getIndex()" class="member-name-link">getIndex</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#homeOf(httyd.model.dragon.DragonClass)" class="member-name-link">homeOf</a><wbr>(<a href="../dragon/DragonClass.html" title="class in httyd.model.dragon">DragonClass</a>&nbsp;dragonClass)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns the home battlefield of a dragon class, used by the Ultimate terrain shift.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#multiplier(httyd.model.dragon.DragonClass,httyd.model.dragon.Stat)" class="member-name-link">multiplier</a><wbr>(<a href="../dragon/DragonClass.html" title="class in httyd.model.dragon">DragonClass</a>&nbsp;dragonClass,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#multiplier(httyd.model.dragon.DragonClass,httyd.model.dragon.Stat)" class="member-name-link">multiplier</a><wbr>(<a href="../dragon/DragonClass.html" title="class in httyd.model.dragon">DragonClass</a>&nbsp;dragonClass,
  <a href="../dragon/Stat.html" title="class in httyd.model.dragon">Stat</a>&nbsp;stat)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the multiplier this battlefield applies to a stat of a dragon class.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -210,7 +220,7 @@ battlefields can be compared with <code>==</code>.</div>
 <h3>PLAINS</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a></span>&nbsp;<span class="element-name">PLAINS</span></div>
-<div class="block">Battlefield number 0.</div>
+<div class="block">Neutral battlefield.</div>
 </div>
 </section>
 </li>
@@ -219,7 +229,7 @@ battlefields can be compared with <code>==</code>.</div>
 <h3>THUNDERSTORM_PEAK</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a></span>&nbsp;<span class="element-name">THUNDERSTORM_PEAK</span></div>
-<div class="block">Battlefield number 1.</div>
+<div class="block">Home of the Strike class.</div>
 </div>
 </section>
 </li>
@@ -228,34 +238,7 @@ battlefields can be compared with <code>==</code>.</div>
 <h3>VOLCANO_CRATER</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a></span>&nbsp;<span class="element-name">VOLCANO_CRATER</span></div>
-<div class="block">Battlefield number 2.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="DEEP_CAVE">
-<h3>DEEP_CAVE</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a></span>&nbsp;<span class="element-name">DEEP_CAVE</span></div>
-<div class="block">Battlefield number 3.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="DEEP_FOREST">
-<h3>DEEP_FOREST</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a></span>&nbsp;<span class="element-name">DEEP_FOREST</span></div>
-<div class="block">Battlefield number 4.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="TOXIC_RUINS">
-<h3>TOXIC_RUINS</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a></span>&nbsp;<span class="element-name">TOXIC_RUINS</span></div>
-<div class="block">Battlefield number 5.</div>
+<div class="block">Home of the Stoker class.</div>
 </div>
 </section>
 </li>
@@ -264,7 +247,7 @@ battlefields can be compared with <code>==</code>.</div>
 <h3>OPEN_OCEAN</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a></span>&nbsp;<span class="element-name">OPEN_OCEAN</span></div>
-<div class="block">Battlefield number 6.</div>
+<div class="block">Home of the Tidal class.</div>
 </div>
 </section>
 </li>
@@ -283,7 +266,7 @@ battlefields can be compared with <code>==</code>.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a>[]</span>&nbsp;<span class="element-name">all</span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>all seven battlefields</dd>
+<dd>all four battlefields</dd>
 </dl>
 </div>
 </section>
@@ -295,7 +278,7 @@ battlefields can be compared with <code>==</code>.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getIndex</span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>0 to 6, the position in <a href="#all()"><code>all()</code></a></dd>
+<dd>0 to 3, the position in <a href="#all()"><code>all()</code></a></dd>
 </dl>
 </div>
 </section>
@@ -376,6 +359,90 @@ battlefields can be compared with <code>==</code>.</div>
 <dd><code>dragonClass</code> - the class</dd>
 <dt>Returns:</dt>
 <dd>the home battlefield</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getBuffed()">
+<h3>getBuffed</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../dragon/DragonClass.html" title="class in httyd.model.dragon">DragonClass</a>[]</span>&nbsp;<span class="element-name">getBuffed</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the buffed</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getBuffAtk()">
+<h3>getBuffAtk</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getBuffAtk</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the buffAtk</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getBuffDef()">
+<h3>getBuffDef</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getBuffDef</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the buffDef</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getBuffSpd()">
+<h3>getBuffSpd</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getBuffSpd</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the buffSpd</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getDebuffed()">
+<h3>getDebuffed</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../dragon/DragonClass.html" title="class in httyd.model.dragon">DragonClass</a>[]</span>&nbsp;<span class="element-name">getDebuffed</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the debuffed</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getDebuffStat()">
+<h3>getDebuffStat</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../dragon/Stat.html" title="class in httyd.model.dragon">Stat</a></span>&nbsp;<span class="element-name">getDebuffStat</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the debuffStat</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getDebuffValue()">
+<h3>getDebuffValue</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getDebuffValue</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the debuffValue</dd>
 </dl>
 </div>
 </section>

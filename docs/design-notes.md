@@ -54,8 +54,8 @@ Lists of states that carry no data (`EventType`, `BattleEngine.PHASE_...`, `Soun
 |---|---|
 | `Item` (abstract) -> `HealItem`, `ReloadItem`, `BuffItem`, `CleanseItem` | The base stores the name and description; each child defines what `use()` does |
 | `Player` -> `BotPlayer` | A bot *is* a player that also has a `BotStrategy` and a `Difficulty`; it overrides `isBot()` |
-| `AbstractPassive` -> `Passives.DodgeUp`, `ReflectDamage`, `Conductor` ... (20 classes) | The base gives every hook a neutral body; each child overrides only the hooks it needs |
-| `BaseMoveEffect` -> `PierceEffect`, `CritEffect`, `DotEffect` ... (9 classes) | Same idea for move effects: empty hooks in the base, one override per effect |
+| `AbstractPassive` -> `Passives.Conductor`, `DamageUp`, `SurviveOnce` ... (13 classes) | The base gives every hook a neutral body; each child overrides only the hooks it needs |
+| `BaseMoveEffect` -> `DotEffect`, `StatDebuffEffect`, `SelfBuffEffect`, `HealSelfEffect` (4 classes) | Same idea for move effects: empty hooks in the base, one override per effect |
 | `BattleAction` (abstract) -> `Attack`, `UseItem`, `Rest` | The three things a player can do in a turn |
 | `ScreenPane` (abstract, extends JavaFX `StackPane`) -> `MenuScreen`, `EggScreen`, `CollectionScreen`, `TeamSelectScreen`, `FieldSelectScreen`, `BattleScreen`, `HowToScreen` | The base provides the background, the header bar, `onShow()` and `onHide()` |
 | JavaFX `Canvas` -> `Arena`, `MessageBox`, `DragonTile`, `DragonDetailPane` | Custom-drawn widgets: each one paints itself |
@@ -65,7 +65,7 @@ Lists of states that carry no data (`EventType`, `BattleEngine.PHASE_...`, `Soun
 | Interface | Implemented by | Why |
 |---|---|---|
 | `MoveEffect` | `BaseMoveEffect` and its 9 children | One move can combine several effects (`BURN:6:2+ATK_DOWN:15`) and the engine need not know each kind |
-| `PassiveSkill` | `AbstractPassive` and its 20 children | Hooks such as `dodgeBonus`, `incomingDamageMultiplier`, `extraEffects` |
+| `PassiveSkill` | `AbstractPassive` and its 13 children | Hooks such as `flatStatBonus`, `incomingDamageMultiplier`, `extraEffects` |
 | `BotStrategy` | `RandomBotStrategy`, `GreedyBotStrategy`, `SmartBotStrategy` | Strategy pattern: the difficulty changes by swapping the object |
 | `TextMeasure` | lambdas in `MessageBox`, `Draw` and `DrawTest` | `Draw.wrap` needs "how wide is this text"; the test passes a fake measure |
 | `Comparable<OwnedDragon>` (Java) | `OwnedDragon` | `Collections.sort` lists the collection rarest first, then by name |
@@ -74,14 +74,14 @@ Lists of states that carry no data (`EventType`, `BattleEngine.PHASE_...`, `Soun
 - `item.use(target, log)`: the call is the same, but the behaviour (heal, reload, buff, cleanse) depends on the real type.
 - `strategy.chooseAction(engine, side, random)`: the three bot levels decide differently.
 - `effect.modifyAttack(ctx)` / `effect.onUse(ctx)` / `effect.afterHit(ctx)`: called on every effect of a move through `List<MoveEffect>`.
-- `passive.dodgeBonus(...)`, `passive.onMoveUsed(...)` and so on: the engine calls one interface for 20 different passives.
+- `passive.outgoingDamageMultiplier(...)`, `passive.onAttacked(...)` and so on: the engine calls one interface for 13 different passives.
 - `action instanceof BattleAction.Attack`: `BattleEngine.perform` handles each kind of action after a cast.
 - `GameWindow.show(ScreenPane next)`: one method shows every screen and calls its own `onShow()` / `onHide()`.
 - `player.isBot()`: `Player` returns false and `BotPlayer` overrides it to return true.
 
 ### Access modifiers (2)
-- All fields are `private` and exposed through getters. `Combatant.getCurrentHp()` is read-only; HP changes only through the bounds-checked `takeDamage` / `heal`.
-- `protected` constructors in `Item`, `AbstractPassive` and `ScreenPane` can only be called by subclasses. `ScreenPane` also gives its children `protected` fields (`window`, `context`, `content`) and a `protected header(...)` helper.
+- Every field is `private` and has a getter; every field that is not `final` also has a setter. A `final` field is set once in the constructor, so it has only a getter. Other classes never touch a field directly.
+- `protected` constructors in `Item`, `AbstractPassive` and `ScreenPane` can only be called by subclasses. `ScreenPane` keeps its fields `private`; its children use `getWindow()`, `getContext()`, `getContent()` and the `protected header(...)` helper.
 - Package-private: `BotSupport` and `TileScroll` are only used inside their own package.
 - `final` classes that cannot change after creation: `DragonSpecies`, `Move`, `OwnedDragon`.
 - `private` constructors in `Tier`, `Stat`, `DragonClass` ... so only the `public static final` objects exist.
@@ -90,13 +90,18 @@ Lists of states that carry no data (`EventType`, `BattleEngine.PHASE_...`, `Soun
 ## 4. Design patterns (good for the presentation)
 
 Strategy (`BotStrategy`, `MoveEffect`, `PassiveSkill`), Factory (`EffectFactory`, `PassiveFactory`, `BotFactory`, `ItemType.create`),
-a simple state machine (`BattleEngine.Phase`), and an event list that the GUI plays back (`BattleEvent`).
+a simple state machine (the `BattleEngine.PHASE_...` constants), and an event list that the GUI plays back (`BattleEvent`).
 
 ## 5. Decisions to tell the instructor
 
 - **Features cut**: IV / Nature / Alpha, fusion stars, the coin shop, the Dex and the turn timer were removed so the
   team can explain every line. Every dragon of a species now has the same stats.
-- **Type chart**: the HTTYD wiki has no official type chart, so we designed a balanced cycle (every class beats 2 and loses to 2) in `TypeChart.beats`.
+- **Smaller roster**: 3 classes instead of 7 and 14 dragons instead of 28. Strike stays (Toothless); Stoker and Tidal
+  were chosen because fire and water make an easy triangle with lightning. Dragons from removed classes were moved to the
+  closest class (Stormfly and Meatlug to Stoker, Speed Stinger and Snifflehunch to Strike).
+- **Simpler attacks**: no armour pierce, no forced or bonus crits, no multi-hit moves, no dodge buffs and no damage
+  reflection. An attack is one hit; crits come only from the dragon's own crit rate.
+- **Type chart**: the HTTYD wiki has no official type chart, so we designed a type triangle (Strike > Tidal > Stoker > Strike, x1.5 / x0.67) in `TypeChart.beats`.
 - **Source data**: Speed Stinger has Shot_Limit = 0 in the sheet but also has a Signature move, so it was changed to 4 in `dragons.csv`.
 - **HP x3**: in-game HP is the base value x 3 (`GameRules.HP_SCALE`) so matches last long enough.
 - **JavaFX**: menu-style screens use JavaFX controls; the battle arena, tiles and backdrops are drawn on a `Canvas`. The jar bundles JavaFX for Windows, Linux and Apple Silicon macOS, so `java -jar` works without installing JavaFX.
@@ -106,7 +111,7 @@ a simple state machine (`BattleEngine.Phase`), and an event list that the GUI pl
 
 ## 6. Testing
 
-JUnit 5, 133 tests in 19 test classes: the damage formula, the type chart, statuses and buffs, the engine (KO,
+JUnit 5, 124 tests in 19 test classes: the damage formula, the type chart, statuses and buffs, the engine (KO,
 forfeit, the 140-action limit, draw), items, effects and passives, egg hatching, the profile and coins, save and load
 (including old save files), every bot level, sorting the collection (`compareTo`), GUI helpers (text wrapping,
 pictures, message box), and `FullMatchSimulationTest`, which plays full matches (3 difficulties x 40 seeds) with random

@@ -27,8 +27,6 @@ public final class EventType {
     public static final int ITEM = 9;
     /** A dragon rested. */
     public static final int REST = 10;
-    /** Damage was reflected back. */
-    public static final int REFLECT = 11;
     /** The match ended. */
     public static final int END = 12;
 

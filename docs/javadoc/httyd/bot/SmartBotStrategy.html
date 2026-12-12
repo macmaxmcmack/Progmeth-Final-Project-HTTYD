@@ -65,6 +65,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#getName()" tabindex="0">getName()</a></li>
 <li><a href="#chooseAction(httyd.battle.BattleEngine,httyd.battle.Side,java.util.Random)" tabindex="0">chooseAction(BattleEngine, Side, Random)</a></li>
 <li><a href="#chooseReplacement(httyd.battle.BattleEngine,httyd.battle.Side,java.util.Random)" tabindex="0">chooseReplacement(BattleEngine, Side, Random)</a></li>
+<li><a href="#getFallback()" tabindex="0">getFallback()</a></li>
 </ol>
 </li>
 </ol>
@@ -132,9 +133,12 @@ with the best type matchup.</div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Chooses which dragon to send after the active one fainted.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getName()" class="member-name-link">getName</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="GreedyBotStrategy.html" title="class in httyd.bot">GreedyBotStrategy</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFallback()" class="member-name-link">getFallback</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getName()" class="member-name-link">getName</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -222,6 +226,18 @@ with the best type matchup.</div>
 <dd><code>random</code> - the random source</dd>
 <dt>Returns:</dt>
 <dd>the index in the bot's team of a dragon that has not fainted</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getFallback()">
+<h3>getFallback</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="GreedyBotStrategy.html" title="class in httyd.bot">GreedyBotStrategy</a></span>&nbsp;<span class="element-name">getFallback</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the fallback</dd>
 </dl>
 </div>
 </section>

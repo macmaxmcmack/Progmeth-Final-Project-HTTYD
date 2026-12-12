@@ -17,11 +17,11 @@ import javafx.scene.paint.Color;
  */
 public abstract class ScreenPane extends StackPane {
     /** The game window used for navigation. */
-    protected final GameWindow window;
+    private final GameWindow window;
     /** The shared game objects. */
-    protected final GameContext context;
+    private final GameContext context;
     /** The area where a screen puts its own nodes (above the background). */
-    protected final BorderPane content = new BorderPane();
+    private final BorderPane content = new BorderPane();
 
     /**
      * Creates a screen with the dark striped background.
@@ -99,5 +99,20 @@ public abstract class ScreenPane extends StackPane {
             bar.getChildren().add(button);
         }
         return bar;
+    }
+
+    /** @return the window */
+    public GameWindow getWindow() {
+        return window;
+    }
+
+    /** @return the context */
+    public GameContext getContext() {
+        return context;
+    }
+
+    /** @return the content */
+    public BorderPane getContent() {
+        return content;
     }
 }

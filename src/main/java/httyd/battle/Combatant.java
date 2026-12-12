@@ -25,15 +25,19 @@ public class Combatant {
             this.fraction = fraction;
             this.turnsLeft = turnsLeft;
         }
-    }
 
-    /** Extra dodge chance that lasts a few turns. */
-    private static final class DodgeBonus {
-        private final double percent;
-        private int turnsLeft;
+        /** @return the fraction */
+        public double getFraction() {
+            return fraction;
+        }
 
-        private DodgeBonus(double percent, int turnsLeft) {
-            this.percent = percent;
+        /** @return the turnsLeft */
+        public int getTurnsLeft() {
+            return turnsLeft;
+        }
+
+        /** @param turnsLeft the new turnsLeft */
+        public void setTurnsLeft(int turnsLeft) {
             this.turnsLeft = turnsLeft;
         }
     }
@@ -48,7 +52,6 @@ public class Combatant {
     private int ultimateCharge;
     private int ownTurns;
     private final List<StatModifier> modifiers = new ArrayList<>();
-    private final List<DodgeBonus> dodgeBonuses = new ArrayList<>();
     /** One slot per {@link DotType} (index = getIndex()); null means the dragon does not have it. */
     private final Dot[] dots = new Dot[DotType.all().length];
 
@@ -237,26 +240,6 @@ public class Combatant {
     }
 
     /**
-     * Gives extra dodge chance for a number of own turns.
-     *
-     * @param percent extra dodge chance in percent
-     * @param turns   own turns
-     */
-    public void addDodgeBonus(double percent, int turns) {
-        dodgeBonuses.clear();
-        dodgeBonuses.add(new DodgeBonus(percent, turns + 1));
-    }
-
-    /** @return the total dodge bonus from the passive and temporary effects, in percent */
-    public double getDodgeBonus() {
-        double total = passive.dodgeBonus(this);
-        for (DodgeBonus b : dodgeBonuses) {
-            total += b.percent;
-        }
-        return total;
-    }
-
-    /**
      * Applies a damage-over-time status. A new status of the same type replaces the old one.
      *
      * @param type     the status type
@@ -383,13 +366,31 @@ public class Combatant {
                 modifiers.remove(i);
             }
         }
-        for (int i = dodgeBonuses.size() - 1; i >= 0; i--) {
-            DodgeBonus b = dodgeBonuses.get(i);
-            b.turnsLeft--;
-            if (b.turnsLeft <= 0) {
-                dodgeBonuses.remove(i);
-            }
-        }
         ownTurns++;
+    }
+
+    /** @param currentHp the new currentHp */
+    public void setCurrentHp(int currentHp) {
+        this.currentHp = currentHp;
+    }
+
+    /** @param shots the new shots */
+    public void setShots(int shots) {
+        this.shots = shots;
+    }
+
+    /** @param ultimateCharge the new ultimateCharge */
+    public void setUltimateCharge(int ultimateCharge) {
+        this.ultimateCharge = ultimateCharge;
+    }
+
+    /** @param ownTurns the new ownTurns */
+    public void setOwnTurns(int ownTurns) {
+        this.ownTurns = ownTurns;
+    }
+
+    /** @return the dots */
+    public Dot[] getDots() {
+        return dots;
     }
 }

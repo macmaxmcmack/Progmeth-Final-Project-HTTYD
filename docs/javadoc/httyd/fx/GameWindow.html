@@ -78,6 +78,17 @@ loadScripts(document, 'script');</script>
 <li><a href="#showHowTo()" tabindex="0">showHowTo()</a></li>
 <li><a href="#quit()" tabindex="0">quit()</a></li>
 <li><a href="#getStage()" tabindex="0">getStage()</a></li>
+<li><a href="#getContext()" tabindex="0">getContext()</a></li>
+<li><a href="#getArea()" tabindex="0">getArea()</a></li>
+<li><a href="#getMenu()" tabindex="0">getMenu()</a></li>
+<li><a href="#getEgg()" tabindex="0">getEgg()</a></li>
+<li><a href="#getCollection()" tabindex="0">getCollection()</a></li>
+<li><a href="#getTeamSelect()" tabindex="0">getTeamSelect()</a></li>
+<li><a href="#getFieldSelect()" tabindex="0">getFieldSelect()</a></li>
+<li><a href="#getBattle()" tabindex="0">getBattle()</a></li>
+<li><a href="#getHowTo()" tabindex="0">getHowTo()</a></li>
+<li><a href="#getCurrent()" tabindex="0">getCurrent()</a></li>
+<li><a href="#setCurrent(httyd.fx.ScreenPane)" tabindex="0">setCurrent(ScreenPane)</a></li>
 </ol>
 </li>
 </ol>
@@ -149,8 +160,38 @@ swapped into that area when it is needed.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.stage.Stage</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStage()" class="member-name-link">getStage</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.layout.StackPane</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getArea()" class="member-name-link">getArea</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BattleScreen.html" title="class in httyd.fx">BattleScreen</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBattle()" class="member-name-link">getBattle</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="CollectionScreen.html" title="class in httyd.fx">CollectionScreen</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCollection()" class="member-name-link">getCollection</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="GameContext.html" title="class in httyd.fx">GameContext</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getContext()" class="member-name-link">getContext</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ScreenPane.html" title="class in httyd.fx">ScreenPane</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCurrent()" class="member-name-link">getCurrent</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="EggScreen.html" title="class in httyd.fx">EggScreen</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEgg()" class="member-name-link">getEgg</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="FieldSelectScreen.html" title="class in httyd.fx">FieldSelectScreen</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFieldSelect()" class="member-name-link">getFieldSelect</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="HowToScreen.html" title="class in httyd.fx">HowToScreen</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHowTo()" class="member-name-link">getHowTo</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="MenuScreen.html" title="class in httyd.fx">MenuScreen</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMenu()" class="member-name-link">getMenu</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.stage.Stage</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStage()" class="member-name-link">getStage</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TeamSelectScreen.html" title="class in httyd.fx">TeamSelectScreen</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTeamSelect()" class="member-name-link">getTeamSelect</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#quit()" class="member-name-link">quit</a>()</code></div>
@@ -158,40 +199,43 @@ swapped into that area when it is needed.</div>
 <div class="block">Closes the game.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showCollection()" class="member-name-link">showCollection</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCurrent(httyd.fx.ScreenPane)" class="member-name-link">setCurrent</a><wbr>(<a href="ScreenPane.html" title="class in httyd.fx">ScreenPane</a>&nbsp;current)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showCollection()" class="member-name-link">showCollection</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Shows the collection screen.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showEgg()" class="member-name-link">showEgg</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showEgg()" class="member-name-link">showEgg</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Shows the egg hatching screen.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showFieldSelect(httyd.fx.MatchSetup)" class="member-name-link">showFieldSelect</a><wbr>(<a href="MatchSetup.html" title="class in httyd.fx">MatchSetup</a>&nbsp;setup)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showFieldSelect(httyd.fx.MatchSetup)" class="member-name-link">showFieldSelect</a><wbr>(<a href="MatchSetup.html" title="class in httyd.fx">MatchSetup</a>&nbsp;setup)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Shows the battlefield selection screen.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showHowTo()" class="member-name-link">showHowTo</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showHowTo()" class="member-name-link">showHowTo</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Shows the how-to-play screen.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showMenu()" class="member-name-link">showMenu</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showMenu()" class="member-name-link">showMenu</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Shows the main menu and starts the music.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showTeamSelect()" class="member-name-link">showTeamSelect</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showTeamSelect()" class="member-name-link">showTeamSelect</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Shows the team selection screen.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startBattle(httyd.fx.MatchSetup,httyd.battle.BattleSession,httyd.model.field.BattlefieldType)" class="member-name-link">startBattle</a><wbr>(<a href="MatchSetup.html" title="class in httyd.fx">MatchSetup</a>&nbsp;setup,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startBattle(httyd.fx.MatchSetup,httyd.battle.BattleSession,httyd.model.field.BattlefieldType)" class="member-name-link">startBattle</a><wbr>(<a href="MatchSetup.html" title="class in httyd.fx">MatchSetup</a>&nbsp;setup,
  <a href="../battle/BattleSession.html" title="class in httyd.battle">BattleSession</a>&nbsp;session,
  <a href="../model/field/BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a>&nbsp;field)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Starts a battle.</div>
 </div>
 </div>
@@ -367,6 +411,138 @@ swapped into that area when it is needed.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the stage</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getContext()">
+<h3>getContext</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="GameContext.html" title="class in httyd.fx">GameContext</a></span>&nbsp;<span class="element-name">getContext</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the context</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getArea()">
+<h3>getArea</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.layout.StackPane</span>&nbsp;<span class="element-name">getArea</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the area</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getMenu()">
+<h3>getMenu</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="MenuScreen.html" title="class in httyd.fx">MenuScreen</a></span>&nbsp;<span class="element-name">getMenu</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the menu</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getEgg()">
+<h3>getEgg</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="EggScreen.html" title="class in httyd.fx">EggScreen</a></span>&nbsp;<span class="element-name">getEgg</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the egg</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getCollection()">
+<h3>getCollection</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CollectionScreen.html" title="class in httyd.fx">CollectionScreen</a></span>&nbsp;<span class="element-name">getCollection</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the collection</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getTeamSelect()">
+<h3>getTeamSelect</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TeamSelectScreen.html" title="class in httyd.fx">TeamSelectScreen</a></span>&nbsp;<span class="element-name">getTeamSelect</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the teamSelect</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getFieldSelect()">
+<h3>getFieldSelect</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="FieldSelectScreen.html" title="class in httyd.fx">FieldSelectScreen</a></span>&nbsp;<span class="element-name">getFieldSelect</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the fieldSelect</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getBattle()">
+<h3>getBattle</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BattleScreen.html" title="class in httyd.fx">BattleScreen</a></span>&nbsp;<span class="element-name">getBattle</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the battle</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getHowTo()">
+<h3>getHowTo</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HowToScreen.html" title="class in httyd.fx">HowToScreen</a></span>&nbsp;<span class="element-name">getHowTo</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the howTo</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getCurrent()">
+<h3>getCurrent</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ScreenPane.html" title="class in httyd.fx">ScreenPane</a></span>&nbsp;<span class="element-name">getCurrent</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the current</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setCurrent(httyd.fx.ScreenPane)">
+<h3>setCurrent</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setCurrent</span><wbr><span class="parameters">(<a href="ScreenPane.html" title="class in httyd.fx">ScreenPane</a>&nbsp;current)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>current</code> - the new current</dd>
 </dl>
 </div>
 </section>

@@ -2,13 +2,13 @@
 
 | Time | Topic | What to show / say |
 |---|---|---|
-| 0:00-0:45 | Introduce the game | HTTYD theme, 28 dragons in 7 classes, bot opponent, eggs, 7 battlefields. Open the main menu |
+| 0:00-0:45 | Introduce the game | HTTYD theme, 14 dragons in 3 classes, bot opponent, eggs, 4 battlefields. Open the main menu |
 | 0:45-1:45 | Demo 1: eggs and collection | Open an egg (tier chances), then the collection sorted rarest first (`OwnedDragon.compareTo`) |
 | 1:45-4:00 | Demo 2: a full match | Team / items / difficulty / fields, then fight: type advantage, signature shots, ultimate changes the field, items, win / loss and coins |
 | 4:00-5:00 | Architecture | The 3 layers: model and engine have no GUI code; the screen only plays back `BattleEvent`s (`docs/uml/04-battle-engine.png`) |
 | 5:00-8:00 | The four OOP topics in real code | Inheritance: `Item` and its 4 children, `ScreenPane` and the screens. Interface: `MoveEffect`, `BotStrategy`. Polymorphism: `item.use(...)`, `strategy.chooseAction(...)`, `GameWindow.show(ScreenPane)`. Access: `private` HP with `takeDamage` / `heal`, `protected` constructors, package-private `BotSupport` |
 | 8:00-9:00 | Tests and build | `gradlew test` passes (133 tests), `gradlew jar`, run the jar from a new empty folder |
-| 9:00-10:00 | Wrap-up | Limits (self-designed type chart, bot only), future work (PvP, more dragons) |
+| 9:00-10:00 | Wrap-up | Limits (self-designed type triangle, bot only), future work (PvP, more dragons) |
 
 Likely questions
 - Why is `MoveEffect` an interface and `BaseMoveEffect` an abstract class? The interface says what every effect can do;

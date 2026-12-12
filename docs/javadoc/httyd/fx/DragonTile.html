@@ -74,6 +74,11 @@ loadScripts(document, 'script');</script>
 <li><a href="#setSelected(boolean)" tabindex="0">setSelected(boolean)</a></li>
 <li><a href="#setDimmed(boolean)" tabindex="0">setDimmed(boolean)</a></li>
 <li><a href="#setBadge(int)" tabindex="0">setBadge(int)</a></li>
+<li><a href="#isSelected()" tabindex="0">isSelected()</a></li>
+<li><a href="#isDimmed()" tabindex="0">isDimmed()</a></li>
+<li><a href="#getBadge()" tabindex="0">getBadge()</a></li>
+<li><a href="#isHovered()" tabindex="0">isHovered()</a></li>
+<li><a href="#setHovered(boolean)" tabindex="0">setHovered(boolean)</a></li>
 </ol>
 </li>
 </ol>
@@ -167,8 +172,20 @@ the team).</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/dragon/OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDragon()" class="member-name-link">getDragon</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBadge()" class="member-name-link">getBadge</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/dragon/OwnedDragon.html" title="class in httyd.model.dragon">OwnedDragon</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDragon()" class="member-name-link">getDragon</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isDimmed()" class="member-name-link">isDimmed</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isHovered()" class="member-name-link">isHovered</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isSelected()" class="member-name-link">isSelected</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBadge(int)" class="member-name-link">setBadge</a><wbr>(int&nbsp;badge)</code></div>
@@ -177,8 +194,11 @@ the team).</div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDimmed(boolean)" class="member-name-link">setDimmed</a><wbr>(boolean&nbsp;dimmed)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSelected(boolean)" class="member-name-link">setSelected</a><wbr>(boolean&nbsp;selected)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHovered(boolean)" class="member-name-link">setHovered</a><wbr>(boolean&nbsp;hovered)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSelected(boolean)" class="member-name-link">setSelected</a><wbr>(boolean&nbsp;selected)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -313,6 +333,66 @@ the team).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>badge</code> - the place number to show in the corner, 0 for none</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isSelected()">
+<h3>isSelected</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isSelected</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the selected</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isDimmed()">
+<h3>isDimmed</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isDimmed</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the dimmed</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getBadge()">
+<h3>getBadge</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getBadge</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the badge</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isHovered()">
+<h3>isHovered</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isHovered</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the hovered</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setHovered(boolean)">
+<h3>setHovered</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setHovered</span><wbr><span class="parameters">(boolean&nbsp;hovered)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>hovered</code> - the new hovered</dd>
 </dl>
 </div>
 </section>

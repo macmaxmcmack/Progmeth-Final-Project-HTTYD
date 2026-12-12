@@ -16,66 +16,6 @@ public final class Passives {
     private Passives() {
     }
 
-    /** Extra dodge chance, either permanent or only during the first turns of the battle. */
-    public static class DodgeUp extends AbstractPassive {
-        private final double percent;
-        private final int turns;
-
-        /** @param turns number of own turns the bonus lasts, 0 for the whole battle */
-        public DodgeUp(String n, String d, double percent, int turns) {
-            super(n, d);
-            this.percent = percent;
-            this.turns = turns;
-        }
-
-        @Override
-        public double dodgeBonus(Combatant self) {
-            if (turns > 0 && self.getOwnTurns() >= turns) {
-                return 0;
-            }
-            return percent;
-        }
-    }
-
-    /** Reflects a percentage of the damage received back to the attacker. */
-    public static class ReflectDamage extends AbstractPassive {
-        private final double percent;
-
-        public ReflectDamage(String n, String d, double percent) {
-            super(n, d);
-            this.percent = percent;
-        }
-
-        @Override
-        public void onAttacked(Combatant self, Combatant attacker, int damage, MoveKind kind, BattleLog log) {
-            int back = (int) Math.round(damage * percent / 100.0);
-            if (back > 0) {
-                log.reflect(self, attacker, attacker.takeDamage(back));
-            }
-        }
-    }
-
-    /** Reflects a percentage of the owner's own Atk when hit by a plain attack. */
-    public static class ReflectAttack extends AbstractPassive {
-        private final double percent;
-
-        public ReflectAttack(String n, String d, double percent) {
-            super(n, d);
-            this.percent = percent;
-        }
-
-        @Override
-        public void onAttacked(Combatant self, Combatant attacker, int damage, MoveKind kind, BattleLog log) {
-            if (kind != MoveKind.TYPELESS) {
-                return;
-            }
-            int back = (int) Math.round(self.getBaseStat(Stat.ATK) * percent / 100.0);
-            if (back > 0) {
-                log.reflect(self, attacker, attacker.takeDamage(back));
-            }
-        }
-    }
-
     /** Gains a short Atk bonus every time the owner is hit (Skrill). */
     public static class Conductor extends AbstractPassive {
         private final int flat;
@@ -90,20 +30,10 @@ public final class Passives {
             self.addModifier(Stat.ATK, 0, flat, 1, false);
             log.status(self, self.getName() + " charges lightning! Attack increased");
         }
-    }
 
-    /** Critical hits against the owner deal less damage. */
-    public static class CritResist extends AbstractPassive {
-        private final double percent;
-
-        public CritResist(String n, String d, double percent) {
-            super(n, d);
-            this.percent = percent;
-        }
-
-        @Override
-        public double incomingDamageMultiplier(MoveKind kind, boolean crit) {
-            return crit ? 1.0 - percent / 100.0 : 1.0;
+        /** @return the flat */
+        public int getFlat() {
+            return flat;
         }
     }
 
@@ -122,27 +52,15 @@ public final class Passives {
         public double statMultiplierOnOpponent(Stat other) {
             return other == stat ? 1.0 - percent / 100.0 : 1.0;
         }
-    }
 
-    /** Gains Spd every time a Signature move is used, up to a maximum number of stacks. */
-    public static class SparksJet extends AbstractPassive {
-        private final int flat;
-        private final int maxStacks;
-        private int stacks;
-
-        public SparksJet(String n, String d, int flat, int maxStacks) {
-            super(n, d);
-            this.flat = flat;
-            this.maxStacks = maxStacks;
+        /** @return the stat */
+        public Stat getStat() {
+            return stat;
         }
 
-        @Override
-        public void onMoveUsed(Combatant self, MoveKind kind, BattleLog log) {
-            if (kind == MoveKind.SIGNATURE && stacks < maxStacks) {
-                stacks++;
-                self.addModifier(Stat.SPD, 0, flat, -1, true);
-                log.status(self, self.getName() + " Speed increased");
-            }
+        /** @return the percent */
+        public double getPercent() {
+            return percent;
         }
     }
 
@@ -166,6 +84,26 @@ public final class Passives {
                 self.addModifier(Stat.DEF, 0, gain, -1, true);
             }
         }
+
+        /** @return the flat */
+        public int getFlat() {
+            return flat;
+        }
+
+        /** @return the maxTotal */
+        public int getMaxTotal() {
+            return maxTotal;
+        }
+
+        /** @return the total */
+        public int getTotal() {
+            return total;
+        }
+
+        /** @param total the new total */
+        public void setTotal(int total) {
+            this.total = total;
+        }
     }
 
     /** Reduces all damage the owner receives. */
@@ -178,39 +116,13 @@ public final class Passives {
         }
 
         @Override
-        public double incomingDamageMultiplier(MoveKind kind, boolean crit) {
+        public double incomingDamageMultiplier(MoveKind kind) {
             return 1.0 - percent / 100.0;
         }
-    }
 
-    /** Heals when the previous turn did not use a Signature move (Hotburple). */
-    public static class LazySlumber extends AbstractPassive {
-        private final double percent;
-        private boolean usedSignatureLastTurn = true;
-        private boolean actedBefore;
-
-        public LazySlumber(String n, String d, double percent) {
-            super(n, d);
-            this.percent = percent;
-        }
-
-        @Override
-        public void onTurnStart(Combatant self, BattleLog log) {
-            if (actedBefore && !usedSignatureLastTurn) {
-                int amount = self.heal((int) Math.round(self.getMaxHp() * percent / 100.0));
-                if (amount > 0) {
-                    log.heal(self, amount);
-                }
-            }
-            actedBefore = true;
-            usedSignatureLastTurn = false;
-        }
-
-        @Override
-        public void onMoveUsed(Combatant self, MoveKind kind, BattleLog log) {
-            if (kind == MoveKind.SIGNATURE) {
-                usedSignatureLastTurn = true;
-            }
+        /** @return the percent */
+        public double getPercent() {
+            return percent;
         }
     }
 
@@ -242,6 +154,16 @@ public final class Passives {
             boolean low = self.getCurrentHp() * 100.0 < self.getMaxHp() * thresholdPercent;
             return stat == Stat.DEF && low ? flat : 0;
         }
+
+        /** @return the flat */
+        public int getFlat() {
+            return flat;
+        }
+
+        /** @return the thresholdPercent */
+        public double getThresholdPercent() {
+            return thresholdPercent;
+        }
     }
 
     /** Flat Atk bonus when the owner is faster than the opponent. */
@@ -261,20 +183,10 @@ public final class Passives {
             }
             return 0;
         }
-    }
 
-    /** Plain attacks have a higher critical chance. */
-    public static class TypelessCrit extends AbstractPassive {
-        private final double percent;
-
-        public TypelessCrit(String n, String d, double percent) {
-            super(n, d);
-            this.percent = percent;
-        }
-
-        @Override
-        public double critChanceBonus(MoveKind kind) {
-            return kind == MoveKind.TYPELESS ? percent / 100.0 : 0;
+        /** @return the flat */
+        public int getFlat() {
+            return flat;
         }
     }
 
@@ -290,6 +202,11 @@ public final class Passives {
         @Override
         public boolean immuneToDebuff(Stat other) {
             return other == stat;
+        }
+
+        /** @return the stat */
+        public Stat getStat() {
+            return stat;
         }
     }
 
@@ -312,6 +229,16 @@ public final class Passives {
             }
             return result;
         }
+
+        /** @return the percent */
+        public double getPercent() {
+            return percent;
+        }
+
+        /** @return the turns */
+        public int getTurns() {
+            return turns;
+        }
     }
 
     /** A permanent flat bonus to one stat. */
@@ -329,6 +256,16 @@ public final class Passives {
         public double flatStatBonus(Combatant self, Combatant foe, Stat other) {
             return other == stat ? flat : 0;
         }
+
+        /** @return the stat */
+        public Stat getStat() {
+            return stat;
+        }
+
+        /** @return the flat */
+        public int getFlat() {
+            return flat;
+        }
     }
 
     /** The owner deals more damage with every attack. */
@@ -343,6 +280,11 @@ public final class Passives {
         @Override
         public double outgoingDamageMultiplier(MoveKind kind) {
             return 1.0 + percent / 100.0;
+        }
+
+        /** @return the percent */
+        public double getPercent() {
+            return percent;
         }
     }
 
@@ -361,6 +303,16 @@ public final class Passives {
             }
             used = true;
             return true;
+        }
+
+        /** @return the used */
+        public boolean isUsed() {
+            return used;
+        }
+
+        /** @param used the new used */
+        public void setUsed(boolean used) {
+            this.used = used;
         }
     }
 

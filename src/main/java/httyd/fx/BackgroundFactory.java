@@ -9,7 +9,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
 /**
- * Draws the backdrops of the seven battlefields with simple shapes on a {@link GraphicsContext}.
+ * Draws the backdrops of the four battlefields with simple shapes on a {@link GraphicsContext}.
  * Every backdrop is designed on a small 240 x 135 grid and then scaled to the size asked for.
  */
 public final class BackgroundFactory {
@@ -41,12 +41,6 @@ public final class BackgroundFactory {
             thunder(g, r);
         } else if (type == BattlefieldType.VOLCANO_CRATER) {
             volcano(g, r);
-        } else if (type == BattlefieldType.DEEP_CAVE) {
-            cave(g, r);
-        } else if (type == BattlefieldType.DEEP_FOREST) {
-            forest(g, r);
-        } else if (type == BattlefieldType.TOXIC_RUINS) {
-            ruins(g, r);
         } else if (type == BattlefieldType.OPEN_OCEAN) {
             ocean(g, r);
         } else {
@@ -141,54 +135,6 @@ public final class BackgroundFactory {
             g.fillRect(r.nextInt(BASE_W), 90 + r.nextInt(40), 14 + r.nextInt(14), 2);
         }
         platforms(g, rgb(0x9A5A3A));
-    }
-
-    private static void cave(GraphicsContext g, Random r) {
-        gradient(g, 0, BASE_H, rgb(0x1E1B26), rgb(0x4A4152));
-        g.setFill(rgb(0x38323F));
-        for (int i = 0; i < 12; i++) {
-            int x = i * 22 + r.nextInt(10);
-            int len = 14 + r.nextInt(26);
-            g.fillPolygon(new double[] {x, x + 10, x + 5}, new double[] {0, 0, len}, 3);
-        }
-        g.setFill(rgb(0x6FC3FF));
-        for (int i = 0; i < 9; i++) {
-            g.fillRect(r.nextInt(BASE_W), 40 + r.nextInt(40), 2, 2);
-        }
-        ground(g, rgb(0x6B6275), rgb(0x2E2A36), 82);
-        platforms(g, rgb(0x8C8497));
-    }
-
-    private static void forest(GraphicsContext g, Random r) {
-        sky(g, rgb(0x2E6B4A), rgb(0xA7D98A), 74);
-        for (int i = 0; i < 9; i++) {
-            int x = i * 28 - 6 + r.nextInt(8);
-            g.setFill(rgb(0x5B3B22));
-            g.fillRect(x + 8, 30, 8, 60);
-            g.setFill(rgb(0x2F8A3F));
-            g.fillOval(x - 4, 6 + r.nextInt(12), 32, 34);
-            g.setFill(rgb(0x3FA64F));
-            g.fillOval(x, 10, 20, 20);
-        }
-        ground(g, rgb(0x4C8C3A), rgb(0x264F22), 76);
-        platforms(g, rgb(0x6FB052));
-    }
-
-    private static void ruins(GraphicsContext g, Random r) {
-        sky(g, rgb(0x3A2A4F), rgb(0x9AD06A), 80);
-        g.setFill(rgb(0x4A3A5E));
-        for (int i = 0; i < 6; i++) {
-            int x = i * 40 + r.nextInt(12);
-            int h = 30 + r.nextInt(30);
-            g.fillRect(x, 80 - h, 14, h);
-            g.fillRect(x + 4, 80 - h - 6, 6, 6);
-        }
-        g.setFill(rgb(0xB8E986));
-        for (int i = 0; i < 5; i++) {
-            g.fillRect(r.nextInt(BASE_W - 40), 60 + r.nextInt(24), 40, 3);
-        }
-        ground(g, rgb(0x586B3E), rgb(0x2A3320), 80);
-        platforms(g, rgb(0x7B9158));
     }
 
     private static void ocean(GraphicsContext g, Random r) {

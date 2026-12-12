@@ -133,4 +133,14 @@ public final class Theme {
         }
         return ratio > 0.2 ? HP_MID : HP_LOW;
     }
+
+    /** @return the loaded */
+    public static boolean isLoaded() {
+        return loaded;
+    }
+
+    /** @param loaded the new loaded */
+    public static void setLoaded(boolean loaded) {
+        Theme.loaded = loaded;
+    }
 }

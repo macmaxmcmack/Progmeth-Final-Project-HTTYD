@@ -84,7 +84,7 @@ public class BattleScreen extends ScreenPane {
         super(window, context);
         arena.setOnMouseClicked(e -> skipCurrent());
         messageBox.setOnMouseClicked(e -> skipCurrent());
-        content.setCenter(arena);
+        getContent().setCenter(arena);
 
         buildCommandArea();
         commandArea.setMinSize(COMMAND_W, COMMAND_H);
@@ -93,7 +93,7 @@ public class BattleScreen extends ScreenPane {
         HBox bottom = new HBox(12, messageBox, commandArea);
         bottom.setPadding(new Insets(8, 14, 12, 14));
         bottom.setPrefHeight(250);
-        content.setBottom(bottom);
+        getContent().setBottom(bottom);
 
         timer = new AnimationTimer() {
             @Override
@@ -145,10 +145,10 @@ public class BattleScreen extends ScreenPane {
 
         RetroButton again = new RetroButton("Play Again", Theme.ACCENT);
         again.setFixedSize(COMMAND_W, 60);
-        again.setOnAction(e -> window.showFieldSelect(setup));
+        again.setOnAction(e -> getWindow().showFieldSelect(setup));
         RetroButton menu = new RetroButton("Main Menu", Theme.ACCENT_2);
         menu.setFixedSize(COMMAND_W, 60);
-        menu.setOnAction(e -> window.showMenu());
+        menu.setOnAction(e -> getWindow().showMenu());
         resultPanel.setAlignment(Pos.CENTER);
         resultPanel.getChildren().addAll(again, menu);
 
@@ -296,7 +296,7 @@ public class BattleScreen extends ScreenPane {
         } else {
             holdLeft = holdFor(e);
         }
-        SoundPlayer sound = context.getSound();
+        SoundPlayer sound = getContext().getSound();
         Side side = e.getSide();
         int value = e.getValue();
         switch (e.getType()) {
@@ -310,7 +310,6 @@ public class BattleScreen extends ScreenPane {
                 }
                 break;
             case EventType.DAMAGE:
-            case EventType.REFLECT:
                 arena.changeHp(side, -value);
                 arena.floatText(side, "-" + value, Theme.rgb(0xFF5A4D), 30);
                 sound.play(SoundPlayer.HIT);
@@ -376,7 +375,7 @@ public class BattleScreen extends ScreenPane {
             case EventType.END:
                 return 900;
             default:
-                // DAMAGE, REFLECT, HEAL, DODGE
+                // DAMAGE, HEAL, DODGE
                 return 650;
         }
     }
@@ -452,7 +451,7 @@ public class BattleScreen extends ScreenPane {
         if (state != CHOOSING && state != ITEMS) {
             return;
         }
-        context.getSound().play(SoundPlayer.CLICK);
+        getContext().getSound().play(SoundPlayer.CLICK);
         enqueue(session.playerAction(action));
     }
 
@@ -485,7 +484,7 @@ public class BattleScreen extends ScreenPane {
     }
 
     private void forfeit() {
-        if (Dialogs.confirm(window.getStage(), "Forfeit?", "If you forfeit, you lose the match immediately.",
+        if (Dialogs.confirm(getWindow().getStage(), "Forfeit?", "If you forfeit, you lose the match immediately.",
                 "Forfeit", "Keep Fighting")) {
             enqueue(engine.forfeit(Side.PLAYER));
         }
@@ -506,7 +505,7 @@ public class BattleScreen extends ScreenPane {
             b.setFont(Theme.font(16, true));
             b.setFixedSize(COMMAND_W, 62);
             b.setOnAction(e -> {
-                context.getSound().play(SoundPlayer.CLICK);
+                getContext().getSound().play(SoundPlayer.CLICK);
                 enqueue(session.playerReplacement(index));
             });
             replacePanel.getChildren().add(b);
@@ -523,27 +522,27 @@ public class BattleScreen extends ScreenPane {
         int reward = 0;
         if (!rewarded) {
             rewarded = true;
-            reward = context.getProfile().recordResult(outcome);
-            context.save();
+            reward = getContext().getProfile().recordResult(outcome);
+            getContext().save();
         }
         String title;
         Color color;
         if (outcome == BattleEngine.OUTCOME_PLAYER_WIN) {
             title = "Victory!";
             color = Theme.GOLD;
-            context.getSound().play(SoundPlayer.WIN);
+            getContext().getSound().play(SoundPlayer.WIN);
         } else if (outcome == BattleEngine.OUTCOME_OPPONENT_WIN) {
             title = "Defeat";
             color = Theme.rgb(0xFF6B5E);
-            context.getSound().play(SoundPlayer.LOSE);
+            getContext().getSound().play(SoundPlayer.LOSE);
         } else {
             title = "Draw";
             color = Theme.PAPER;
-            context.getSound().play(SoundPlayer.LOSE);
+            getContext().getSound().play(SoundPlayer.LOSE);
         }
         arena.setBanner(title, color);
         messageBox.push(title + "  " + reasonText(outcome) + "\nYou earned " + reward + " coins (balance: "
-                + context.getProfile().getCoins() + ")");
+                + getContext().getProfile().getCoins() + ")");
         showCard(resultPanel);
     }
 
@@ -565,5 +564,205 @@ public class BattleScreen extends ScreenPane {
             return "You defeated all of the bot's dragons";
         }
         return "All of your dragons fainted";
+    }
+
+    /** @return the arena */
+    public Arena getArena() {
+        return arena;
+    }
+
+    /** @return the messageBox */
+    public MessageBox getMessageBox() {
+        return messageBox;
+    }
+
+    /** @return the commandArea */
+    public StackPane getCommandArea() {
+        return commandArea;
+    }
+
+    /** @return the itemsPanel */
+    public VBox getItemsPanel() {
+        return itemsPanel;
+    }
+
+    /** @return the replacePanel */
+    public VBox getReplacePanel() {
+        return replacePanel;
+    }
+
+    /** @return the mainPanel */
+    public GridPane getMainPanel() {
+        return mainPanel;
+    }
+
+    /** @return the waitPanel */
+    public VBox getWaitPanel() {
+        return waitPanel;
+    }
+
+    /** @return the resultPanel */
+    public VBox getResultPanel() {
+        return resultPanel;
+    }
+
+    /** @return the attackButton */
+    public RetroButton getAttackButton() {
+        return attackButton;
+    }
+
+    /** @return the signatureButton */
+    public RetroButton getSignatureButton() {
+        return signatureButton;
+    }
+
+    /** @return the ultimateButton */
+    public RetroButton getUltimateButton() {
+        return ultimateButton;
+    }
+
+    /** @return the itemButton */
+    public RetroButton getItemButton() {
+        return itemButton;
+    }
+
+    /** @return the restButton */
+    public RetroButton getRestButton() {
+        return restButton;
+    }
+
+    /** @return the forfeitButton */
+    public RetroButton getForfeitButton() {
+        return forfeitButton;
+    }
+
+    /** @return the timer */
+    public AnimationTimer getTimer() {
+        return timer;
+    }
+
+    /** @return the queue */
+    public List<BattleEvent> getQueue() {
+        return queue;
+    }
+
+    /** @return the setup */
+    public MatchSetup getSetup() {
+        return setup;
+    }
+
+    /** @param setup the new setup */
+    public void setSetup(MatchSetup setup) {
+        this.setup = setup;
+    }
+
+    /** @return the session */
+    public BattleSession getSession() {
+        return session;
+    }
+
+    /** @param session the new session */
+    public void setSession(BattleSession session) {
+        this.session = session;
+    }
+
+    /** @return the engine */
+    public BattleEngine getEngine() {
+        return engine;
+    }
+
+    /** @param engine the new engine */
+    public void setEngine(BattleEngine engine) {
+        this.engine = engine;
+    }
+
+    /** @return the state */
+    public int getState() {
+        return state;
+    }
+
+    /** @param state the new state */
+    public void setState(int state) {
+        this.state = state;
+    }
+
+    /** @return the eventActive */
+    public boolean isEventActive() {
+        return eventActive;
+    }
+
+    /** @param eventActive the new eventActive */
+    public void setEventActive(boolean eventActive) {
+        this.eventActive = eventActive;
+    }
+
+    /** @return the holdLeft */
+    public double getHoldLeft() {
+        return holdLeft;
+    }
+
+    /** @param holdLeft the new holdLeft */
+    public void setHoldLeft(double holdLeft) {
+        this.holdLeft = holdLeft;
+    }
+
+    /** @return the delayLeft */
+    public double getDelayLeft() {
+        return delayLeft;
+    }
+
+    /** @param delayLeft the new delayLeft */
+    public void setDelayLeft(double delayLeft) {
+        this.delayLeft = delayLeft;
+    }
+
+    /** @return the afterDelay */
+    public Runnable getAfterDelay() {
+        return afterDelay;
+    }
+
+    /** @param afterDelay the new afterDelay */
+    public void setAfterDelay(Runnable afterDelay) {
+        this.afterDelay = afterDelay;
+    }
+
+    /** @return the fastForward */
+    public boolean isFastForward() {
+        return fastForward;
+    }
+
+    /** @param fastForward the new fastForward */
+    public void setFastForward(boolean fastForward) {
+        this.fastForward = fastForward;
+    }
+
+    /** @return the rewarded */
+    public boolean isRewarded() {
+        return rewarded;
+    }
+
+    /** @param rewarded the new rewarded */
+    public void setRewarded(boolean rewarded) {
+        this.rewarded = rewarded;
+    }
+
+    /** @return the running */
+    public boolean isRunning() {
+        return running;
+    }
+
+    /** @param running the new running */
+    public void setRunning(boolean running) {
+        this.running = running;
+    }
+
+    /** @return the lastTick */
+    public long getLastTick() {
+        return lastTick;
+    }
+
+    /** @param lastTick the new lastTick */
+    public void setLastTick(long lastTick) {
+        this.lastTick = lastTick;
     }
 }

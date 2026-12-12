@@ -65,6 +65,17 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#onShow()" tabindex="0">onShow()</a></li>
+<li><a href="#getScroll()" tabindex="0">getScroll()</a></li>
+<li><a href="#getTiles()" tabindex="0">getTiles()</a></li>
+<li><a href="#getTeamIds()" tabindex="0">getTeamIds()</a></li>
+<li><a href="#getSlots()" tabindex="0">getSlots()</a></li>
+<li><a href="#getItems()" tabindex="0">getItems()</a></li>
+<li><a href="#getItemButtons()" tabindex="0">getItemButtons()</a></li>
+<li><a href="#getDifficultyButtons()" tabindex="0">getDifficultyButtons()</a></li>
+<li><a href="#getItemHint()" tabindex="0">getItemHint()</a></li>
+<li><a href="#getNextButton()" tabindex="0">getNextButton()</a></li>
+<li><a href="#getDifficulty()" tabindex="0">getDifficulty()</a></li>
+<li><a href="#setDifficulty(httyd.model.player.Difficulty)" tabindex="0">setDifficulty(Difficulty)</a></li>
 </ol>
 </li>
 </ol>
@@ -127,9 +138,6 @@ difficulty before a match.</div>
 <section class="field-summary" id="field-summary">
 <h2>Field Summary</h2>
 <div class="inherited-list">
-<h3 id="fields-inherited-from-class-httyd.fx.ScreenPane">Fields inherited from class&nbsp;<a href="ScreenPane.html#field-summary" title="class in httyd.fx">ScreenPane</a></h3>
-<code><a href="ScreenPane.html#content">content</a>, <a href="ScreenPane.html#context">context</a>, <a href="ScreenPane.html#window">window</a></code></div>
-<div class="inherited-list">
 <h3 id="fields-inherited-from-class-javafx.scene.layout.Region">Fields inherited from class&nbsp;javafx.scene.layout.Region</h3>
 <code>USE_COMPUTED_SIZE, USE_PREF_SIZE</code></div>
 <div class="inherited-list">
@@ -162,17 +170,50 @@ difficulty before a match.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/player/Difficulty.html" title="class in httyd.model.player">Difficulty</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDifficulty()" class="member-name-link">getDifficulty</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a>[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDifficultyButtons()" class="member-name-link">getDifficultyButtons</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a>[]</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getItemButtons()" class="member-name-link">getItemButtons</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.control.Label</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getItemHint()" class="member-name-link">getItemHint</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../model/item/ItemType.html" title="class in httyd.model.item">ItemType</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getItems()" class="member-name-link">getItems</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNextButton()" class="member-name-link">getNextButton</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>httyd.fx.TileScroll</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getScroll()" class="member-name-link">getScroll</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>httyd.fx.TeamSelectScreen.TeamSlot[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSlots()" class="member-name-link">getSlots</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTeamIds()" class="member-name-link">getTeamIds</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="DragonTile.html" title="class in httyd.fx">DragonTile</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTiles()" class="member-name-link">getTiles</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onShow()" class="member-name-link">onShow</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Called every time the screen is shown, to refresh its data.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDifficulty(httyd.model.player.Difficulty)" class="member-name-link">setDifficulty</a><wbr>(<a href="../model/player/Difficulty.html" title="class in httyd.model.player">Difficulty</a>&nbsp;difficulty)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-httyd.fx.ScreenPane">Methods inherited from class&nbsp;<a href="ScreenPane.html#method-summary" title="class in httyd.fx">ScreenPane</a></h3>
-<code><a href="ScreenPane.html#header(java.lang.String,java.lang.String,java.lang.Runnable)" title="header(String, String, Runnable)">header</a>, <a href="ScreenPane.html#onHide()" title="onHide()">onHide</a></code></div>
+<code><a href="ScreenPane.html#getContent()" title="getContent()">getContent</a>, <a href="ScreenPane.html#getContext()" title="getContext()">getContext</a>, <a href="ScreenPane.html#getWindow()" title="getWindow()">getWindow</a>, <a href="ScreenPane.html#header(java.lang.String,java.lang.String,java.lang.Runnable)" title="header(String, String, Runnable)">header</a>, <a href="ScreenPane.html#onHide()" title="onHide()">onHide</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-javafx.scene.layout.StackPane">Methods inherited from class&nbsp;javafx.scene.layout.StackPane</h3>
 <code>alignmentProperty, clearConstraints, computeMinHeight, computeMinWidth, computePrefHeight, computePrefWidth, getAlignment, getAlignment, getClassCssMetaData, getContentBias, getCssMetaData, getMargin, layoutChildren, requestLayout, setAlignment, setAlignment, setMargin</code></div>
@@ -237,6 +278,138 @@ difficulty before a match.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="ScreenPane.html#onShow()">onShow</a></code>&nbsp;in class&nbsp;<code><a href="ScreenPane.html" title="class in httyd.fx">ScreenPane</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getScroll()">
+<h3>getScroll</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">httyd.fx.TileScroll</span>&nbsp;<span class="element-name">getScroll</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the scroll</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getTiles()">
+<h3>getTiles</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="DragonTile.html" title="class in httyd.fx">DragonTile</a>&gt;</span>&nbsp;<span class="element-name">getTiles</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the tiles</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getTeamIds()">
+<h3>getTeamIds</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name">getTeamIds</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the teamIds</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getSlots()">
+<h3>getSlots</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">httyd.fx.TeamSelectScreen.TeamSlot[]</span>&nbsp;<span class="element-name">getSlots</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the slots</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getItems()">
+<h3>getItems</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/item/ItemType.html" title="class in httyd.model.item">ItemType</a>&gt;</span>&nbsp;<span class="element-name">getItems</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the items</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getItemButtons()">
+<h3>getItemButtons</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a>[]</span>&nbsp;<span class="element-name">getItemButtons</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the itemButtons</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getDifficultyButtons()">
+<h3>getDifficultyButtons</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a>[]</span>&nbsp;<span class="element-name">getDifficultyButtons</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the difficultyButtons</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getItemHint()">
+<h3>getItemHint</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">getItemHint</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the itemHint</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getNextButton()">
+<h3>getNextButton</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RetroButton.html" title="class in httyd.fx">RetroButton</a></span>&nbsp;<span class="element-name">getNextButton</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the nextButton</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getDifficulty()">
+<h3>getDifficulty</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/player/Difficulty.html" title="class in httyd.model.player">Difficulty</a></span>&nbsp;<span class="element-name">getDifficulty</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the difficulty</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setDifficulty(httyd.model.player.Difficulty)">
+<h3>setDifficulty</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setDifficulty</span><wbr><span class="parameters">(<a href="../model/player/Difficulty.html" title="class in httyd.model.player">Difficulty</a>&nbsp;difficulty)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>difficulty</code> - the new difficulty</dd>
 </dl>
 </div>
 </section>

@@ -80,4 +80,14 @@ public class GachaService {
     public OwnedDragon rollDragon(int id) {
         return new OwnedDragon(id, pickSpecies(100));
     }
+
+    /** @return the repository */
+    public DragonRepository getRepository() {
+        return repository;
+    }
+
+    /** @return the random */
+    public Random getRandom() {
+        return random;
+    }
 }

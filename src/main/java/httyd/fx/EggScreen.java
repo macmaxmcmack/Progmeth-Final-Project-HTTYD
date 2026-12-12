@@ -48,9 +48,9 @@ public class EggScreen extends ScreenPane {
      */
     public EggScreen(GameWindow window, GameContext context) {
         super(window, context);
-        detail = new DragonDetailPane(context.getRepository());
+        detail = new DragonDetailPane(getContext().getRepository());
         detail.setHint("The hatched dragon will appear here");
-        content.setTop(header("Hatch a Dragon Egg", "Main Menu", () -> window.showMenu()));
+        getContent().setTop(header("Hatch a Dragon Egg", "Main Menu", () -> getWindow().showMenu()));
 
         openButton.setFixedSize(210, 54);
         openButton.setFont(Theme.font(16, true));
@@ -65,7 +65,7 @@ public class EggScreen extends ScreenPane {
         HBox center = new HBox(20, stage, right);
         center.setPadding(new Insets(6, 24, 20, 24));
         BorderPane.setMargin(center, Insets.EMPTY);
-        content.setCenter(center);
+        getContent().setCenter(center);
 
         timer = new AnimationTimer() {
             @Override
@@ -94,22 +94,22 @@ public class EggScreen extends ScreenPane {
 
     private void refreshButton() {
         boolean idle = phase == IDLE || phase == REVEALED;
-        openButton.setDisable(!idle || !context.getProfile().canAffordEgg());
-        multiButton.setDisable(!idle || !context.getProfile().canAffordEggs(GameRules.MULTI_EGG_COUNT));
+        openButton.setDisable(!idle || !getContext().getProfile().canAffordEgg());
+        multiButton.setDisable(!idle || !getContext().getProfile().canAffordEggs(GameRules.MULTI_EGG_COUNT));
         openButton.setText("Open Egg  (" + GameRules.EGG_PRICE + ")");
         multiButton.setText("Open " + GameRules.MULTI_EGG_COUNT + " Eggs  ("
                 + GameRules.EGG_PRICE * GameRules.MULTI_EGG_COUNT + ")");
     }
 
     private void openEggs(int count) {
-        if (!context.getProfile().canAffordEggs(count)) {
+        if (!getContext().getProfile().canAffordEggs(count)) {
             return;
         }
         List<DragonSpecies> before = new ArrayList<>();
-        for (OwnedDragon d : context.getProfile().getDragons()) {
+        for (OwnedDragon d : getContext().getProfile().getDragons()) {
             before.add(d.getSpecies());
         }
-        hatched = context.getProfile().buyEggs(context.getGacha(), count);
+        hatched = getContext().getProfile().buyEggs(getContext().getGacha(), count);
         newSpecies = new ArrayList<>();
         for (OwnedDragon d : hatched) {
             if (!before.contains(d.getSpecies()) && !newSpecies.contains(d.getSpecies())) {
@@ -117,8 +117,8 @@ public class EggScreen extends ScreenPane {
             }
         }
         selectedIndex = bestIndex();
-        context.save();
-        context.getSound().play(SoundPlayer.CLICK);
+        getContext().save();
+        getContext().getSound().play(SoundPlayer.CLICK);
         detail.setDragon(null);
         detail.setHint("Hatching...");
         phase = SHAKING;
@@ -161,7 +161,7 @@ public class EggScreen extends ScreenPane {
             double cy = cellY(i);
             if (x >= cx && x < cx + CELL_W - 8 && y >= cy && y < cy + CELL_H) {
                 selectedIndex = i;
-                context.getSound().play(SoundPlayer.CLICK);
+                getContext().getSound().play(SoundPlayer.CLICK);
                 detail.setDragon(hatched.get(i));
                 return;
             }
@@ -182,12 +182,12 @@ public class EggScreen extends ScreenPane {
             }
             if (crack != lastCrack) {
                 lastCrack = crack;
-                context.getSound().play(SoundPlayer.EGG_CRACK);
+                getContext().getSound().play(SoundPlayer.EGG_CRACK);
             }
             if (elapsed >= SHAKE_MILLIS) {
                 phase = FLASH;
                 phaseStart = System.currentTimeMillis();
-                context.getSound().play(SoundPlayer.EGG_OPEN);
+                getContext().getSound().play(SoundPlayer.EGG_OPEN);
             }
         } else if (phase == FLASH && elapsed >= FLASH_MILLIS) {
             phase = REVEALED;
@@ -278,6 +278,91 @@ public class EggScreen extends ScreenPane {
         }
         g.setFont(Theme.font(16, true));
         g.setFill(Theme.PAPER);
-        g.fillText("Your coins: " + context.getProfile().getCoins(), 20, h - 18);
+        g.fillText("Your coins: " + getContext().getProfile().getCoins(), 20, h - 18);
+    }
+
+    /** @return the stage */
+    public Canvas getStage() {
+        return stage;
+    }
+
+    /** @return the detail */
+    public DragonDetailPane getDetail() {
+        return detail;
+    }
+
+    /** @return the openButton */
+    public RetroButton getOpenButton() {
+        return openButton;
+    }
+
+    /** @return the multiButton */
+    public RetroButton getMultiButton() {
+        return multiButton;
+    }
+
+    /** @return the timer */
+    public AnimationTimer getTimer() {
+        return timer;
+    }
+
+    /** @return the phase */
+    public int getPhase() {
+        return phase;
+    }
+
+    /** @param phase the new phase */
+    public void setPhase(int phase) {
+        this.phase = phase;
+    }
+
+    /** @return the phaseStart */
+    public long getPhaseStart() {
+        return phaseStart;
+    }
+
+    /** @param phaseStart the new phaseStart */
+    public void setPhaseStart(long phaseStart) {
+        this.phaseStart = phaseStart;
+    }
+
+    /** @return the lastCrack */
+    public int getLastCrack() {
+        return lastCrack;
+    }
+
+    /** @param lastCrack the new lastCrack */
+    public void setLastCrack(int lastCrack) {
+        this.lastCrack = lastCrack;
+    }
+
+    /** @return the hatched */
+    public List<OwnedDragon> getHatched() {
+        return hatched;
+    }
+
+    /** @param hatched the new hatched */
+    public void setHatched(List<OwnedDragon> hatched) {
+        this.hatched = hatched;
+    }
+
+    /** @return the newSpecies */
+    public List<DragonSpecies> getNewSpecies() {
+        return newSpecies;
+    }
+
+    /** @param newSpecies the new newSpecies */
+    public void setNewSpecies(List<DragonSpecies> newSpecies) {
+        this.newSpecies = newSpecies;
+    }
+
+    /** @return the selectedIndex */
+    public int getSelectedIndex() {
+        return selectedIndex;
+    }
+
+    /** @param selectedIndex the new selectedIndex */
+    public void setSelectedIndex(int selectedIndex) {
+        this.selectedIndex = selectedIndex;
     }
 }

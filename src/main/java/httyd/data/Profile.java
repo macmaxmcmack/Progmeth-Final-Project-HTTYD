@@ -194,4 +194,19 @@ public class Profile {
         coins += reward;
         return reward;
     }
+
+    /** @param wins the new wins */
+    public void setWins(int wins) {
+        this.wins = wins;
+    }
+
+    /** @param losses the new losses */
+    public void setLosses(int losses) {
+        this.losses = losses;
+    }
+
+    /** @param draws the new draws */
+    public void setDraws(int draws) {
+        this.draws = draws;
+    }
 }

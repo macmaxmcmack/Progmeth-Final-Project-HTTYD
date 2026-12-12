@@ -68,19 +68,11 @@ loadScripts(document, 'script');</script>
 <li><a href="#getField()" tabindex="0">getField()</a></li>
 <li><a href="#getLog()" tabindex="0">getLog()</a></li>
 <li><a href="#getRandom()" tabindex="0">getRandom()</a></li>
-<li><a href="#getPierce()" tabindex="0">getPierce()</a></li>
-<li><a href="#setPierce(double)" tabindex="0">setPierce(double)</a></li>
-<li><a href="#getCritBonus()" tabindex="0">getCritBonus()</a></li>
-<li><a href="#setCritBonus(double)" tabindex="0">setCritBonus(double)</a></li>
-<li><a href="#isForcedCrit()" tabindex="0">isForcedCrit()</a></li>
-<li><a href="#setForcedCrit(boolean)" tabindex="0">setForcedCrit(boolean)</a></li>
-<li><a href="#isSureHit()" tabindex="0">isSureHit()</a></li>
-<li><a href="#setSureHit(boolean)" tabindex="0">setSureHit(boolean)</a></li>
-<li><a href="#getHits()" tabindex="0">getHits()</a></li>
-<li><a href="#setHits(int)" tabindex="0">setHits(int)</a></li>
 <li><a href="#isDodged()" tabindex="0">isDodged()</a></li>
 <li><a href="#getTotalDamage()" tabindex="0">getTotalDamage()</a></li>
 <li><a href="#isAnyCrit()" tabindex="0">isAnyCrit()</a></li>
+<li><a href="#setTotalDamage(int)" tabindex="0">setTotalDamage(int)</a></li>
+<li><a href="#setAnyCrit(boolean)" tabindex="0">setAnyCrit(boolean)</a></li>
 </ol>
 </li>
 </ol>
@@ -136,17 +128,11 @@ Pierce or Critical effect modify the damage without the engine knowing the effec
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Combatant.html" title="class in httyd.battle">Combatant</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAttacker()" class="member-name-link">getAttacker</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCritBonus()" class="member-name-link">getCritBonus</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Combatant.html" title="class in httyd.battle">Combatant</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDefender()" class="member-name-link">getDefender</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Combatant.html" title="class in httyd.battle">Combatant</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDefender()" class="member-name-link">getDefender</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/field/Battlefield.html" title="class in httyd.model.field">Battlefield</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getField()" class="member-name-link">getField</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHits()" class="member-name-link">getHits</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/field/Battlefield.html" title="class in httyd.model.field">Battlefield</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getField()" class="member-name-link">getField</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BattleLog.html" title="class in httyd.battle">BattleLog</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLog()" class="member-name-link">getLog</a>()</code></div>
@@ -154,41 +140,23 @@ Pierce or Critical effect modify the damage without the engine knowing the effec
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/skill/Move.html" title="class in httyd.model.skill">Move</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMove()" class="member-name-link">getMove</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPierce()" class="member-name-link">getPierce</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link">Random</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRandom()" class="member-name-link">getRandom</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link">Random</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRandom()" class="member-name-link">getRandom</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTotalDamage()" class="member-name-link">getTotalDamage</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isAnyCrit()" class="member-name-link">isAnyCrit</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTotalDamage()" class="member-name-link">getTotalDamage</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isDodged()" class="member-name-link">isDodged</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isAnyCrit()" class="member-name-link">isAnyCrit</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isForcedCrit()" class="member-name-link">isForcedCrit</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isSureHit()" class="member-name-link">isSureHit</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCritBonus(double)" class="member-name-link">setCritBonus</a><wbr>(double&nbsp;critBonus)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isDodged()" class="member-name-link">isDodged</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setForcedCrit(boolean)" class="member-name-link">setForcedCrit</a><wbr>(boolean&nbsp;forcedCrit)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setAnyCrit(boolean)" class="member-name-link">setAnyCrit</a><wbr>(boolean&nbsp;anyCrit)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHits(int)" class="member-name-link">setHits</a><wbr>(int&nbsp;hits)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPierce(double)" class="member-name-link">setPierce</a><wbr>(double&nbsp;pierce)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSureHit(boolean)" class="member-name-link">setSureHit</a><wbr>(boolean&nbsp;sureHit)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setTotalDamage(int)" class="member-name-link">setTotalDamage</a><wbr>(int&nbsp;totalDamage)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
@@ -310,126 +278,6 @@ Pierce or Critical effect modify the damage without the engine knowing the effec
 </section>
 </li>
 <li>
-<section class="detail" id="getPierce()">
-<h3>getPierce</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getPierce</span>()</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the fraction of DEF that is ignored</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="setPierce(double)">
-<h3>setPierce</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setPierce</span><wbr><span class="parameters">(double&nbsp;pierce)</span></div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>pierce</code> - the fraction of DEF to ignore, from 0 to 1</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getCritBonus()">
-<h3>getCritBonus</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getCritBonus</span>()</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>extra critical chance from 0 to 1</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="setCritBonus(double)">
-<h3>setCritBonus</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setCritBonus</span><wbr><span class="parameters">(double&nbsp;critBonus)</span></div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>critBonus</code> - extra critical chance from 0 to 1</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="isForcedCrit()">
-<h3>isForcedCrit</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isForcedCrit</span>()</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>true if every hit is critical</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="setForcedCrit(boolean)">
-<h3>setForcedCrit</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setForcedCrit</span><wbr><span class="parameters">(boolean&nbsp;forcedCrit)</span></div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>forcedCrit</code> - true to make every hit critical</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="isSureHit()">
-<h3>isSureHit</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isSureHit</span>()</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>true if the move cannot be dodged</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="setSureHit(boolean)">
-<h3>setSureHit</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setSureHit</span><wbr><span class="parameters">(boolean&nbsp;sureHit)</span></div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>sureHit</code> - true to make the move undodgeable</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getHits()">
-<h3>getHits</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getHits</span>()</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the number of hits</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="setHits(int)">
-<h3>setHits</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setHits</span><wbr><span class="parameters">(int&nbsp;hits)</span></div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>hits</code> - the number of hits, at least 1</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="isDodged()">
 <h3>isDodged</h3>
 <div class="horizontal-scroll">
@@ -461,6 +309,30 @@ Pierce or Critical effect modify the damage without the engine knowing the effec
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>true if at least one hit was critical</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setTotalDamage(int)">
+<h3>setTotalDamage</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setTotalDamage</span><wbr><span class="parameters">(int&nbsp;totalDamage)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>totalDamage</code> - the new totalDamage</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setAnyCrit(boolean)">
+<h3>setAnyCrit</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setAnyCrit</span><wbr><span class="parameters">(boolean&nbsp;anyCrit)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>anyCrit</code> - the new anyCrit</dd>
 </dl>
 </div>
 </section>

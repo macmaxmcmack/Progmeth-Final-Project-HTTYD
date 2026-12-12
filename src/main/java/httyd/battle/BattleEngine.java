@@ -236,17 +236,16 @@ public class BattleEngine {
         Combatant me = getActive(actor);
         Combatant foe = getActive(actor.other());
         actionCount++;
-        me.getPassive().onTurnStart(me, log);
         boolean terrainShifted = false;
 
         if (action instanceof BattleAction.Attack) {
-            terrainShifted = attack(me, foe, ((BattleAction.Attack) action).getKind());
+            terrainShifted = attack(me, foe, ((BattleAction.Attack) action).getKind()); // returns true if ultimate changes the terrain
         } else if (action instanceof BattleAction.UseItem) {
             int index = ((BattleAction.UseItem) action).getBagIndex();
             Item item = players[actor.getIndex()].getBag().remove(index);
             log.add(EventType.ITEM, actor, players[actor.getIndex()].getName() + " uses " + item.getDisplayName(), 0);
             item.use(me, log);
-        } else {
+        } else { //rest
             int added = me.addShots(GameRules.REST_RELOAD_SHOTS);
             log.add(EventType.REST, actor, me.getName() + " rests and reloads +" + added, added);
         }
@@ -314,7 +313,6 @@ public class BattleEngine {
         activeIndex[side.getIndex()] = index;
         Combatant dragon = teams.get(side.getIndex()).get(index);
         log.add(EventType.SWITCH_IN, side, players[side.getIndex()].getName() + " sends out " + dragon.getName() + "!", index);
-        dragon.getPassive().onSwitchIn(dragon, log);
     }
 
     /** Resolves an attack. @return true if the terrain was shifted by an Ultimate. */
@@ -334,16 +332,12 @@ public class BattleEngine {
         List<MoveEffect> effects = new ArrayList<>(move.getEffects());
         effects.addAll(me.getPassive().extraEffects(kind));
         for (MoveEffect e : effects) {
-            e.modifyAttack(ctx);
-        }
-        for (MoveEffect e : effects) {
             e.onUse(ctx);
         }
 
         if (move.getPower() > 0) {
             resolveDamage(ctx, effects, kind);
         }
-        me.getPassive().onMoveUsed(me, kind, log);
 
         if (kind == MoveKind.ULTIMATE && move.isElemental()) {
             BattlefieldType home = BattlefieldType.homeOf(me.getDragonClass());
@@ -360,10 +354,9 @@ public class BattleEngine {
         Combatant foe = ctx.getDefender();
         Move move = ctx.getMove();
 
-        if (!ctx.isSureHit() && !me.getPassive().attacksIgnoreDodge()) {
-            double speedDodge = DamageCalculator.speedDodgePercent(
+        if (!me.getPassive().attacksIgnoreDodge()) {
+            double chance = DamageCalculator.speedDodgePercent(
                     me.effectiveStat(Stat.SPD, foe, field), foe.effectiveStat(Stat.SPD, me, field));
-            double chance = DamageCalculator.totalDodgePercent(speedDodge, foe.getDodgeBonus());
             if (random.nextDouble() * 100.0 < chance) {
                 ctx.setDodged(true);
                 log.dodge(foe);
@@ -381,35 +374,25 @@ public class BattleEngine {
             log.message("Type disadvantage... Damage reduced");
         }
 
-        int hits = ctx.getHits();
-        for (int i = 0; i < hits && !foe.isFainted() && !me.isFainted(); i++) {
-            double attack = me.effectiveStat(Stat.ATK, foe, field);
-            double defense = foe.effectiveStat(Stat.DEF, me, field) * (1.0 - ctx.getPierce());
-            double critChance = me.getSpecies().getCritRate()
-                    + me.getPassive().critChanceBonus(kind) + ctx.getCritBonus();
-            boolean crit = ctx.isForcedCrit() || random.nextDouble() < critChance;
-
-            double power = move.getPower();
-            if (hits > 1) {
-                power = power * 1.2 / hits;
-            }
-            double multiplier = typeMultiplier
-                    * me.getPassive().outgoingDamageMultiplier(kind)
-                    * foe.getPassive().incomingDamageMultiplier(kind, crit);
-            if (crit) {
-                multiplier *= GameRules.CRIT_MULTIPLIER;
-            }
-            int damage = DamageCalculator.toDamage(DamageCalculator.baseDamage(attack, defense) * power * multiplier);
-
-            int dealt = foe.takeDamage(damage);
-            ctx.addDamage(dealt);
-            if (crit) {
-                ctx.markCrit();
-            }
-            log.damage(foe, dealt, crit);
-            foe.gainCharge();
-            foe.getPassive().onAttacked(foe, me, dealt, kind, log);
+        double attack = me.effectiveStat(Stat.ATK, foe, field);
+        double defense = foe.effectiveStat(Stat.DEF, me, field);
+        boolean crit = random.nextDouble() < me.getSpecies().getCritRate();
+        double multiplier = typeMultiplier
+                * me.getPassive().outgoingDamageMultiplier(kind)
+                * foe.getPassive().incomingDamageMultiplier(kind);
+        if (crit) {
+            multiplier *= GameRules.CRIT_MULTIPLIER;
         }
+        int damage = DamageCalculator.toDamage(DamageCalculator.baseDamage(attack, defense) * move.getPower() * multiplier);
+
+        int dealt = foe.takeDamage(damage);
+        ctx.addDamage(dealt);
+        if (crit) {
+            ctx.markCrit();
+        }
+        log.damage(foe, dealt, crit);
+        foe.gainCharge();
+        foe.getPassive().onAttacked(foe, me, dealt, kind, log);
         if (!foe.isFainted()) {
             for (MoveEffect e : effects) {
                 e.afterHit(ctx);
@@ -484,5 +467,80 @@ public class BattleEngine {
             text = "It's a draw!";
         }
         log.add(EventType.END, null, text, 0);
+    }
+
+    /** @return the players */
+    public Player[] getPlayers() {
+        return players;
+    }
+
+    /** @return the teams */
+    public List<List<Combatant>> getTeams() {
+        return teams;
+    }
+
+    /** @return the activeIndex */
+    public int[] getActiveIndex() {
+        return activeIndex;
+    }
+
+    /** @return the field */
+    public Battlefield getField() {
+        return field;
+    }
+
+    /** @return the log */
+    public BattleLog getLog() {
+        return log;
+    }
+
+    /** @return the random */
+    public Random getRandom() {
+        return random;
+    }
+
+    /** @return the pendingReplacement */
+    public List<Side> getPendingReplacement() {
+        return pendingReplacement;
+    }
+
+    /** @return the current */
+    public Side getCurrent() {
+        return current;
+    }
+
+    /** @param current the new current */
+    public void setCurrent(Side current) {
+        this.current = current;
+    }
+
+    /** @param phase the new phase */
+    public void setPhase(int phase) {
+        this.phase = phase;
+    }
+
+    /** @param outcome the new outcome */
+    public void setOutcome(int outcome) {
+        this.outcome = outcome;
+    }
+
+    /** @param endReason the new endReason */
+    public void setEndReason(int endReason) {
+        this.endReason = endReason;
+    }
+
+    /** @param actionCount the new actionCount */
+    public void setActionCount(int actionCount) {
+        this.actionCount = actionCount;
+    }
+
+    /** @return the started */
+    public boolean isStarted() {
+        return started;
+    }
+
+    /** @param started the new started */
+    public void setStarted(boolean started) {
+        this.started = started;
     }
 }

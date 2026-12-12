@@ -78,6 +78,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#lighter(javafx.scene.paint.Color,double)" tabindex="0">lighter(Color, double)</a></li>
 <li><a href="#darker(javafx.scene.paint.Color,double)" tabindex="0">darker(Color, double)</a></li>
 <li><a href="#hpColor(double)" tabindex="0">hpColor(double)</a></li>
+<li><a href="#isLoaded()" tabindex="0">isLoaded()</a></li>
+<li><a href="#setLoaded(boolean)" tabindex="0">setLoaded(boolean)</a></li>
 </ol>
 </li>
 </ol>
@@ -192,29 +194,35 @@ every operating system.</div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Picks the colour of an HP bar.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static javafx.scene.paint.Color</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#lighter(javafx.scene.paint.Color,double)" class="member-name-link">lighter</a><wbr>(javafx.scene.paint.Color&nbsp;c,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isLoaded()" class="member-name-link">isLoaded</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static javafx.scene.paint.Color</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#lighter(javafx.scene.paint.Color,double)" class="member-name-link">lighter</a><wbr>(javafx.scene.paint.Color&nbsp;c,
  double&nbsp;amount)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Makes a colour lighter.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static javafx.scene.paint.Color</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#mix(javafx.scene.paint.Color,javafx.scene.paint.Color,double)" class="member-name-link">mix</a><wbr>(javafx.scene.paint.Color&nbsp;a,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static javafx.scene.paint.Color</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#mix(javafx.scene.paint.Color,javafx.scene.paint.Color,double)" class="member-name-link">mix</a><wbr>(javafx.scene.paint.Color&nbsp;a,
  javafx.scene.paint.Color&nbsp;b,
  double&nbsp;amount)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Mixes two colours.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static javafx.scene.text.Font</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#mono(double)" class="member-name-link">mono</a><wbr>(double&nbsp;size)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static javafx.scene.text.Font</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#mono(double)" class="member-name-link">mono</a><wbr>(double&nbsp;size)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns the bold monospaced font.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static javafx.scene.paint.Color</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#rgb(int)" class="member-name-link">rgb</a><wbr>(int&nbsp;rgb)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static javafx.scene.paint.Color</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#rgb(int)" class="member-name-link">rgb</a><wbr>(int&nbsp;rgb)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Makes a colour from a 24-bit RGB number such as <code>0x6EC1F0</code>.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#setLoaded(boolean)" class="member-name-link">setLoaded</a><wbr>(boolean&nbsp;loaded)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -441,6 +449,30 @@ every operating system.</div>
 <dd><code>ratio</code> - HP divided by max HP</dd>
 <dt>Returns:</dt>
 <dd>green, yellow or red</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isLoaded()">
+<h3>isLoaded</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isLoaded</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the loaded</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setLoaded(boolean)">
+<h3>setLoaded</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setLoaded</span><wbr><span class="parameters">(boolean&nbsp;loaded)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>loaded</code> - the new loaded</dd>
 </dl>
 </div>
 </section>

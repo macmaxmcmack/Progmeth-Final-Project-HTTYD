@@ -89,4 +89,9 @@ public class GameContext {
             System.err.println("Could not save: " + e.getMessage());
         }
     }
+
+    /** @return the saveManager */
+    public SaveManager getSaveManager() {
+        return saveManager;
+    }
 }

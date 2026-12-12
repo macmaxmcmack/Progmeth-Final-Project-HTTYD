@@ -69,6 +69,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#playerMustReplace()" tabindex="0">playerMustReplace()</a></li>
 <li><a href="#botHasDecision()" tabindex="0">botHasDecision()</a></li>
 <li><a href="#advanceBot()" tabindex="0">advanceBot()</a></li>
+<li><a href="#getBot()" tabindex="0">getBot()</a></li>
+<li><a href="#getRandom()" tabindex="0">getRandom()</a></li>
 </ol>
 </li>
 </ol>
@@ -127,8 +129,14 @@ asks the session to play the bot's moves one at a time, so it can show each step
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#botHasDecision()" class="member-name-link">botHasDecision</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BattleEngine.html" title="class in httyd.battle">BattleEngine</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEngine()" class="member-name-link">getEngine</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/player/BotPlayer.html" title="class in httyd.model.player">BotPlayer</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBot()" class="member-name-link">getBot</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BattleEngine.html" title="class in httyd.battle">BattleEngine</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEngine()" class="member-name-link">getEngine</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link">Random</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRandom()" class="member-name-link">getRandom</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="BattleEvent.html" title="class in httyd.battle">BattleEvent</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#playerAction(httyd.battle.BattleAction)" class="member-name-link">playerAction</a><wbr>(<a href="BattleAction.html" title="class in httyd.battle">BattleAction</a>&nbsp;action)</code></div>
@@ -276,6 +284,30 @@ asks the session to play the bot's moves one at a time, so it can show each step
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the events, empty if the bot had nothing to do</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getBot()">
+<h3>getBot</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/player/BotPlayer.html" title="class in httyd.model.player">BotPlayer</a></span>&nbsp;<span class="element-name">getBot</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the bot</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getRandom()">
+<h3>getRandom</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link">Random</a></span>&nbsp;<span class="element-name">getRandom</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the random</dd>
 </dl>
 </div>
 </section>

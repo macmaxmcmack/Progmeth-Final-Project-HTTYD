@@ -36,4 +36,9 @@ final class TileScroll extends ScrollPane {
             grid.add(tiles.get(i), i % COLUMNS, i / COLUMNS);
         }
     }
+
+    /** @return the grid */
+    public GridPane getGrid() {
+        return grid;
+    }
 }

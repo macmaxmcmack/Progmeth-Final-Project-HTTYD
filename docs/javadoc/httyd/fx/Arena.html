@@ -81,6 +81,24 @@ loadScripts(document, 'script');</script>
 <li><a href="#syncWithEngine()" tabindex="0">syncWithEngine()</a></li>
 <li><a href="#floatText(httyd.battle.Side,java.lang.String,javafx.scene.paint.Color,int)" tabindex="0">floatText(Side, String, Color, int)</a></li>
 <li><a href="#advance(double)" tabindex="0">advance(double)</a></li>
+<li><a href="#getEngine()" tabindex="0">getEngine()</a></li>
+<li><a href="#setEngine(httyd.battle.BattleEngine)" tabindex="0">setEngine(BattleEngine)</a></li>
+<li><a href="#getField()" tabindex="0">getField()</a></li>
+<li><a href="#getShown()" tabindex="0">getShown()</a></li>
+<li><a href="#getHpShown()" tabindex="0">getHpShown()</a></li>
+<li><a href="#getHpTarget()" tabindex="0">getHpTarget()</a></li>
+<li><a href="#getLunge()" tabindex="0">getLunge()</a></li>
+<li><a href="#getBlink()" tabindex="0">getBlink()</a></li>
+<li><a href="#getDodge()" tabindex="0">getDodge()</a></li>
+<li><a href="#getEnter()" tabindex="0">getEnter()</a></li>
+<li><a href="#getFaint()" tabindex="0">getFaint()</a></li>
+<li><a href="#getGone()" tabindex="0">getGone()</a></li>
+<li><a href="#getFloaters()" tabindex="0">getFloaters()</a></li>
+<li><a href="#getBanner()" tabindex="0">getBanner()</a></li>
+<li><a href="#getBannerColor()" tabindex="0">getBannerColor()</a></li>
+<li><a href="#setBannerColor(javafx.scene.paint.Color)" tabindex="0">setBannerColor(Color)</a></li>
+<li><a href="#getBannerAge()" tabindex="0">getBannerAge()</a></li>
+<li><a href="#setBannerAge(double)" tabindex="0">setBannerAge(double)</a></li>
 </ol>
 </li>
 </ol>
@@ -204,29 +222,83 @@ animations (attack lunge, hit blink, dodge, faint, floating numbers).</div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds a floating text above a dragon.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lunge(httyd.battle.Side)" class="member-name-link">lunge</a><wbr>(<a href="../battle/Side.html" title="class in httyd.battle">Side</a>&nbsp;side)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBanner()" class="member-name-link">getBanner</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBannerAge()" class="member-name-link">getBannerAge</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.paint.Color</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBannerColor()" class="member-name-link">getBannerColor</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double[]</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBlink()" class="member-name-link">getBlink</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDodge()" class="member-name-link">getDodge</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../battle/BattleEngine.html" title="class in httyd.battle">BattleEngine</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEngine()" class="member-name-link">getEngine</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEnter()" class="member-name-link">getEnter</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double[]</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFaint()" class="member-name-link">getFaint</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/field/BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getField()" class="member-name-link">getField</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;httyd.fx.Arena.Floater&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFloaters()" class="member-name-link">getFloaters</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGone()" class="member-name-link">getGone</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double[]</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHpShown()" class="member-name-link">getHpShown</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHpTarget()" class="member-name-link">getHpTarget</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double[]</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLunge()" class="member-name-link">getLunge</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../battle/Combatant.html" title="class in httyd.battle">Combatant</a>[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getShown()" class="member-name-link">getShown</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lunge(httyd.battle.Side)" class="member-name-link">lunge</a><wbr>(<a href="../battle/Side.html" title="class in httyd.battle">Side</a>&nbsp;side)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Starts the attack animation.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reset(httyd.battle.BattleEngine,httyd.model.field.BattlefieldType)" class="member-name-link">reset</a><wbr>(<a href="../battle/BattleEngine.html" title="class in httyd.battle">BattleEngine</a>&nbsp;engine,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reset(httyd.battle.BattleEngine,httyd.model.field.BattlefieldType)" class="member-name-link">reset</a><wbr>(<a href="../battle/BattleEngine.html" title="class in httyd.battle">BattleEngine</a>&nbsp;engine,
  <a href="../model/field/BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a>&nbsp;field)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Resets everything for a new match.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendOut(httyd.battle.Side,httyd.battle.Combatant)" class="member-name-link">sendOut</a><wbr>(<a href="../battle/Side.html" title="class in httyd.battle">Side</a>&nbsp;side,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendOut(httyd.battle.Side,httyd.battle.Combatant)" class="member-name-link">sendOut</a><wbr>(<a href="../battle/Side.html" title="class in httyd.battle">Side</a>&nbsp;side,
  <a href="../battle/Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;c)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">A new dragon enters the field.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBanner(java.lang.String,javafx.scene.paint.Color)" class="member-name-link">setBanner</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBanner(java.lang.String,javafx.scene.paint.Color)" class="member-name-link">setBanner</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
  javafx.scene.paint.Color&nbsp;color)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Shows a big banner such as "Victory!".</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBannerAge(double)" class="member-name-link">setBannerAge</a><wbr>(double&nbsp;bannerAge)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBannerColor(javafx.scene.paint.Color)" class="member-name-link">setBannerColor</a><wbr>(javafx.scene.paint.Color&nbsp;bannerColor)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setEngine(httyd.battle.BattleEngine)" class="member-name-link">setEngine</a><wbr>(<a href="../battle/BattleEngine.html" title="class in httyd.battle">BattleEngine</a>&nbsp;engine)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setField(httyd.model.field.BattlefieldType)" class="member-name-link">setField</a><wbr>(<a href="../model/field/BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a>&nbsp;field)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -468,6 +540,222 @@ animations (attack lunge, hit blink, dodge, faint, floating numbers).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>millis</code> - time that passed</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getEngine()">
+<h3>getEngine</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../battle/BattleEngine.html" title="class in httyd.battle">BattleEngine</a></span>&nbsp;<span class="element-name">getEngine</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the engine</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setEngine(httyd.battle.BattleEngine)">
+<h3>setEngine</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setEngine</span><wbr><span class="parameters">(<a href="../battle/BattleEngine.html" title="class in httyd.battle">BattleEngine</a>&nbsp;engine)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>engine</code> - the new engine</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getField()">
+<h3>getField</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/field/BattlefieldType.html" title="class in httyd.model.field">BattlefieldType</a></span>&nbsp;<span class="element-name">getField</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the field</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getShown()">
+<h3>getShown</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../battle/Combatant.html" title="class in httyd.battle">Combatant</a>[]</span>&nbsp;<span class="element-name">getShown</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the shown</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getHpShown()">
+<h3>getHpShown</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double[]</span>&nbsp;<span class="element-name">getHpShown</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the hpShown</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getHpTarget()">
+<h3>getHpTarget</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double[]</span>&nbsp;<span class="element-name">getHpTarget</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the hpTarget</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getLunge()">
+<h3>getLunge</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double[]</span>&nbsp;<span class="element-name">getLunge</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the lunge</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getBlink()">
+<h3>getBlink</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double[]</span>&nbsp;<span class="element-name">getBlink</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the blink</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getDodge()">
+<h3>getDodge</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double[]</span>&nbsp;<span class="element-name">getDodge</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the dodge</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getEnter()">
+<h3>getEnter</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double[]</span>&nbsp;<span class="element-name">getEnter</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the enter</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getFaint()">
+<h3>getFaint</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double[]</span>&nbsp;<span class="element-name">getFaint</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the faint</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getGone()">
+<h3>getGone</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean[]</span>&nbsp;<span class="element-name">getGone</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the gone</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getFloaters()">
+<h3>getFloaters</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;httyd.fx.Arena.Floater&gt;</span>&nbsp;<span class="element-name">getFloaters</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the floaters</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getBanner()">
+<h3>getBanner</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getBanner</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the banner</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getBannerColor()">
+<h3>getBannerColor</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.paint.Color</span>&nbsp;<span class="element-name">getBannerColor</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the bannerColor</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setBannerColor(javafx.scene.paint.Color)">
+<h3>setBannerColor</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setBannerColor</span><wbr><span class="parameters">(javafx.scene.paint.Color&nbsp;bannerColor)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>bannerColor</code> - the new bannerColor</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getBannerAge()">
+<h3>getBannerAge</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getBannerAge</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the bannerAge</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setBannerAge(double)">
+<h3>setBannerAge</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setBannerAge</span><wbr><span class="parameters">(double&nbsp;bannerAge)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>bannerAge</code> - the new bannerAge</dd>
 </dl>
 </div>
 </section>

@@ -66,4 +66,9 @@ public final class StatModifier {
         turnsLeft--;
         return turnsLeft <= 0;
     }
+
+    /** @param turnsLeft the new turnsLeft */
+    public void setTurnsLeft(int turnsLeft) {
+        this.turnsLeft = turnsLeft;
+    }
 }

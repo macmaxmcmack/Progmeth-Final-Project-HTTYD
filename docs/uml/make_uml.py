@@ -22,10 +22,8 @@ DIAGRAMS = {
         "model.skill.Move", "model.skill.MoveKind", "model.skill.MoveEffect",
         "model.skill.PassiveSkill", "model.GameRules"]),
     "02-effects-passives": ("Interfaces and polymorphism 1: move effects and passive skills", [
-        "model.skill.MoveEffect", "model.skill.BaseMoveEffect", "model.skill.PierceEffect", "model.skill.CritEffect",
-        "model.skill.MultiHitEffect", "model.skill.SureHitEffect", "model.skill.DotEffect",
-        "model.skill.StatDebuffEffect", "model.skill.SelfBuffEffect", "model.skill.HealSelfEffect",
-        "model.skill.DodgeBuffEffect", "model.skill.EffectFactory",
+        "model.skill.MoveEffect", "model.skill.BaseMoveEffect", "model.skill.DotEffect",
+        "model.skill.StatDebuffEffect", "model.skill.SelfBuffEffect", "model.skill.HealSelfEffect", "model.skill.EffectFactory",
         "model.skill.PassiveSkill", "model.skill.AbstractPassive", "model.skill.Passives",
         "model.skill.PassiveFactory"]),
     "03-items-players-bots": ("Inheritance and polymorphism 2: items, players and bots", [

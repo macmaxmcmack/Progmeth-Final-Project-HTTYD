@@ -45,7 +45,7 @@ HP / Attack / Defense / Speed, its three moves and its passive skill.
 2. **Trainer items**, up to 2: Fresh Arctic Char (heals), Monstrous Fire Gel (reloads shots), Dragon Root Extract (+Atk),
    Gronckle Iron Dust (+Def), Dragon Nip (cleanses status effects).
 3. **Bot difficulty**: Easy / Normal / Hard. Harder bots field rarer dragons and play smarter.
-4. **Choose 2 battlefields** out of 7. The bot picks 1, and the game draws 1 of the 3 as the real battlefield.
+4. **Choose 2 battlefields** out of 4. The bot picks 1, and the game draws 1 of the 3 as the real battlefield.
    A battlefield makes some dragon classes stronger and others weaker.
 
 ![Team selection](screenshots/04_team.png)
@@ -73,9 +73,9 @@ At the end you can press **Play Again** or **Main Menu**. Progress is saved auto
 
 ## 6. Rules and formulas
 
-- Damage = Atk x 100 / (100 + Def) x move power x type multiplier (x1.25 / x0.8) x critical (x1.5)
+- Damage = Atk x 100 / (100 + Def) x move power x type multiplier (x1.5 / x0.67) x critical (x1.5)
 - In battle a dragon's HP is its base HP x 3
-- Dodge chance = Speed difference / 4 percent (max 25%, 40% including bonuses)
+- Dodge chance = Speed difference / 4 percent (max 25%)
 - The faster dragon acts first
 - Burn and poison take 5-8% of max HP per turn for 2 turns
 - If the match is still going after 140 actions, the side with more HP remaining wins
@@ -83,10 +83,14 @@ At the end you can press **Play Again** or **Main Menu**. Progress is saved auto
 
 ### Type chart
 
-Strike > Boulder, Tidal | Boulder > Sharp, Mystery | Sharp > Stoker, Strike | Stoker > Tracker, Mystery |
-Tracker > Boulder, Strike | Tidal > Stoker, Tracker | Mystery > Sharp, Tidal
+There are three classes, and they form a triangle like rock-paper-scissors:
 
-The list of all 28 dragons is in [dragons-reference.md](dragons-reference.md).
+Strike (lightning) > Tidal (water) > Stoker (fire) > Strike
+
+Each class's home battlefield: Strike = Thunderstorm Peak, Stoker = Volcano Crater, Tidal = Open Ocean.
+Open Plains is neutral.
+
+The list of all 14 dragons is in [dragons-reference.md](dragons-reference.md).
 
 ## 7. Troubleshooting
 

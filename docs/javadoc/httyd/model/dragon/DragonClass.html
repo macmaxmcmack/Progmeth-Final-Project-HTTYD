@@ -59,11 +59,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#STRIKE" tabindex="0">STRIKE</a></li>
 <li><a href="#STOKER" tabindex="0">STOKER</a></li>
-<li><a href="#BOULDER" tabindex="0">BOULDER</a></li>
-<li><a href="#TRACKER" tabindex="0">TRACKER</a></li>
-<li><a href="#SHARP" tabindex="0">SHARP</a></li>
 <li><a href="#TIDAL" tabindex="0">TIDAL</a></li>
-<li><a href="#MYSTERY" tabindex="0">MYSTERY</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -75,6 +71,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#getDisplayName()" tabindex="0">getDisplayName()</a></li>
 <li><a href="#getColorRgb()" tabindex="0">getColorRgb()</a></li>
 <li><a href="#toString()" tabindex="0">toString()</a></li>
+<li><a href="#getName()" tabindex="0">getName()</a></li>
 </ol>
 </li>
 </ol>
@@ -92,7 +89,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">DragonClass</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">The seven dragon classes. Each class is a fixed object made once in this class (the constructor
+<div class="block">The three dragon classes. Each class is a fixed object made once in this class (the constructor
 is private), so classes can be compared with <code>==</code>.</div>
 </div>
 </section>
@@ -108,39 +105,19 @@ is private), so classes can be compared with <code>==</code>.</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final <a href="DragonClass.html" title="class in httyd.model.dragon">DragonClass</a></code></div>
-<div class="col-second even-row-color"><code><a href="#BOULDER" class="member-name-link">BOULDER</a></code></div>
+<div class="col-second even-row-color"><code><a href="#STOKER" class="member-name-link">STOKER</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Boulder class.</div>
+<div class="block">Stoker class: fire dragons.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final <a href="DragonClass.html" title="class in httyd.model.dragon">DragonClass</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#MYSTERY" class="member-name-link">MYSTERY</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#STRIKE" class="member-name-link">STRIKE</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Mystery class.</div>
+<div class="block">Strike class: lightning and plasma dragons.</div>
 </div>
 <div class="col-first even-row-color"><code>static final <a href="DragonClass.html" title="class in httyd.model.dragon">DragonClass</a></code></div>
-<div class="col-second even-row-color"><code><a href="#SHARP" class="member-name-link">SHARP</a></code></div>
+<div class="col-second even-row-color"><code><a href="#TIDAL" class="member-name-link">TIDAL</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Sharp class.</div>
-</div>
-<div class="col-first odd-row-color"><code>static final <a href="DragonClass.html" title="class in httyd.model.dragon">DragonClass</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#STOKER" class="member-name-link">STOKER</a></code></div>
-<div class="col-last odd-row-color">
-<div class="block">Stoker class.</div>
-</div>
-<div class="col-first even-row-color"><code>static final <a href="DragonClass.html" title="class in httyd.model.dragon">DragonClass</a></code></div>
-<div class="col-second even-row-color"><code><a href="#STRIKE" class="member-name-link">STRIKE</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Strike class.</div>
-</div>
-<div class="col-first odd-row-color"><code>static final <a href="DragonClass.html" title="class in httyd.model.dragon">DragonClass</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#TIDAL" class="member-name-link">TIDAL</a></code></div>
-<div class="col-last odd-row-color">
-<div class="block">Tidal class.</div>
-</div>
-<div class="col-first even-row-color"><code>static final <a href="DragonClass.html" title="class in httyd.model.dragon">DragonClass</a></code></div>
-<div class="col-second even-row-color"><code><a href="#TRACKER" class="member-name-link">TRACKER</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Tracker class.</div>
+<div class="block">Tidal class: water and ice dragons.</div>
 </div>
 </div>
 </section>
@@ -171,14 +148,17 @@ is private), so classes can be compared with <code>==</code>.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getIndex()" class="member-name-link">getIndex</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="DragonClass.html" title="class in httyd.model.dragon">DragonClass</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#parse(java.lang.String)" class="member-name-link">parse</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getName()" class="member-name-link">getName</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="DragonClass.html" title="class in httyd.model.dragon">DragonClass</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#parse(java.lang.String)" class="member-name-link">parse</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Finds a class by its name, as written in dragons.csv.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -201,7 +181,7 @@ is private), so classes can be compared with <code>==</code>.</div>
 <h3>STRIKE</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="DragonClass.html" title="class in httyd.model.dragon">DragonClass</a></span>&nbsp;<span class="element-name">STRIKE</span></div>
-<div class="block">Strike class.</div>
+<div class="block">Strike class: lightning and plasma dragons.</div>
 </div>
 </section>
 </li>
@@ -210,34 +190,7 @@ is private), so classes can be compared with <code>==</code>.</div>
 <h3>STOKER</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="DragonClass.html" title="class in httyd.model.dragon">DragonClass</a></span>&nbsp;<span class="element-name">STOKER</span></div>
-<div class="block">Stoker class.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="BOULDER">
-<h3>BOULDER</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="DragonClass.html" title="class in httyd.model.dragon">DragonClass</a></span>&nbsp;<span class="element-name">BOULDER</span></div>
-<div class="block">Boulder class.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="TRACKER">
-<h3>TRACKER</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="DragonClass.html" title="class in httyd.model.dragon">DragonClass</a></span>&nbsp;<span class="element-name">TRACKER</span></div>
-<div class="block">Tracker class.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="SHARP">
-<h3>SHARP</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="DragonClass.html" title="class in httyd.model.dragon">DragonClass</a></span>&nbsp;<span class="element-name">SHARP</span></div>
-<div class="block">Sharp class.</div>
+<div class="block">Stoker class: fire dragons.</div>
 </div>
 </section>
 </li>
@@ -246,16 +199,7 @@ is private), so classes can be compared with <code>==</code>.</div>
 <h3>TIDAL</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="DragonClass.html" title="class in httyd.model.dragon">DragonClass</a></span>&nbsp;<span class="element-name">TIDAL</span></div>
-<div class="block">Tidal class.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="MYSTERY">
-<h3>MYSTERY</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="DragonClass.html" title="class in httyd.model.dragon">DragonClass</a></span>&nbsp;<span class="element-name">MYSTERY</span></div>
-<div class="block">Mystery class.</div>
+<div class="block">Tidal class: water and ice dragons.</div>
 </div>
 </section>
 </li>
@@ -274,7 +218,7 @@ is private), so classes can be compared with <code>==</code>.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DragonClass.html" title="class in httyd.model.dragon">DragonClass</a>[]</span>&nbsp;<span class="element-name">all</span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>all seven classes</dd>
+<dd>all three classes</dd>
 </dl>
 </div>
 </section>
@@ -303,7 +247,7 @@ is private), so classes can be compared with <code>==</code>.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getIndex</span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>0 to 6, the position in <a href="#all()"><code>all()</code></a></dd>
+<dd>0 to 2, the position in <a href="#all()"><code>all()</code></a></dd>
 </dl>
 </div>
 </section>
@@ -352,6 +296,18 @@ is private), so classes can be compared with <code>==</code>.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getName()">
+<h3>getName</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getName</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the name</dd>
 </dl>
 </div>
 </section>

@@ -127,4 +127,9 @@ public class DragonRepository {
         }
         return result;
     }
+
+    /** @return the species */
+    public List<DragonSpecies> getSpecies() {
+        return species;
+    }
 }

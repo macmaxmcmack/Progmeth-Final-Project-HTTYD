@@ -139,4 +139,19 @@ public class DragonDetailPane extends Canvas {
             return Theme.GOLD;
         }
     }
+
+    /** @return the maxBase */
+    public int[] getMaxBase() {
+        return maxBase;
+    }
+
+    /** @return the dragon */
+    public OwnedDragon getDragon() {
+        return dragon;
+    }
+
+    /** @return the hint */
+    public String getHint() {
+        return hint;
+    }
 }

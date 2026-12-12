@@ -63,6 +63,10 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#onUse(httyd.battle.AttackContext)" tabindex="0">onUse(AttackContext)</a></li>
+<li><a href="#getStat()" tabindex="0">getStat()</a></li>
+<li><a href="#getFlat()" tabindex="0">getFlat()</a></li>
+<li><a href="#getPercent()" tabindex="0">getPercent()</a></li>
+<li><a href="#getTurns()" tabindex="0">getTurns()</a></li>
 </ol>
 </li>
 </ol>
@@ -118,6 +122,18 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFlat()" class="member-name-link">getFlat</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPercent()" class="member-name-link">getPercent</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../dragon/Stat.html" title="class in httyd.model.dragon">Stat</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStat()" class="member-name-link">getStat</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTurns()" class="member-name-link">getTurns</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onUse(httyd.battle.AttackContext)" class="member-name-link">onUse</a><wbr>(<a href="../../battle/AttackContext.html" title="class in httyd.battle">AttackContext</a>&nbsp;ctx)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -128,7 +144,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-httyd.model.skill.BaseMoveEffect">Methods inherited from class&nbsp;<a href="BaseMoveEffect.html#method-summary" title="class in httyd.model.skill">BaseMoveEffect</a></h3>
-<code><a href="BaseMoveEffect.html#afterHit(httyd.battle.AttackContext)" title="afterHit(AttackContext)">afterHit</a>, <a href="BaseMoveEffect.html#modifyAttack(httyd.battle.AttackContext)" title="modifyAttack(AttackContext)">modifyAttack</a></code></div>
+<code><a href="BaseMoveEffect.html#afterHit(httyd.battle.AttackContext)" title="afterHit(AttackContext)">afterHit</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#method-summary" title="class or interface in java.lang" class="external-link">Object</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
@@ -183,6 +199,54 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="BaseMoveEffect.html#onUse(httyd.battle.AttackContext)">onUse</a></code>&nbsp;in class&nbsp;<code><a href="BaseMoveEffect.html" title="class in httyd.model.skill">BaseMoveEffect</a></code></dd>
 <dt>Parameters:</dt>
 <dd><code>ctx</code> - the attack in progress</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getStat()">
+<h3>getStat</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../dragon/Stat.html" title="class in httyd.model.dragon">Stat</a></span>&nbsp;<span class="element-name">getStat</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the stat</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getFlat()">
+<h3>getFlat</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getFlat</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the flat</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getPercent()">
+<h3>getPercent</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getPercent</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the percent</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getTurns()">
+<h3>getTurns</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getTurns</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the turns</dd>
 </dl>
 </div>
 </section>

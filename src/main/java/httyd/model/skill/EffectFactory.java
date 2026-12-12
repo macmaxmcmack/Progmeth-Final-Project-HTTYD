@@ -37,16 +37,6 @@ public final class EffectFactory {
         String[] p = token.split(":");
         String code = p[0].toUpperCase();
         switch (code) {
-            case "PIERCE":
-                return new PierceEffect(num(p, 1, 0) / 100.0);
-            case "CRIT":
-                return new CritEffect(true, 0);
-            case "CRITBONUS":
-                return new CritEffect(false, num(p, 1, 0) / 100.0);
-            case "HITS":
-                return new MultiHitEffect((int) num(p, 1, 1));
-            case "SUREHIT":
-                return new SureHitEffect();
             case "BURN":
                 return new DotEffect(DotType.BURN, num(p, 1, 5), (int) num(p, 2, 2));
             case "POISON":
@@ -68,8 +58,6 @@ public final class EffectFactory {
                         0, num(p, 2, 0), (int) num(p, 3, 2));
             case "HEAL":
                 return new HealSelfEffect(num(p, 1, 10));
-            case "DODGE":
-                return new DodgeBuffEffect(num(p, 1, 10), (int) num(p, 2, 2));
             default:
                 throw new IllegalArgumentException("Unknown move effect: " + token);
         }

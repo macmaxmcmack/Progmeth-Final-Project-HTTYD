@@ -57,13 +57,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
-<li><a href="#field-detail" tabindex="0">Field Details</a>
-<ol class="toc-list">
-<li><a href="#window" tabindex="0">window</a></li>
-<li><a href="#context" tabindex="0">context</a></li>
-<li><a href="#content" tabindex="0">content</a></li>
-</ol>
-</li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(httyd.fx.GameWindow,httyd.fx.GameContext)" tabindex="0">ScreenPane(GameWindow, GameContext)</a></li>
@@ -75,6 +68,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#onShow()" tabindex="0">onShow()</a></li>
 <li><a href="#onHide()" tabindex="0">onHide()</a></li>
 <li><a href="#header(java.lang.String,java.lang.String,java.lang.Runnable)" tabindex="0">header(String, String, Runnable)</a></li>
+<li><a href="#getWindow()" tabindex="0">getWindow()</a></li>
+<li><a href="#getContext()" tabindex="0">getContext()</a></li>
+<li><a href="#getContent()" tabindex="0">getContent()</a></li>
 </ol>
 </li>
 </ol>
@@ -137,27 +133,6 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="field-summary" id="field-summary">
 <h2>Field Summary</h2>
-<div class="caption"><span>Fields</span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Field</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>protected final javafx.scene.layout.BorderPane</code></div>
-<div class="col-second even-row-color"><code><a href="#content" class="member-name-link">content</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">The area where a screen puts its own nodes (above the background).</div>
-</div>
-<div class="col-first odd-row-color"><code>protected final <a href="GameContext.html" title="class in httyd.fx">GameContext</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#context" class="member-name-link">context</a></code></div>
-<div class="col-last odd-row-color">
-<div class="block">The shared game objects.</div>
-</div>
-<div class="col-first even-row-color"><code>protected final <a href="GameWindow.html" title="class in httyd.fx">GameWindow</a></code></div>
-<div class="col-second even-row-color"><code><a href="#window" class="member-name-link">window</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">The game window used for navigation.</div>
-</div>
-</div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-javafx.scene.layout.Region">Fields inherited from class&nbsp;javafx.scene.layout.Region</h3>
 <code>USE_COMPUTED_SIZE, USE_PREF_SIZE</code></div>
@@ -200,21 +175,30 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected javafx.scene.layout.HBox</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#header(java.lang.String,java.lang.String,java.lang.Runnable)" class="member-name-link">header</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.layout.BorderPane</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getContent()" class="member-name-link">getContent</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="GameContext.html" title="class in httyd.fx">GameContext</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getContext()" class="member-name-link">getContext</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="GameWindow.html" title="class in httyd.fx">GameWindow</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getWindow()" class="member-name-link">getWindow</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected javafx.scene.layout.HBox</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#header(java.lang.String,java.lang.String,java.lang.Runnable)" class="member-name-link">header</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;backText,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;back)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Builds the title bar.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onHide()" class="member-name-link">onHide</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onHide()" class="member-name-link">onHide</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Called when another screen replaces this one, to stop animation timers.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onShow()" class="member-name-link">onShow</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onShow()" class="member-name-link">onShow</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Called every time the screen is shown, to refresh its data.</div>
 </div>
 </div>
@@ -247,41 +231,6 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
-<!-- ============ FIELD DETAIL =========== -->
-<li>
-<section class="field-details" id="field-detail">
-<h2>Field Details</h2>
-<ul class="member-list">
-<li>
-<section class="detail" id="window">
-<h3>window</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="GameWindow.html" title="class in httyd.fx">GameWindow</a></span>&nbsp;<span class="element-name">window</span></div>
-<div class="block">The game window used for navigation.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="context">
-<h3>context</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="GameContext.html" title="class in httyd.fx">GameContext</a></span>&nbsp;<span class="element-name">context</span></div>
-<div class="block">The shared game objects.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="content">
-<h3>content</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">javafx.scene.layout.BorderPane</span>&nbsp;<span class="element-name">content</span></div>
-<div class="block">The area where a screen puts its own nodes (above the background).</div>
-</div>
-</section>
-</li>
-</ul>
-</section>
-</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -359,6 +308,42 @@ loadScripts(document, 'script');</script>
 <dd><code>back</code> - what the back button does</dd>
 <dt>Returns:</dt>
 <dd>the bar</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getWindow()">
+<h3>getWindow</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="GameWindow.html" title="class in httyd.fx">GameWindow</a></span>&nbsp;<span class="element-name">getWindow</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the window</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getContext()">
+<h3>getContext</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="GameContext.html" title="class in httyd.fx">GameContext</a></span>&nbsp;<span class="element-name">getContext</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the context</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getContent()">
+<h3>getContent</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.layout.BorderPane</span>&nbsp;<span class="element-name">getContent</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the content</dd>
 </dl>
 </div>
 </section>
