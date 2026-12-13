@@ -59,8 +59,8 @@ src/test/java/httyd/                    <- JUnit 5 (124 tests in 19 test classes
 
 ## Coins
 
-Every player starts with 100 coins and 3 starter dragons. One egg costs 50 coins (or 5 eggs at once).
-Battles pay coins: a win gives 60, a draw 25 and a loss 20.
+Every player starts with 1000 coins and 3 starter dragons. One egg costs 50 coins (or 5 eggs at once).
+Battles pay coins: a win gives 100, a draw 50 and a loss 25.
 
 ## Pictures and sounds
 

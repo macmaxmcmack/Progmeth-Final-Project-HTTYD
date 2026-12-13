@@ -3,7 +3,7 @@
 ## 1. Starting the game
 
 Run `java -jar httyd-battle.jar` (JDK 21 or newer). The main menu appears. The game creates its save file at
-`~/.httyd-battle/save.txt`. On the first launch you get **100 coins and 3 starter dragons**.
+`~/.httyd-battle/save.txt`. On the first launch you get **1000 coins and 3 starter dragons**.
 
 ![Main menu](screenshots/01_menu.png)
 
@@ -28,7 +28,7 @@ The species is random by tier:
 | A | 18% |
 | S (rarest) | 7% |
 
-Every dragon of a species has the same stats. Coins come from battles: a win pays 60, a draw 25 and a loss 20.
+Every dragon of a species has the same stats. Coins come from battles: a win pays 100, a draw 50 and a loss 25.
 
 ![Egg screen](screenshots/02_egg.png)
 

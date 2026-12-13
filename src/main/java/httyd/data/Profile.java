@@ -11,12 +11,12 @@ import java.util.List;
  */
 public class Profile {
     /** Coins given to a new player. */
-    public static final int STARTING_COINS = 100;
+    public static final int STARTING_COINS = 1000;
     /** Number of free starter dragons. */
     public static final int STARTER_DRAGONS = 3;
-    private static final int WIN_REWARD = 60;
-    private static final int DRAW_REWARD = 25;
-    private static final int LOSS_REWARD = 20;
+    private static final int WIN_REWARD = 100;
+    private static final int DRAW_REWARD = 50;
+    private static final int LOSS_REWARD = 25;
 
     private int coins;
     private int nextId;

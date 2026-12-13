@@ -98,10 +98,10 @@ class ProfileTest {
     @Test
     void resultsPayCoinsAndCountRecord() {
         profile.setCoins(0);
-        assertEquals(60, profile.recordResult(BattleEngine.OUTCOME_PLAYER_WIN));
-        assertEquals(20, profile.recordResult(BattleEngine.OUTCOME_OPPONENT_WIN));
-        assertEquals(25, profile.recordResult(BattleEngine.OUTCOME_DRAW));
-        assertEquals(105, profile.getCoins());
+        assertEquals(100, profile.recordResult(BattleEngine.OUTCOME_PLAYER_WIN));
+        assertEquals(25, profile.recordResult(BattleEngine.OUTCOME_OPPONENT_WIN));
+        assertEquals(50, profile.recordResult(BattleEngine.OUTCOME_DRAW));
+        assertEquals(175, profile.getCoins());
         assertEquals(1, profile.getWins());
         assertEquals(1, profile.getLosses());
         assertEquals(1, profile.getDraws());

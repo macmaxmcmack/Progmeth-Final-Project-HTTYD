@@ -22,7 +22,7 @@ public class HowToScreen extends ScreenPane {
         "",
         "Where do dragons come from?",
         "  - Open the \"Hatch a Dragon Egg\" screen. One egg costs 50 coins. Rarer tiers (S, A) hatch less often.",
-        "  - Earn coins by battling: a win pays 60 coins, a draw 25 and a loss 20.",
+        "  - Earn coins by battling: a win pays 100 coins, a draw 50 and a loss 25.",
         "",
         "Before the battle",
         "  1) Pick 3 dragons and put them in order. The top one fights first.",
