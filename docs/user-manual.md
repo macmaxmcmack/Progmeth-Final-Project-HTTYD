@@ -49,6 +49,11 @@ HP / Attack / Defense / Speed, its three moves and its passive skill.
    A battlefield makes some dragon classes stronger and others weaker.
 
 ![Team selection](screenshots/04_team.png)
+
+With a full team, Up and Down change the order and Remove takes a dragon out:
+
+![Full team](screenshots/04b_team_full.png)
+
 ![Field selection](screenshots/05_fields.png)
 
 ## 5. The battle screen

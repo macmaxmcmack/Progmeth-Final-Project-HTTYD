@@ -214,8 +214,8 @@ public class TeamSelectScreen extends ScreenPane {
         private static final double SLOT_H = 66;
         private final int index;
         private final Canvas canvas = new Canvas(RIGHT_W, SLOT_H);
-        private final RetroButton up = small("Up", 52, 30);
-        private final RetroButton down = small("Down", 52, 30);
+        private final RetroButton up = small("Up", 46, 30);
+        private final RetroButton down = small("Down", 58, 30);
         private final RetroButton remove = small("Remove", 108, 28);
 
         TeamSlot(int index) {
@@ -225,7 +225,7 @@ public class TeamSelectScreen extends ScreenPane {
             setMaxSize(RIGHT_W, SLOT_H);
             up.setLayoutX(296);
             up.setLayoutY(3);
-            down.setLayoutX(352);
+            down.setLayoutX(346);
             down.setLayoutY(3);
             remove.setLayoutX(296);
             remove.setLayoutY(35);

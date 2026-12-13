@@ -85,7 +85,8 @@ public class RetroButton extends Button {
                 Theme.mix(face, Color.WHITE, 0.35), Color.TRANSPARENT, Color.TRANSPARENT, Color.TRANSPARENT,
                 BorderStrokeStyle.SOLID, BorderStrokeStyle.NONE, BorderStrokeStyle.NONE, BorderStrokeStyle.NONE,
                 CornerRadii.EMPTY, new BorderWidths(3, 0, 0, 0), new Insets(dy + 3, 3, SHADOW - dy + 3, 3))));
-        setPadding(new Insets(dy + 3, 3, SHADOW - dy + 3, 3));
+        // the border already reserves the shadow and edge space, so only a little side padding is added
+        setPadding(new Insets(0, 2, 0, 2));
         setTextFill(isDisabled() ? DISABLED_TEXT : Color.WHITE);
     }
 
