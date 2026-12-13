@@ -19,7 +19,8 @@ You need **JDK 21 or newer** (the Gradle wrapper downloads a JDK 25 toolchain on
 | Build the jar | `./gradlew jar` | `gradlew.bat jar` |
 | Build the JavaDoc | `./gradlew javadoc` | `gradlew.bat javadoc` |
 
-After `./gradlew jar` you get `build/libs/httyd-battle.jar`. It contains both the `.class` files and the `.java`
+A ready-made jar, [`httyd-battle.jar`](httyd-battle.jar), is in the root of this repository. To build it yourself,
+`./gradlew jar` writes `build/libs/httyd-battle.jar`. The jar contains both the `.class` files and the `.java`
 source files. Copy it to any folder and run:
 
 ```
@@ -32,8 +33,8 @@ JavaFX (Windows, Linux and Apple Silicon macOS) is bundled inside the jar, so no
 
 - [Project report (PDF)](docs/report/dragon-battle-report.pdf): how to play, UML and the JavaDoc link
 - UML diagrams: [`src/main/resources/UMLs/`](src/main/resources/UMLs) (PlantUML `.puml` + `.png`)
-- JavaDoc: [`docs/javadoc/index.html`](docs/javadoc/index.html). Enable GitHub Pages on the `/docs` folder and the link becomes
-  `https://<user>.github.io/<repo>/javadoc/`
+- JavaDoc online: <https://macmaxmcmack.github.io/Progmeth-Final-Project-HTTYD/javadoc/>
+  (source in [`docs/javadoc/`](docs/javadoc/index.html))
 
 ## Code layout
 
