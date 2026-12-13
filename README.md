@@ -33,6 +33,7 @@ JavaFX (Windows, Linux and Apple Silicon macOS) is bundled inside the jar, so no
 ## Documentation
 
 - [What changed in the course-scope version](docs/changes-course-scope.md)
+- [Project report (PDF)](docs/report/dragon-battle-report.pdf)
 - [User manual](docs/user-manual.md)
 - [Design notes: OOP summary for the report](docs/design-notes.md)
 - [All 14 dragons with stats and moves](docs/dragons-reference.md)
