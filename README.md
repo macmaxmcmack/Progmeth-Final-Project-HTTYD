@@ -8,8 +8,6 @@ Progress is saved automatically.
 The code uses only what the course teaches: classes, inheritance, abstract classes, interfaces, `static final` constants,
 `ArrayList` and arrays, lambdas, threads, and JavaFX built in code (no CSS file).
 
-![menu](docs/screenshots/01_menu.png)
-
 ## How to run
 
 You need **JDK 21 or newer** (the Gradle wrapper downloads a JDK 25 toolchain on the first build).
@@ -32,13 +30,8 @@ JavaFX (Windows, Linux and Apple Silicon macOS) is bundled inside the jar, so no
 
 ## Documentation
 
-- [What changed in the course-scope version](docs/changes-course-scope.md)
-- [Project report (PDF)](docs/report/dragon-battle-report.pdf)
-- [User manual](docs/user-manual.md)
-- [Design notes: OOP summary for the report](docs/design-notes.md)
-- [All 14 dragons with stats and moves](docs/dragons-reference.md)
-- [10-minute presentation script](docs/presentation-outline.md)
-- UML diagrams: [`src/main/resources/UMLs/`](src/main/resources/UMLs) (PlantUML `.puml` + `.png`, generated from the compiled classes by `docs/tools/make_uml.py`)
+- [Project report (PDF)](docs/report/dragon-battle-report.pdf): how to play, UML and the JavaDoc link
+- UML diagrams: [`src/main/resources/UMLs/`](src/main/resources/UMLs) (PlantUML `.puml` + `.png`)
 - JavaDoc: [`docs/javadoc/index.html`](docs/javadoc/index.html). Enable GitHub Pages on the `/docs` folder and the link becomes
   `https://<user>.github.io/<repo>/javadoc/`
 
@@ -69,8 +62,8 @@ Battles pay coins: a win gives 100, a draw 50 and a loss 25.
   (for example `toothless.png`). They are loaded with `ClassLoader.getSystemResource` and face right;
   the game mirrors them for the opponent. Replace a file to change a dragon's look.
 - Battlefields and the egg are drawn with simple shapes on a JavaFX `Canvas` (`BackgroundFactory`, `SpriteFactory`).
-- Sounds: `src/main/resources/sounds/*.wav`, played with JavaFX `AudioClip`. `python docs/tools/make_sounds.py`
-  regenerates them; you can also replace any file with your own `.wav` of the same name.
+- Sounds: `src/main/resources/sounds/*.wav`, played with JavaFX `AudioClip`. You can replace any file
+  with your own `.wav` of the same name.
 
 ## Team rules
 
