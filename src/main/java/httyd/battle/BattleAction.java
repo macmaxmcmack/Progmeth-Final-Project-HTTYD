@@ -8,6 +8,10 @@ import httyd.model.skill.MoveKind;
  */
 public abstract class BattleAction {
 
+    /** Only the three subclasses create actions. */
+    protected BattleAction() {
+    }
+
     /** Attack with one of the three moves. */
     public static class Attack extends BattleAction {
         private final MoveKind kind;
@@ -50,6 +54,10 @@ public abstract class BattleAction {
 
     /** Skip the attack and reload shots. */
     public static class Rest extends BattleAction {
+        /** Creates a rest action. */
+        public Rest() {
+        }
+
         @Override
         public String toString() {
             return "Rest";

@@ -102,7 +102,9 @@ GUI reads and clears it after every action.</div>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">BattleLog</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates an empty log.</div>
+</div>
 </div>
 </section>
 </li>
@@ -123,7 +125,7 @@ GUI reads and clears it after every action.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
  int&nbsp;value)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Adds an arbitrary event.</div>
+<div class="block">Adds an event of any type.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#damage(httyd.battle.Combatant,int,boolean)" class="member-name-link">damage</a><wbr>(<a href="Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;victim,
@@ -184,6 +186,7 @@ GUI reads and clears it after every action.</div>
 <h3>BattleLog</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">BattleLog</span>()</div>
+<div class="block">Creates an empty log.</div>
 </div>
 </section>
 </li>
@@ -201,6 +204,10 @@ GUI reads and clears it after every action.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">message</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</span></div>
 <div class="block">Adds a general message.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>text</code> - the message</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -211,6 +218,11 @@ GUI reads and clears it after every action.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">status</span><wbr><span class="parameters">(<a href="Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;who,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</span></div>
 <div class="block">Adds a status message about a dragon.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>who</code> - the dragon the message is about</dd>
+<dd><code>text</code> - the message</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -222,6 +234,12 @@ GUI reads and clears it after every action.</div>
  int&nbsp;amount,
  boolean&nbsp;crit)</span></div>
 <div class="block">Adds a damage event for the victim.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>victim</code> - the dragon that was hit</dd>
+<dd><code>amount</code> - the damage dealt</dd>
+<dd><code>crit</code> - true if it was a critical hit</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -232,6 +250,11 @@ GUI reads and clears it after every action.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">heal</span><wbr><span class="parameters">(<a href="Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;who,
  int&nbsp;amount)</span></div>
 <div class="block">Adds a healing event.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>who</code> - the dragon that healed</dd>
+<dd><code>amount</code> - the HP restored</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -241,6 +264,10 @@ GUI reads and clears it after every action.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dodge</span><wbr><span class="parameters">(<a href="Combatant.html" title="class in httyd.battle">Combatant</a>&nbsp;defender)</span></div>
 <div class="block">Adds a dodge event.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>defender</code> - the dragon that dodged</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -252,7 +279,14 @@ GUI reads and clears it after every action.</div>
  <a href="Side.html" title="class in httyd.battle">Side</a>&nbsp;side,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
  int&nbsp;value)</span></div>
-<div class="block">Adds an arbitrary event.</div>
+<div class="block">Adds an event of any type.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>type</code> - one of the <a href="EventType.html" title="class in httyd.battle"><code>EventType</code></a> constants</dd>
+<dd><code>side</code> - the side the event belongs to, or null for both</dd>
+<dd><code>text</code> - the message shown to the player</dd>
+<dd><code>value</code> - a number for the GUI, such as the damage</dd>
+</dl>
 </div>
 </section>
 </li>

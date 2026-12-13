@@ -16,6 +16,10 @@ import java.util.Random;
  * with the best type matchup.
  */
 public class SmartBotStrategy implements BotStrategy {
+
+    /** Creates the Hard bot strategy. */
+    public SmartBotStrategy() {
+    }
     private final GreedyBotStrategy fallback = new GreedyBotStrategy();
 
     @Override

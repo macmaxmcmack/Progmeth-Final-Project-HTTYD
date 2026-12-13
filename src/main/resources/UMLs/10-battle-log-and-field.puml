@@ -1,0 +1,101 @@
+@startuml
+set separator none
+
+package httyd.battle {
+
+class BattleEvent {
+- int type
+- Side side
+- String text
+- int value
++ <<Create>> BattleEvent(int,Side,String,int)
++ int getType()
++ Side getSide()
++ String getText()
++ int getValue()
+}
+
+class EventType {
++ {static} int MESSAGE
++ {static} int DAMAGE
++ {static} int CRIT
++ {static} int DODGE
++ {static} int HEAL
++ {static} int STATUS
++ {static} int FAINT
++ {static} int SWITCH_IN
++ {static} int FIELD
++ {static} int ITEM
++ {static} int REST
++ {static} int END
+- <<Create>> EventType()
+}
+
+class BattleLog {
+- List<BattleEvent> events
++ <<Create>> BattleLog()
++ void message(String)
++ void status(Combatant,String)
++ void damage(Combatant,int,boolean)
++ void heal(Combatant,int)
++ void dodge(Combatant)
++ void add(int,Side,String,int)
++ List<BattleEvent> drain()
++ List<BattleEvent> getEvents()
+}
+}
+
+package httyd.model.field {
+
+class Battlefield {
+- BattlefieldType originalField
+- BattlefieldType currentField
+- int overrideTurnsLeft
++ <<Create>> Battlefield(BattlefieldType)
++ BattlefieldType getOriginalField()
++ BattlefieldType getCurrentField()
++ int getOverrideTurnsLeft()
++ void shiftTo(BattlefieldType)
++ boolean endAction()
++ double multiplier(DragonClass,Stat)
++ {static} BattlefieldType draw(List<BattlefieldType>,BattlefieldType,Random)
+}
+
+class BattlefieldType {
++ {static} BattlefieldType PLAINS
++ {static} BattlefieldType THUNDERSTORM_PEAK
++ {static} BattlefieldType VOLCANO_CRATER
++ {static} BattlefieldType OPEN_OCEAN
+- int index
+- String displayName
+- String englishName
+- String description
+- DragonClass[] buffed
+- double buffAtk
+- double buffDef
+- double buffSpd
+- DragonClass[] debuffed
+- Stat debuffStat
+- double debuffValue
+- <<Create>> BattlefieldType(int,String,String,String,DragonClass[],double,double,double,DragonClass[],Stat,double)
++ {static} BattlefieldType[] all()
++ int getIndex()
++ String toString()
+- {static} boolean contains(DragonClass[],DragonClass)
++ String getDisplayName()
++ String getEnglishName()
++ String getDescription()
++ double multiplier(DragonClass,Stat)
++ {static} BattlefieldType homeOf(DragonClass)
++ DragonClass[] getBuffed()
++ double getBuffAtk()
++ double getBuffDef()
++ double getBuffSpd()
++ DragonClass[] getDebuffed()
++ Stat getDebuffStat()
++ double getDebuffValue()
+}
+}
+
+
+@enduml

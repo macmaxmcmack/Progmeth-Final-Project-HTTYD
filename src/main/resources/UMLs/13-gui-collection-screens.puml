@@ -1,0 +1,145 @@
+@startuml
+set separator none
+
+package httyd.fx {
+
+abstract class ScreenPane {
+- GameWindow window
+- GameContext context
+- BorderPane content
+# <<Create>> ScreenPane(GameWindow,GameContext)
+# <<Create>> ScreenPane(GameWindow,GameContext,boolean)
++ void onShow()
++ void onHide()
+- {static} Canvas stripes()
+# HBox header(String,String,Runnable)
++ GameWindow getWindow()
++ GameContext getContext()
++ BorderPane getContent()
+}
+
+class EggScreen {
+- {static} int IDLE
+- {static} int SHAKING
+- {static} int FLASH
+- {static} int REVEALED
+- {static} int SHAKE_MILLIS
+- {static} int FLASH_MILLIS
+- {static} double STAGE_W
+- {static} double STAGE_H
+- Canvas stage
+- DragonDetailPane detail
+- RetroButton openButton
+- RetroButton multiButton
+- AnimationTimer timer
+- int phase
+- long phaseStart
+- int lastCrack
+- List<OwnedDragon> hatched
+- List<DragonSpecies> newSpecies
+- int selectedIndex
+- {static} double CELL_W
+- {static} double CELL_H
++ <<Create>> EggScreen(GameWindow,GameContext)
++ void onShow()
++ void onHide()
+- void refreshButton()
+- void openEggs(int)
+- int bestIndex()
+- double cellX(int,int)
+- double cellY(int)
+- void pickHatched(double,double)
+- void tick()
+- void drawCell(GraphicsContext,int)
+- void paint()
++ Canvas getStage()
++ DragonDetailPane getDetail()
++ RetroButton getOpenButton()
++ RetroButton getMultiButton()
++ AnimationTimer getTimer()
++ int getPhase()
++ long getPhaseStart()
++ int getLastCrack()
++ List<OwnedDragon> getHatched()
++ List<DragonSpecies> getNewSpecies()
++ int getSelectedIndex()
+}
+
+class CollectionScreen {
+- TileScroll scroll
+- DragonDetailPane detail
+- Label infoLabel
+- List<DragonTile> tiles
+- OwnedDragon selected
++ <<Create>> CollectionScreen(GameWindow,GameContext)
++ void onShow()
+- void rebuild()
+- void refreshState()
+- void onTileClicked(OwnedDragon)
++ TileScroll getScroll()
++ DragonDetailPane getDetail()
++ Label getInfoLabel()
++ List<DragonTile> getTiles()
++ OwnedDragon getSelected()
+}
+
+class TeamSelectScreen.TeamSlot {
+- {static} double SLOT_H
+- int index
+- Canvas canvas
+- RetroButton up
+- RetroButton down
+- RetroButton remove
+- RetroButton small(String,double,double)
+- void move(int)
+~ void refresh()
+- void paint()
++ int getIndex()
++ Canvas getCanvas()
++ RetroButton getUp()
++ RetroButton getDown()
++ RetroButton getRemove()
+}
+
+class TeamSelectScreen {
+- {static} double RIGHT_W
+- TileScroll scroll
+- List<DragonTile> tiles
+- List<Integer> teamIds
+- TeamSelectScreen.TeamSlot[] slots
+- List<ItemType> items
+- RetroButton[] itemButtons
+- RetroButton[] difficultyButtons
+- Label itemHint
+- RetroButton nextButton
+- Difficulty difficulty
++ <<Create>> TeamSelectScreen(GameWindow,GameContext)
+- Label sectionLabel(String)
+- GridPane buildItems()
+- HBox buildDifficulty()
++ void onShow()
+- void rebuildTiles()
+- void toggleDragon(OwnedDragon)
+- void toggleItem(ItemType)
+- OwnedDragon dragonAt(int)
+- void refreshState()
+- void next()
++ TileScroll getScroll()
++ List<DragonTile> getTiles()
++ List<Integer> getTeamIds()
++ TeamSelectScreen.TeamSlot[] getSlots()
++ List<ItemType> getItems()
++ RetroButton[] getItemButtons()
++ RetroButton[] getDifficultyButtons()
++ Label getItemHint()
++ RetroButton getNextButton()
++ Difficulty getDifficulty()
+}
+}
+
+StackPane <|-- ScreenPane
+ScreenPane <|-- EggScreen
+ScreenPane <|-- CollectionScreen
+Pane <|-- TeamSelectScreen.TeamSlot
+ScreenPane <|-- TeamSelectScreen
+@enduml

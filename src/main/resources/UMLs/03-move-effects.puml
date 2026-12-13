@@ -1,0 +1,74 @@
+@startuml
+set separator none
+
+package httyd.model.skill {
+
+interface MoveEffect {
++ void onUse(AttackContext)
++ void afterHit(AttackContext)
+}
+
+abstract class BaseMoveEffect {
+# <<Create>> BaseMoveEffect()
++ void onUse(AttackContext)
++ void afterHit(AttackContext)
+}
+
+class DotEffect {
+- DotType type
+- double percentOfMaxHp
+- int turns
++ <<Create>> DotEffect(DotType,double,int)
++ void afterHit(AttackContext)
++ DotType getType()
++ double getPercentOfMaxHp()
++ int getTurns()
+}
+
+class StatDebuffEffect {
+- Stat stat
+- double percent
+- int turns
++ <<Create>> StatDebuffEffect(Stat,double,int)
++ void afterHit(AttackContext)
++ Stat getStat()
++ double getPercent()
++ int getTurns()
+}
+
+class SelfBuffEffect {
+- Stat stat
+- int flat
+- double percent
+- int turns
++ <<Create>> SelfBuffEffect(Stat,int,double,int)
++ void onUse(AttackContext)
++ Stat getStat()
++ int getFlat()
++ double getPercent()
++ int getTurns()
+}
+
+class HealSelfEffect {
+- double percent
++ <<Create>> HealSelfEffect(double)
++ void onUse(AttackContext)
++ double getPercent()
+}
+
+class EffectFactory {
+- <<Create>> EffectFactory()
++ {static} List<MoveEffect> parseList(String)
+- {static} MoveEffect parseOne(String)
+- {static} double num(String[],int,double)
+}
+}
+
+MoveEffect <|.. BaseMoveEffect
+BaseMoveEffect <|-- DotEffect
+BaseMoveEffect <|-- StatDebuffEffect
+BaseMoveEffect <|-- SelfBuffEffect
+BaseMoveEffect <|-- HealSelfEffect
+DotEffect -[hidden]down- SelfBuffEffect
+StatDebuffEffect -[hidden]down- HealSelfEffect
+@enduml

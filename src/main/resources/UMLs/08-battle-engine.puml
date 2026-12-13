@@ -1,0 +1,118 @@
+@startuml
+set separator none
+
+package httyd.battle {
+
+class BattleSession {
+- BattleEngine engine
+- BotPlayer bot
+- Random random
++ <<Create>> BattleSession(Player,BotPlayer,BattlefieldType,Random)
++ BattleEngine getEngine()
++ List<BattleEvent> start()
++ List<BattleEvent> playerAction(BattleAction)
++ List<BattleEvent> playerReplacement(int)
++ boolean playerMustReplace()
++ boolean botHasDecision()
++ List<BattleEvent> advanceBot()
++ BotPlayer getBot()
++ Random getRandom()
+}
+
+class BattleEngine {
++ {static} int PHASE_WAITING_ACTION
++ {static} int PHASE_WAITING_REPLACEMENT
++ {static} int PHASE_FINISHED
++ {static} int OUTCOME_PLAYER_WIN
++ {static} int OUTCOME_OPPONENT_WIN
++ {static} int OUTCOME_DRAW
++ {static} int END_KNOCKOUT
++ {static} int END_FORFEIT
++ {static} int END_TURN_LIMIT
++ {static} int NOT_FINISHED
+- Player[] players
+- List<List<Combatant>> teams
+- int[] activeIndex
+- Battlefield field
+- BattleLog log
+- Random random
+- List<Side> pendingReplacement
+- Side current
+- int phase
+- int outcome
+- int endReason
+- int actionCount
+- boolean started
++ <<Create>> BattleEngine(Player,Player,BattlefieldType,Random)
++ int getPhase()
++ Side getCurrentSide()
++ int getOutcome()
++ int getEndReason()
++ Battlefield getBattlefield()
++ int getActionCount()
++ Player getPlayer(Side)
++ List<Combatant> getTeam(Side)
++ Combatant getActive(Side)
++ int remaining(Side)
++ List<Side> getPendingReplacements()
++ boolean canPerform(Side,BattleAction)
++ List<BattleEvent> start()
++ List<BattleEvent> perform(BattleAction)
++ List<BattleEvent> chooseReplacement(Side,int)
++ List<BattleEvent> forfeit(Side)
+- void beginTurn(Side)
+- void sendOut(Side,int)
+- boolean attack(Combatant,Combatant,MoveKind)
+- void resolveDamage(AttackContext,List<MoveEffect>,MoveKind)
+- void resolveKnockouts(Side)
+- double hpRatio(Side)
+- void finish(int,int)
++ Player[] getPlayers()
++ List<List<Combatant>> getTeams()
++ int[] getActiveIndex()
++ Battlefield getField()
++ BattleLog getLog()
++ Random getRandom()
++ List<Side> getPendingReplacement()
++ Side getCurrent()
++ boolean isStarted()
+}
+
+class BattleAction.Attack {
+- MoveKind kind
++ MoveKind getKind()
++ String toString()
+}
+
+class BattleAction.Rest {
++ String toString()
+}
+
+class BattleAction.UseItem {
+- int bagIndex
++ int getBagIndex()
++ String toString()
+}
+
+abstract class BattleAction {
+# <<Create>> BattleAction()
+}
+
+class Side {
++ {static} Side PLAYER
++ {static} Side OPPONENT
+- int index
+- String name
+- <<Create>> Side(int,String)
++ {static} Side[] all()
++ int getIndex()
++ Side other()
++ String toString()
++ String getName()
+}
+}
+
+BattleAction <|-- BattleAction.Attack
+BattleAction <|-- BattleAction.Rest
+BattleAction <|-- BattleAction.UseItem
+@enduml

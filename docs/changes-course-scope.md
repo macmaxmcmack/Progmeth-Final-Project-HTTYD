@@ -43,6 +43,6 @@ The game was cut down so the team can explain every line, and rewritten to use o
 ## How to regenerate the docs
 - JavaDoc: `gradlew javadoc`, then copy `build/docs/javadoc/` over `docs/javadoc/`.
 - UML: needs Graphviz and a JDK `bin` folder (for `javap`) on the PATH. Run `gradlew build`, then
-  `python docs/uml/make_uml.py build/classes/java/main docs/uml`.
+  `python docs/tools/make_uml.py build/classes/java/main src/main/resources/UMLs <plantuml.jar>`.
 - Dragon list: `python docs/tools/make_dragon_reference.py`.
 - Sounds: `python docs/tools/make_sounds.py`.

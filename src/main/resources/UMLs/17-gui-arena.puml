@@ -1,0 +1,81 @@
+@startuml
+set separator none
+
+package httyd.fx {
+
+class Arena.Floater {
+- String text
+- double x
+- double y
+- Color color
+- int size
+- double life
++ String getText()
++ double getX()
++ double getY()
++ void setY(double)
++ Color getColor()
++ int getSize()
++ double getLife()
++ void setLife(double)
+}
+
+class Arena {
++ {static} double WIDTH
++ {static} double HEIGHT
+- {static} double HP_BAR_SECONDS
+- {static} int OPPONENT_SCALE
+- {static} int PLAYER_SCALE
+- {static} int MAX_SHOT_PIPS
+- BattleEngine engine
+- BattlefieldType field
+- Combatant[] shown
+- double[] hpShown
+- double[] hpTarget
+- double[] lunge
+- double[] blink
+- double[] dodge
+- double[] enter
+- double[] faint
+- boolean[] gone
+- List<Arena.Floater> floaters
+- String banner
+- Color bannerColor
+- double bannerAge
++ <<Create>> Arena()
++ void reset(BattleEngine,BattlefieldType)
++ void setField(BattlefieldType)
++ void setBanner(String,Color)
++ void sendOut(Side,Combatant)
++ void lunge(Side)
++ void changeHp(Side,int)
++ void dodge(Side)
++ void faint(Side)
++ void syncWithEngine()
++ void floatText(Side,String,Color,int)
++ void advance(double)
+- double[] spritePosition(Side)
+- void redraw()
+- void drawSprite(GraphicsContext,Side)
+- void drawTopBar(GraphicsContext,double)
+- void drawInfoBox(GraphicsContext,Side,double,double,double)
++ BattleEngine getEngine()
++ BattlefieldType getField()
++ Combatant[] getShown()
++ double[] getHpShown()
++ double[] getHpTarget()
++ double[] getLunge()
++ double[] getBlink()
++ double[] getDodge()
++ double[] getEnter()
++ double[] getFaint()
++ boolean[] getGone()
++ List<Arena.Floater> getFloaters()
++ String getBanner()
++ Color getBannerColor()
++ double getBannerAge()
+}
+}
+
+Canvas <|-- Arena
+@enduml

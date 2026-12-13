@@ -20,6 +20,13 @@ public final class Passives {
     public static class Conductor extends AbstractPassive {
         private final int flat;
 
+        /**
+         * Creates the passive.
+         *
+         * @param n    the passive name
+         * @param d    the passive description
+         * @param flat the flat stat bonus
+         */
         public Conductor(String n, String d, int flat) {
             super(n, d);
             this.flat = flat;
@@ -42,6 +49,14 @@ public final class Passives {
         private final Stat stat;
         private final double percent;
 
+        /**
+         * Creates the passive.
+         *
+         * @param n       the passive name
+         * @param d       the passive description
+         * @param stat    the stat it affects
+         * @param percent the percentage
+         */
         public Aura(String n, String d, Stat stat, double percent) {
             super(n, d);
             this.stat = stat;
@@ -70,6 +85,14 @@ public final class Passives {
         private final int maxTotal;
         private int total;
 
+        /**
+         * Creates the passive.
+         *
+         * @param n        the passive name
+         * @param d        the passive description
+         * @param flat     the flat stat bonus
+         * @param maxTotal the most Defense it can gain
+         */
         public DefStack(String n, String d, int flat, int maxTotal) {
             super(n, d);
             this.flat = flat;
@@ -105,6 +128,13 @@ public final class Passives {
     public static class DamageReduction extends AbstractPassive {
         private final double percent;
 
+        /**
+         * Creates the passive.
+         *
+         * @param n       the passive name
+         * @param d       the passive description
+         * @param percent the percentage
+         */
         public DamageReduction(String n, String d, double percent) {
             super(n, d);
             this.percent = percent;
@@ -123,6 +153,12 @@ public final class Passives {
 
     /** The owner's attacks can never be dodged. */
     public static class NeverDodged extends AbstractPassive {
+        /**
+         * Creates the passive.
+         *
+         * @param n the passive name
+         * @param d the passive description
+         */
         public NeverDodged(String n, String d) {
             super(n, d);
         }
@@ -138,6 +174,14 @@ public final class Passives {
         private final int flat;
         private final double thresholdPercent;
 
+        /**
+         * Creates the passive.
+         *
+         * @param n                the passive name
+         * @param d                the passive description
+         * @param flat             the flat stat bonus
+         * @param thresholdPercent the HP percentage that turns it on
+         */
         public LowHpDefense(String n, String d, int flat, double thresholdPercent) {
             super(n, d);
             this.flat = flat;
@@ -165,6 +209,13 @@ public final class Passives {
     public static class FasterAttack extends AbstractPassive {
         private final int flat;
 
+        /**
+         * Creates the passive.
+         *
+         * @param n    the passive name
+         * @param d    the passive description
+         * @param flat the flat stat bonus
+         */
         public FasterAttack(String n, String d, int flat) {
             super(n, d);
             this.flat = flat;
@@ -189,6 +240,13 @@ public final class Passives {
     public static class DebuffImmunity extends AbstractPassive {
         private final Stat stat;
 
+        /**
+         * Creates the passive.
+         *
+         * @param n    the passive name
+         * @param d    the passive description
+         * @param stat the stat it affects
+         */
         public DebuffImmunity(String n, String d, Stat stat) {
             super(n, d);
             this.stat = stat;
@@ -210,6 +268,14 @@ public final class Passives {
         private final double percent;
         private final int turns;
 
+        /**
+         * Creates the passive.
+         *
+         * @param n       the passive name
+         * @param d       the passive description
+         * @param percent the percentage
+         * @param turns   how many turns the poison lasts
+         */
         public PoisonSignature(String n, String d, double percent, int turns) {
             super(n, d);
             this.percent = percent;
@@ -241,6 +307,14 @@ public final class Passives {
         private final Stat stat;
         private final int flat;
 
+        /**
+         * Creates the passive.
+         *
+         * @param n    the passive name
+         * @param d    the passive description
+         * @param stat the stat it affects
+         * @param flat the flat stat bonus
+         */
         public FlatBonus(String n, String d, Stat stat, int flat) {
             super(n, d);
             this.stat = stat;
@@ -267,6 +341,13 @@ public final class Passives {
     public static class DamageUp extends AbstractPassive {
         private final double percent;
 
+        /**
+         * Creates the passive.
+         *
+         * @param n       the passive name
+         * @param d       the passive description
+         * @param percent the percentage
+         */
         public DamageUp(String n, String d, double percent) {
             super(n, d);
             this.percent = percent;
@@ -287,6 +368,12 @@ public final class Passives {
     public static class SurviveOnce extends AbstractPassive {
         private boolean used;
 
+        /**
+         * Creates the passive.
+         *
+         * @param n the passive name
+         * @param d the passive description
+         */
         public SurviveOnce(String n, String d) {
             super(n, d);
         }
@@ -308,6 +395,9 @@ public final class Passives {
 
     /** A passive that does nothing; used when the database has no passive for a dragon. */
     public static class NoPassive extends AbstractPassive {
+        /**
+         * Creates the passive.
+         */
         public NoPassive() {
             super("-", "No special ability");
         }

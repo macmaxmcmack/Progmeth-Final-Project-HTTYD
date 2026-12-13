@@ -6,7 +6,7 @@ import java.util.Random;
 
 /**
  * All information about one attack in progress. Move effects read and change it, which lets a
- * Pierce or Critical effect modify the damage without the engine knowing the effect.
+ * Burn or stat-down effect react to the hit (for example the damage dealt) without the engine knowing the effect.
  */
 public class AttackContext {
     private final Combatant attacker;

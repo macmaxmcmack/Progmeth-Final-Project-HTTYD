@@ -12,6 +12,10 @@ import java.util.Random;
  */
 public class RandomBotStrategy implements BotStrategy {
 
+    /** Creates the Easy bot strategy. */
+    public RandomBotStrategy() {
+    }
+
     @Override
     public String getName() {
         return "Rookie Bot";

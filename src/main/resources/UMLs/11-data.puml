@@ -1,0 +1,78 @@
+@startuml
+set separator none
+
+package httyd.data {
+
+class DragonRepository {
+- {static} String DEFAULT_RESOURCE
+- {static} int COLUMNS
+- List<DragonSpecies> species
+- <<Create>> DragonRepository()
++ {static} DragonRepository loadDefault()
++ {static} DragonRepository load(Scanner)
+- {static} DragonSpecies parse(String[])
++ List<DragonSpecies> all()
++ int size()
++ DragonSpecies byId(String)
++ List<DragonSpecies> byClass(DragonClass)
++ List<DragonSpecies> getSpecies()
+}
+
+class GachaService {
+- DragonRepository repository
+- Random random
++ <<Create>> GachaService(DragonRepository,Random)
+- double[] weights(int)
++ DragonSpecies pickSpecies(int)
++ OwnedDragon rollDragon(int)
++ DragonRepository getRepository()
++ Random getRandom()
+}
+
+class Profile {
++ {static} int STARTING_COINS
++ {static} int STARTER_DRAGONS
+- {static} int WIN_REWARD
+- {static} int DRAW_REWARD
+- {static} int LOSS_REWARD
+- int coins
+- int nextId
+- int wins
+- int losses
+- int draws
+- List<OwnedDragon> dragons
++ <<Create>> Profile()
++ {static} Profile createNew(GachaService)
++ int getCoins()
++ void setCoins(int)
++ int getWins()
++ int getLosses()
++ int getDraws()
++ void setRecord(int,int,int)
++ int getNextId()
++ void setNextId(int)
++ List<OwnedDragon> getDragons()
++ void add(OwnedDragon)
++ OwnedDragon find(int)
++ boolean canAffordEgg()
++ OwnedDragon buyEgg(GachaService)
++ boolean canAffordEggs(int)
++ List<OwnedDragon> buyEggs(GachaService,int)
++ int recordResult(int)
+}
+
+class SaveManager {
+- File file
+- DragonRepository repository
++ <<Create>> SaveManager(File,DragonRepository)
++ {static} File defaultFile()
++ void save(Profile)
++ Profile load()
+- void readLine(Profile,String)
++ File getFile()
++ DragonRepository getRepository()
+}
+}
+
+
+@enduml

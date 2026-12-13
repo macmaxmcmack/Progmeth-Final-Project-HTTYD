@@ -72,7 +72,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="httyd/battle/BattleLog.html#add(int,httyd.battle.Side,java.lang.String,int)" class="member-name-link">add(int, Side, String, int)</a> - Method in class httyd.battle.<a href="httyd/battle/BattleLog.html" title="class in httyd.battle">BattleLog</a></dt>
 <dd>
-<div class="block">Adds an arbitrary event.</div>
+<div class="block">Adds an event of any type.</div>
 </dd>
 <dt><a href="httyd/data/Profile.html#add(httyd.model.dragon.OwnedDragon)" class="member-name-link">add(OwnedDragon)</a> - Method in class httyd.data.<a href="httyd/data/Profile.html" title="class in httyd.data">Profile</a></dt>
 <dd>
@@ -168,7 +168,9 @@ animations (attack lunge, hit blink, dodge, faint, floating numbers).</div>
 <dt><a href="httyd/model/skill/PassiveSkill.html#attacksIgnoreDodge()" class="member-name-link">attacksIgnoreDodge()</a> - Method in interface httyd.model.skill.<a href="httyd/model/skill/PassiveSkill.html" title="interface in httyd.model.skill">PassiveSkill</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="httyd/model/skill/Passives.Aura.html#%3Cinit%3E(java.lang.String,java.lang.String,httyd.model.dragon.Stat,double)" class="member-name-link">Aura(String, String, Stat, double)</a> - Constructor for class httyd.model.skill.<a href="httyd/model/skill/Passives.Aura.html" title="class in httyd.model.skill">Passives.Aura</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates the passive.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:B">B</h2>
 <dl class="index">
@@ -209,13 +211,17 @@ animations (attack lunge, hit blink, dodge, faint, floating numbers).</div>
 <div class="block">Base class of all move effects.</div>
 </dd>
 <dt><a href="httyd/model/skill/BaseMoveEffect.html#%3Cinit%3E()" class="member-name-link">BaseMoveEffect()</a> - Constructor for class httyd.model.skill.<a href="httyd/model/skill/BaseMoveEffect.html" title="class in httyd.model.skill">BaseMoveEffect</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Only subclasses create effects.</div>
+</dd>
 <dt><a href="httyd/battle/BattleAction.html" class="type-name-link" title="class in httyd.battle">BattleAction</a> - Class in <a href="httyd/battle/package-summary.html">httyd.battle</a></dt>
 <dd>
 <div class="block">What a side can do on its turn.</div>
 </dd>
 <dt><a href="httyd/battle/BattleAction.html#%3Cinit%3E()" class="member-name-link">BattleAction()</a> - Constructor for class httyd.battle.<a href="httyd/battle/BattleAction.html" title="class in httyd.battle">BattleAction</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Only the three subclasses create actions.</div>
+</dd>
 <dt><a href="httyd/battle/BattleAction.Attack.html" class="type-name-link" title="class in httyd.battle">BattleAction.Attack</a> - Class in <a href="httyd/battle/package-summary.html">httyd.battle</a></dt>
 <dd>
 <div class="block">Attack with one of the three moves.</div>
@@ -258,7 +264,9 @@ created by an elemental Ultimate move.</div>
 <div class="block">Collects the events of a battle.</div>
 </dd>
 <dt><a href="httyd/battle/BattleLog.html#%3Cinit%3E()" class="member-name-link">BattleLog()</a> - Constructor for class httyd.battle.<a href="httyd/battle/BattleLog.html" title="class in httyd.battle">BattleLog</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates an empty log.</div>
+</dd>
 <dt><a href="httyd/fx/BattleScreen.html" class="type-name-link" title="class in httyd.fx">BattleScreen</a> - Class in <a href="httyd/fx/package-summary.html">httyd.fx</a></dt>
 <dd>
 <div class="block">The battle screen.</div>
@@ -406,7 +414,9 @@ modifiers, damage-over-time).</div>
 <div class="block">Sort order of the collection: the rarest tier first, then by species name, then by id.</div>
 </dd>
 <dt><a href="httyd/model/skill/Passives.Conductor.html#%3Cinit%3E(java.lang.String,java.lang.String,int)" class="member-name-link">Conductor(String, String, int)</a> - Constructor for class httyd.model.skill.<a href="httyd/model/skill/Passives.Conductor.html" title="class in httyd.model.skill">Passives.Conductor</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates the passive.</div>
+</dd>
 <dt><a href="httyd/fx/Dialogs.html#confirm(javafx.stage.Window,java.lang.String,java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">confirm(Window, String, String, String, String)</a> - Static method in class httyd.fx.<a href="httyd/fx/Dialogs.html" title="class in httyd.fx">Dialogs</a></dt>
 <dd>
 <div class="block">Asks a yes/no question and waits for the answer.</div>
@@ -463,15 +473,21 @@ modifiers, damage-over-time).</div>
 <div class="block">Pure functions of the combat formulas.</div>
 </dd>
 <dt><a href="httyd/model/skill/Passives.DamageReduction.html#%3Cinit%3E(java.lang.String,java.lang.String,double)" class="member-name-link">DamageReduction(String, String, double)</a> - Constructor for class httyd.model.skill.<a href="httyd/model/skill/Passives.DamageReduction.html" title="class in httyd.model.skill">Passives.DamageReduction</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates the passive.</div>
+</dd>
 <dt><a href="httyd/model/skill/Passives.DamageUp.html#%3Cinit%3E(java.lang.String,java.lang.String,double)" class="member-name-link">DamageUp(String, String, double)</a> - Constructor for class httyd.model.skill.<a href="httyd/model/skill/Passives.DamageUp.html" title="class in httyd.model.skill">Passives.DamageUp</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates the passive.</div>
+</dd>
 <dt><a href="httyd/fx/Theme.html#darker(javafx.scene.paint.Color,double)" class="member-name-link">darker(Color, double)</a> - Static method in class httyd.fx.<a href="httyd/fx/Theme.html" title="class in httyd.fx">Theme</a></dt>
 <dd>
 <div class="block">Makes a colour darker.</div>
 </dd>
 <dt><a href="httyd/model/skill/Passives.DebuffImmunity.html#%3Cinit%3E(java.lang.String,java.lang.String,httyd.model.dragon.Stat)" class="member-name-link">DebuffImmunity(String, String, Stat)</a> - Constructor for class httyd.model.skill.<a href="httyd/model/skill/Passives.DebuffImmunity.html" title="class in httyd.model.skill">Passives.DebuffImmunity</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates the passive.</div>
+</dd>
 <dt><a href="httyd/model/GameRules.html#DECK_SIZE" class="member-name-link">DECK_SIZE</a> - Static variable in class httyd.model.<a href="httyd/model/GameRules.html" title="class in httyd.model">GameRules</a></dt>
 <dd>
 <div class="block">Number of dragons in a deck.</div>
@@ -487,7 +503,9 @@ modifiers, damage-over-time).</div>
 <dt><a href="httyd/data/SaveManager.html#defaultFile()" class="member-name-link">defaultFile()</a> - Static method in class httyd.data.<a href="httyd/data/SaveManager.html" title="class in httyd.data">SaveManager</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="httyd/model/skill/Passives.DefStack.html#%3Cinit%3E(java.lang.String,java.lang.String,int,int)" class="member-name-link">DefStack(String, String, int, int)</a> - Constructor for class httyd.model.skill.<a href="httyd/model/skill/Passives.DefStack.html" title="class in httyd.model.skill">Passives.DefStack</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates the passive.</div>
+</dd>
 <dt><a href="httyd/fx/Dialogs.html" class="type-name-link" title="class in httyd.fx">Dialogs</a> - Class in <a href="httyd/fx/package-summary.html">httyd.fx</a></dt>
 <dd>
 <div class="block">Pop-up messages in the style of the game.</div>
@@ -673,14 +691,16 @@ for example <code>BURN:6:2+ATK_DOWN:15</code>.</div>
 <div class="block">A dragon faints.</div>
 </dd>
 <dt><a href="httyd/model/skill/Passives.FasterAttack.html#%3Cinit%3E(java.lang.String,java.lang.String,int)" class="member-name-link">FasterAttack(String, String, int)</a> - Constructor for class httyd.model.skill.<a href="httyd/model/skill/Passives.FasterAttack.html" title="class in httyd.model.skill">Passives.FasterAttack</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates the passive.</div>
+</dd>
 <dt><a href="httyd/battle/EventType.html#FIELD" class="member-name-link">FIELD</a> - Static variable in class httyd.battle.<a href="httyd/battle/EventType.html" title="class in httyd.battle">EventType</a></dt>
 <dd>
 <div class="block">The battlefield changed.</div>
 </dd>
 <dt><a href="httyd/fx/FieldSelectScreen.html" class="type-name-link" title="class in httyd.fx">FieldSelectScreen</a> - Class in <a href="httyd/fx/package-summary.html">httyd.fx</a></dt>
 <dd>
-<div class="block">The player picks two of the seven battlefields, the bot picks one, and the real battlefield is
+<div class="block">The player picks two of the four battlefields, the bot picks one, and the real battlefield is
 drawn from these three.</div>
 </dd>
 <dt><a href="httyd/fx/FieldSelectScreen.html#%3Cinit%3E(httyd.fx.GameWindow,httyd.fx.GameContext)" class="member-name-link">FieldSelectScreen(GameWindow, GameContext)</a> - Constructor for class httyd.fx.<a href="httyd/fx/FieldSelectScreen.html" title="class in httyd.fx">FieldSelectScreen</a></dt>
@@ -694,7 +714,9 @@ drawn from these three.</div>
 <div class="block">Reloads shots.</div>
 </dd>
 <dt><a href="httyd/model/skill/Passives.FlatBonus.html#%3Cinit%3E(java.lang.String,java.lang.String,httyd.model.dragon.Stat,int)" class="member-name-link">FlatBonus(String, String, Stat, int)</a> - Constructor for class httyd.model.skill.<a href="httyd/model/skill/Passives.FlatBonus.html" title="class in httyd.model.skill">Passives.FlatBonus</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates the passive.</div>
+</dd>
 <dt><a href="httyd/model/skill/AbstractPassive.html#flatStatBonus(httyd.battle.Combatant,httyd.battle.Combatant,httyd.model.dragon.Stat)" class="member-name-link">flatStatBonus(Combatant, Combatant, Stat)</a> - Method in class httyd.model.skill.<a href="httyd/model/skill/AbstractPassive.html" title="class in httyd.model.skill">AbstractPassive</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="httyd/model/skill/Passives.FasterAttack.html#flatStatBonus(httyd.battle.Combatant,httyd.battle.Combatant,httyd.model.dragon.Stat)" class="member-name-link">flatStatBonus(Combatant, Combatant, Stat)</a> - Method in class httyd.model.skill.<a href="httyd/model/skill/Passives.FasterAttack.html" title="class in httyd.model.skill">Passives.FasterAttack</a></dt>
@@ -724,7 +746,9 @@ drawn from these three.</div>
 <div class="block">JavaFX application class: creates the shared game objects and opens the window.</div>
 </dd>
 <dt><a href="httyd/fx/FxApp.html#%3Cinit%3E()" class="member-name-link">FxApp()</a> - Constructor for class httyd.fx.<a href="httyd/fx/FxApp.html" title="class in httyd.fx">FxApp</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Created by JavaFX when the application starts.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:G">G</h2>
 <dl class="index">
@@ -787,7 +811,7 @@ service and the sound player.</div>
 <dd>&nbsp;</dd>
 <dt><a href="httyd/model/dragon/DragonSpecies.html#getBase(httyd.model.dragon.Stat)" class="member-name-link">getBase(Stat)</a> - Method in class httyd.model.dragon.<a href="httyd/model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a></dt>
 <dd>
-<div class="block">Returns the base value of a stat before any roll.</div>
+<div class="block">Returns the base value of a stat from the dragon database.</div>
 </dd>
 <dt><a href="httyd/model/dragon/DragonSpecies.html#getBaseAtk()" class="member-name-link">getBaseAtk()</a> - Method in class httyd.model.dragon.<a href="httyd/model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a></dt>
 <dd>&nbsp;</dd>
@@ -800,7 +824,9 @@ service and the sound player.</div>
 <dt><a href="httyd/model/dragon/DragonSpecies.html#getBaseSpd()" class="member-name-link">getBaseSpd()</a> - Method in class httyd.model.dragon.<a href="httyd/model/dragon/DragonSpecies.html" title="class in httyd.model.dragon">DragonSpecies</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="httyd/battle/Combatant.html#getBaseStat(httyd.model.dragon.Stat)" class="member-name-link">getBaseStat(Stat)</a> - Method in class httyd.battle.<a href="httyd/battle/Combatant.html" title="class in httyd.battle">Combatant</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Returns a stat before any buff, debuff, passive or battlefield change.</div>
+</dd>
 <dt><a href="httyd/fx/GameWindow.html#getBattle()" class="member-name-link">getBattle()</a> - Method in class httyd.fx.<a href="httyd/fx/GameWindow.html" title="class in httyd.fx">GameWindow</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="httyd/battle/BattleEngine.html#getBattlefield()" class="member-name-link">getBattlefield()</a> - Method in class httyd.battle.<a href="httyd/battle/BattleEngine.html" title="class in httyd.battle">BattleEngine</a></dt>
@@ -1353,7 +1379,9 @@ service and the sound player.</div>
 shots, and rests when it has none.</div>
 </dd>
 <dt><a href="httyd/bot/GreedyBotStrategy.html#%3Cinit%3E()" class="member-name-link">GreedyBotStrategy()</a> - Constructor for class httyd.bot.<a href="httyd/bot/GreedyBotStrategy.html" title="class in httyd.bot">GreedyBotStrategy</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates the Normal bot strategy.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:H">H</h2>
 <dl class="index">
@@ -1598,7 +1626,9 @@ shots, and rests when it has none.</div>
 <div class="block">The player loses.</div>
 </dd>
 <dt><a href="httyd/model/skill/Passives.LowHpDefense.html#%3Cinit%3E(java.lang.String,java.lang.String,int,double)" class="member-name-link">LowHpDefense(String, String, int, double)</a> - Constructor for class httyd.model.skill.<a href="httyd/model/skill/Passives.LowHpDefense.html" title="class in httyd.model.skill">Passives.LowHpDefense</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates the passive.</div>
+</dd>
 <dt><a href="httyd/fx/Arena.html#lunge(httyd.battle.Side)" class="member-name-link">lunge(Side)</a> - Method in class httyd.fx.<a href="httyd/fx/Arena.html" title="class in httyd.fx">Arena</a></dt>
 <dd>
 <div class="block">Starts the attack animation.</div>
@@ -1692,9 +1722,13 @@ shots, and rests when it has none.</div>
 <h2 class="title" id="I:N">N</h2>
 <dl class="index">
 <dt><a href="httyd/model/skill/Passives.NeverDodged.html#%3Cinit%3E(java.lang.String,java.lang.String)" class="member-name-link">NeverDodged(String, String)</a> - Constructor for class httyd.model.skill.<a href="httyd/model/skill/Passives.NeverDodged.html" title="class in httyd.model.skill">Passives.NeverDodged</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates the passive.</div>
+</dd>
 <dt><a href="httyd/model/skill/Passives.NoPassive.html#%3Cinit%3E()" class="member-name-link">NoPassive()</a> - Constructor for class httyd.model.skill.<a href="httyd/model/skill/Passives.NoPassive.html" title="class in httyd.model.skill">Passives.NoPassive</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates the passive.</div>
+</dd>
 <dt><a href="httyd/model/player/Difficulty.html#NORMAL" class="member-name-link">NORMAL</a> - Static variable in class httyd.model.player.<a href="httyd/model/player/Difficulty.html" title="class in httyd.model.player">Difficulty</a></dt>
 <dd>
 <div class="block">Normal bot.</div>
@@ -1934,7 +1968,9 @@ two trainer items.</div>
 <div class="block">Poison damage over time.</div>
 </dd>
 <dt><a href="httyd/model/skill/Passives.PoisonSignature.html#%3Cinit%3E(java.lang.String,java.lang.String,double,int)" class="member-name-link">PoisonSignature(String, String, double, int)</a> - Constructor for class httyd.model.skill.<a href="httyd/model/skill/Passives.PoisonSignature.html" title="class in httyd.model.skill">Passives.PoisonSignature</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates the passive.</div>
+</dd>
 <dt><a href="httyd/fx/FieldSelectScreen.html#prepare(httyd.fx.MatchSetup)" class="member-name-link">prepare(MatchSetup)</a> - Method in class httyd.fx.<a href="httyd/fx/FieldSelectScreen.html" title="class in httyd.fx">FieldSelectScreen</a></dt>
 <dd>
 <div class="block">Stores the choices made so far and clears the battlefield picks.</div>
@@ -1978,7 +2014,9 @@ two trainer items.</div>
 <div class="block">The easy bot: mostly plain attacks, sometimes a Signature move, and it never plans.</div>
 </dd>
 <dt><a href="httyd/bot/RandomBotStrategy.html#%3Cinit%3E()" class="member-name-link">RandomBotStrategy()</a> - Constructor for class httyd.bot.<a href="httyd/bot/RandomBotStrategy.html" title="class in httyd.bot">RandomBotStrategy</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates the Easy bot strategy.</div>
+</dd>
 <dt><a href="httyd/data/Profile.html#recordResult(int)" class="member-name-link">recordResult(int)</a> - Method in class httyd.data.<a href="httyd/data/Profile.html" title="class in httyd.data">Profile</a></dt>
 <dd>
 <div class="block">Records the result of a match and pays the coin reward.</div>
@@ -2004,7 +2042,9 @@ two trainer items.</div>
 <div class="block">Empties the Ultimate charge.</div>
 </dd>
 <dt><a href="httyd/battle/BattleAction.Rest.html#%3Cinit%3E()" class="member-name-link">Rest()</a> - Constructor for class httyd.battle.<a href="httyd/battle/BattleAction.Rest.html" title="class in httyd.battle">BattleAction.Rest</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates a rest action.</div>
+</dd>
 <dt><a href="httyd/battle/EventType.html#REST" class="member-name-link">REST</a> - Static variable in class httyd.battle.<a href="httyd/battle/EventType.html" title="class in httyd.battle">EventType</a></dt>
 <dd>
 <div class="block">A dragon rested.</div>
@@ -2183,7 +2223,9 @@ Ultimate for a dragon that can be knocked out or is weak to it, and picks the re
 with the best type matchup.</div>
 </dd>
 <dt><a href="httyd/bot/SmartBotStrategy.html#%3Cinit%3E()" class="member-name-link">SmartBotStrategy()</a> - Constructor for class httyd.bot.<a href="httyd/bot/SmartBotStrategy.html" title="class in httyd.bot">SmartBotStrategy</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates the Hard bot strategy.</div>
+</dd>
 <dt><a href="httyd/fx/SoundPlayer.html" class="type-name-link" title="class in httyd.fx">SoundPlayer</a> - Class in <a href="httyd/fx/package-summary.html">httyd.fx</a></dt>
 <dd>
 <div class="block">Plays the sound effects and the background music from the WAV files in
@@ -2285,7 +2327,9 @@ dragon egg.</div>
 <div class="block">Strike class: lightning and plasma dragons.</div>
 </dd>
 <dt><a href="httyd/model/skill/Passives.SurviveOnce.html#%3Cinit%3E(java.lang.String,java.lang.String)" class="member-name-link">SurviveOnce(String, String)</a> - Constructor for class httyd.model.skill.<a href="httyd/model/skill/Passives.SurviveOnce.html" title="class in httyd.model.skill">Passives.SurviveOnce</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates the passive.</div>
+</dd>
 <dt><a href="httyd/battle/EventType.html#SWITCH_IN" class="member-name-link">SWITCH_IN</a> - Static variable in class httyd.battle.<a href="httyd/battle/EventType.html" title="class in httyd.battle">EventType</a></dt>
 <dd>
 <div class="block">A new dragon entered the battle.</div>

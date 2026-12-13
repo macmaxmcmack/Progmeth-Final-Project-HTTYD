@@ -1,0 +1,102 @@
+@startuml
+set separator none
+
+package httyd.fx {
+
+class BattleScreen {
+- {static} int ANIMATING
+- {static} int CHOOSING
+- {static} int ITEMS
+- {static} int REPLACING
+- {static} int FINISHED
+- {static} int BOT_THINK_MILLIS
+- {static} double COMMAND_W
+- {static} double COMMAND_H
+- {static} Color PURPLE
+- Arena arena
+- MessageBox messageBox
+- StackPane commandArea
+- VBox itemsPanel
+- VBox replacePanel
+- GridPane mainPanel
+- VBox waitPanel
+- VBox resultPanel
+- RetroButton attackButton
+- RetroButton signatureButton
+- RetroButton ultimateButton
+- RetroButton itemButton
+- RetroButton restButton
+- RetroButton forfeitButton
+- AnimationTimer timer
+- List<BattleEvent> queue
+- MatchSetup setup
+- BattleSession session
+- BattleEngine engine
+- int state
+- boolean eventActive
+- double holdLeft
+- double delayLeft
+- Runnable afterDelay
+- boolean fastForward
+- boolean rewarded
+- boolean running
+- long lastTick
++ <<Create>> BattleScreen(GameWindow,GameContext)
+- void buildCommandArea()
+- void showCard(Node)
+- void hint(RetroButton,String)
+- void moveHint(RetroButton,MoveKind)
+- void restorePromptOnExit(RetroButton)
++ void prepare(MatchSetup,BattleSession,BattlefieldType)
++ void begin()
++ void onHide()
+- void enqueue(List<BattleEvent>)
+- void tick(long)
+- void skipCurrent()
+- void startEvent(BattleEvent)
+- double holdFor(BattleEvent)
+- void onQueueDrained()
+- String prompt()
+- void startPlayerTurn()
+- void refreshCommands()
+- String describe(MoveKind)
+- void doAttack(MoveKind)
+- void perform(BattleAction)
+- void showItems()
+- void forfeit()
+- void showReplacement()
+- void finishMatch()
+- String reasonText(int)
++ Arena getArena()
++ MessageBox getMessageBox()
++ StackPane getCommandArea()
++ VBox getItemsPanel()
++ VBox getReplacePanel()
++ GridPane getMainPanel()
++ VBox getWaitPanel()
++ VBox getResultPanel()
++ RetroButton getAttackButton()
++ RetroButton getSignatureButton()
++ RetroButton getUltimateButton()
++ RetroButton getItemButton()
++ RetroButton getRestButton()
++ RetroButton getForfeitButton()
++ AnimationTimer getTimer()
++ List<BattleEvent> getQueue()
++ MatchSetup getSetup()
++ BattleSession getSession()
++ BattleEngine getEngine()
++ int getState()
++ boolean isEventActive()
++ double getHoldLeft()
++ double getDelayLeft()
++ Runnable getAfterDelay()
++ boolean isFastForward()
++ boolean isRewarded()
++ boolean isRunning()
++ long getLastTick()
+}
+}
+
+ScreenPane <|-- BattleScreen
+@enduml

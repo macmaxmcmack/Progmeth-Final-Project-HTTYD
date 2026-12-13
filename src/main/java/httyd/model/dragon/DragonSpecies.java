@@ -29,6 +29,23 @@ public final class DragonSpecies {
 
     /**
      * Creates a species. See the dragon database for the meaning of each value.
+     *
+     * @param id                 short id, also the sprite file name
+     * @param name               full display name
+     * @param dragonClass        the dragon's class (Strike, Stoker or Tidal)
+     * @param tier               rarity tier
+     * @param baseHp             base HP (multiplied by 3 in battle)
+     * @param baseAtk            base Attack
+     * @param baseDef            base Defense
+     * @param baseSpd            base Speed
+     * @param critRate           chance of a critical hit, from 0 to 1
+     * @param shotLimit          how many Signature moves before the dragon must rest
+     * @param typeless           the Basic Attack
+     * @param signature          the Signature move
+     * @param ultimate           the Ultimate move
+     * @param passiveName        name of the passive skill
+     * @param passiveDescription text that explains the passive skill
+     * @param passiveSpec        passive code read by {@code PassiveFactory}
      */
     public DragonSpecies(String id, String name, DragonClass dragonClass, Tier tier,
                          int baseHp, int baseAtk, int baseDef, int baseSpd,
@@ -80,7 +97,7 @@ public final class DragonSpecies {
     }
 
     /**
-     * Returns the base value of a stat before any roll.
+     * Returns the base value of a stat from the dragon database.
      *
      * @param stat the stat
      * @return the base value

@@ -4,7 +4,7 @@ import httyd.model.dragon.Stat;
 
 /**
  * Creates a fresh {@link PassiveSkill} object for one battle from the compact specification in
- * the dragon database, e.g. {@code REFLECT_DMG:15}. Passives keep their own counters, so every
+ * the dragon database, e.g. {@code DMG_UP:10}. Passives keep their own counters, so every
  * dragon in every battle must get its own instance.
  */
 public final class PassiveFactory {

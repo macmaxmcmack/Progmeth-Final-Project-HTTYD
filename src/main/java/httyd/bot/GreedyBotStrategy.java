@@ -15,6 +15,10 @@ import java.util.Random;
  */
 public class GreedyBotStrategy implements BotStrategy {
 
+    /** Creates the Normal bot strategy. */
+    public GreedyBotStrategy() {
+    }
+
     @Override
     public String getName() {
         return "Fighter Bot";

@@ -164,7 +164,12 @@ public class Combatant {
         return ownTurns;
     }
 
-    /** @return the stat after roll, nature and star but before any temporary change */
+    /**
+     * Returns a stat before any buff, debuff, passive or battlefield change.
+     *
+     * @param stat the stat to read
+     * @return the in-battle max HP for HP, otherwise the species base value
+     */
     public int getBaseStat(Stat stat) {
         return stat == Stat.HP ? maxHp : source.getStat(stat);
     }

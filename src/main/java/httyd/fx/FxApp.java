@@ -9,6 +9,10 @@ import javafx.stage.Stage;
  */
 public final class FxApp extends Application {
 
+    /** Created by JavaFX when the application starts. */
+    public FxApp() {
+    }
+
     @Override
     public void start(Stage stage) {
         GameContext context = GameContext.createDefault();
