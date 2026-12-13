@@ -8,6 +8,10 @@ import httyd.battle.AttackContext;
  */
 public abstract class BaseMoveEffect implements MoveEffect {
 
+    /** Only subclasses create effects. */
+    protected BaseMoveEffect() {
+    }
+
     @Override
     public void onUse(AttackContext ctx) {
     }

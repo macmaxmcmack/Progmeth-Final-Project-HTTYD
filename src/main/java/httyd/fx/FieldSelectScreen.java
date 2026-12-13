@@ -24,7 +24,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 
 /**
- * The player picks two of the seven battlefields, the bot picks one, and the real battlefield is
+ * The player picks two of the four battlefields, the bot picks one, and the real battlefield is
  * drawn from these three.
  */
 public class FieldSelectScreen extends ScreenPane {

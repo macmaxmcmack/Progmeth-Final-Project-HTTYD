@@ -155,7 +155,7 @@ dragon is a rolled variation of one species.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBase(httyd.model.dragon.Stat)" class="member-name-link">getBase</a><wbr>(<a href="Stat.html" title="class in httyd.model.dragon">Stat</a>&nbsp;stat)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the base value of a stat before any roll.</div>
+<div class="block">Returns the base value of a stat from the dragon database.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBaseAtk()" class="member-name-link">getBaseAtk</a>()</code></div>
@@ -254,6 +254,25 @@ dragon is a rolled variation of one species.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;passiveDescription,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;passiveSpec)</span></div>
 <div class="block">Creates a species. See the dragon database for the meaning of each value.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>id</code> - short id, also the sprite file name</dd>
+<dd><code>name</code> - full display name</dd>
+<dd><code>dragonClass</code> - the dragon's class (Strike, Stoker or Tidal)</dd>
+<dd><code>tier</code> - rarity tier</dd>
+<dd><code>baseHp</code> - base HP (multiplied by 3 in battle)</dd>
+<dd><code>baseAtk</code> - base Attack</dd>
+<dd><code>baseDef</code> - base Defense</dd>
+<dd><code>baseSpd</code> - base Speed</dd>
+<dd><code>critRate</code> - chance of a critical hit, from 0 to 1</dd>
+<dd><code>shotLimit</code> - how many Signature moves before the dragon must rest</dd>
+<dd><code>typeless</code> - the Basic Attack</dd>
+<dd><code>signature</code> - the Signature move</dd>
+<dd><code>ultimate</code> - the Ultimate move</dd>
+<dd><code>passiveName</code> - name of the passive skill</dd>
+<dd><code>passiveDescription</code> - text that explains the passive skill</dd>
+<dd><code>passiveSpec</code> - passive code read by <code>PassiveFactory</code></dd>
+</dl>
 </div>
 </section>
 </li>
@@ -330,7 +349,7 @@ dragon is a rolled variation of one species.</div>
 <h3>getBase</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getBase</span><wbr><span class="parameters">(<a href="Stat.html" title="class in httyd.model.dragon">Stat</a>&nbsp;stat)</span></div>
-<div class="block">Returns the base value of a stat before any roll.</div>
+<div class="block">Returns the base value of a stat from the dragon database.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>stat</code> - the stat</dd>

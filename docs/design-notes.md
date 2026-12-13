@@ -64,7 +64,7 @@ Lists of states that carry no data (`EventType`, `BattleEngine.PHASE_...`, `Soun
 ### Interface (3)
 | Interface | Implemented by | Why |
 |---|---|---|
-| `MoveEffect` | `BaseMoveEffect` and its 9 children | One move can combine several effects (`BURN:6:2+ATK_DOWN:15`) and the engine need not know each kind |
+| `MoveEffect` | `BaseMoveEffect` and its 4 children | One move can combine several effects (`BURN:6:2+ATK_DOWN:15`) and the engine need not know each kind |
 | `PassiveSkill` | `AbstractPassive` and its 13 children | Hooks such as `flatStatBonus`, `incomingDamageMultiplier`, `extraEffects` |
 | `BotStrategy` | `RandomBotStrategy`, `GreedyBotStrategy`, `SmartBotStrategy` | Strategy pattern: the difficulty changes by swapping the object |
 | `TextMeasure` | lambdas in `MessageBox`, `Draw` and `DrawTest` | `Draw.wrap` needs "how wide is this text"; the test passes a fake measure |
@@ -73,7 +73,7 @@ Lists of states that carry no data (`EventType`, `BattleEngine.PHASE_...`, `Soun
 ### Polymorphism (6)
 - `item.use(target, log)`: the call is the same, but the behaviour (heal, reload, buff, cleanse) depends on the real type.
 - `strategy.chooseAction(engine, side, random)`: the three bot levels decide differently.
-- `effect.modifyAttack(ctx)` / `effect.onUse(ctx)` / `effect.afterHit(ctx)`: called on every effect of a move through `List<MoveEffect>`.
+- `effect.onUse(ctx)` / `effect.afterHit(ctx)`: called on every effect of a move through `List<MoveEffect>`.
 - `passive.outgoingDamageMultiplier(...)`, `passive.onAttacked(...)` and so on: the engine calls one interface for 13 different passives.
 - `action instanceof BattleAction.Attack`: `BattleEngine.perform` handles each kind of action after a cast.
 - `GameWindow.show(ScreenPane next)`: one method shows every screen and calls its own `onShow()` / `onHide()`.

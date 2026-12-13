@@ -185,7 +185,9 @@ modifiers, damage-over-time). A new instance is created for every dragon in ever
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBaseStat(httyd.model.dragon.Stat)" class="member-name-link">getBaseStat</a><wbr>(<a href="../model/dragon/Stat.html" title="class in httyd.model.dragon">Stat</a>&nbsp;stat)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns a stat before any buff, debuff, passive or battlefield change.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCurrentHp()" class="member-name-link">getCurrentHp</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -514,9 +516,12 @@ modifiers, damage-over-time). A new instance is created for every dragon in ever
 <h3>getBaseStat</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getBaseStat</span><wbr><span class="parameters">(<a href="../model/dragon/Stat.html" title="class in httyd.model.dragon">Stat</a>&nbsp;stat)</span></div>
+<div class="block">Returns a stat before any buff, debuff, passive or battlefield change.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stat</code> - the stat to read</dd>
 <dt>Returns:</dt>
-<dd>the stat after roll, nature and star but before any temporary change</dd>
+<dd>the in-battle max HP for HP, otherwise the species base value</dd>
 </dl>
 </div>
 </section>
