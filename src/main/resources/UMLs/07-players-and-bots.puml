@@ -1,0 +1,91 @@
+@startuml
+set separator none
+
+package httyd.model.player {
+
+class Player {
+- String name
+- List<OwnedDragon> team
+- List<Item> bag
++ <<Create>> Player(String,List<OwnedDragon>,List<Item>)
++ String getName()
++ List<OwnedDragon> getTeam()
++ List<Item> getBag()
++ boolean isBot()
+}
+
+class BotPlayer {
+- BotStrategy strategy
+- Difficulty difficulty
++ <<Create>> BotPlayer(String,List<OwnedDragon>,List<Item>,BotStrategy,Difficulty)
++ BotStrategy getStrategy()
++ Difficulty getDifficulty()
++ boolean isBot()
+}
+
+class Difficulty {
++ {static} Difficulty EASY
++ {static} Difficulty NORMAL
++ {static} Difficulty HARD
+- int index
+- String displayName
+- int rarityPercent
+- <<Create>> Difficulty(int,String,int)
++ {static} Difficulty[] all()
++ int getIndex()
++ String getDisplayName()
++ int getRarityPercent()
++ String toString()
+}
+}
+
+package httyd.bot {
+
+interface BotStrategy {
++ String getName()
++ BattleAction chooseAction(BattleEngine,Side,Random)
++ int chooseReplacement(BattleEngine,Side,Random)
+}
+
+class RandomBotStrategy {
++ <<Create>> RandomBotStrategy()
++ String getName()
++ BattleAction chooseAction(BattleEngine,Side,Random)
++ int chooseReplacement(BattleEngine,Side,Random)
+}
+
+class GreedyBotStrategy {
++ <<Create>> GreedyBotStrategy()
++ String getName()
++ BattleAction chooseAction(BattleEngine,Side,Random)
++ int chooseReplacement(BattleEngine,Side,Random)
+}
+
+class SmartBotStrategy {
+- GreedyBotStrategy fallback
++ <<Create>> SmartBotStrategy()
++ String getName()
++ BattleAction chooseAction(BattleEngine,Side,Random)
++ int chooseReplacement(BattleEngine,Side,Random)
++ GreedyBotStrategy getFallback()
+}
+
+class BotFactory {
+- <<Create>> BotFactory()
++ {static} BotPlayer create(Difficulty,DragonRepository,Random)
++ {static} BattlefieldType pickField(BotPlayer,Random)
+- {static} boolean hasSpecies(List<OwnedDragon>,DragonSpecies)
+}
+
+class BotSupport {
+- <<Create>> BotSupport()
+~ {static} List<BattleAction> legalBasicActions(BattleEngine,Side)
+~ {static} int firstHealthy(BattleEngine,Side)
+}
+}
+
+Player <|-- BotPlayer
+BotStrategy <|.. RandomBotStrategy
+BotStrategy <|.. GreedyBotStrategy
+BotStrategy <|.. SmartBotStrategy
+@enduml

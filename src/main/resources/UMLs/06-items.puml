@@ -1,0 +1,75 @@
+@startuml
+set separator none
+
+package httyd.model.item {
+
+abstract class Item {
+- String name
+- String displayName
+- String description
+# <<Create>> Item(String,String,String)
++ String getName()
++ String getDisplayName()
++ String getDescription()
++ {abstract} boolean use(Combatant,BattleLog)
++ boolean isUseful(Combatant)
++ String toString()
+}
+
+class HealItem {
+- double percent
++ <<Create>> HealItem(String,String,double)
++ boolean isUseful(Combatant)
++ boolean use(Combatant,BattleLog)
++ double getPercent()
+}
+
+class ReloadItem {
+- int shots
++ <<Create>> ReloadItem(String,String,int)
++ boolean isUseful(Combatant)
++ boolean use(Combatant,BattleLog)
++ int getShots()
+}
+
+class BuffItem {
+- Stat stat
+- double percent
+- int turns
++ <<Create>> BuffItem(String,String,Stat,double,int)
++ boolean use(Combatant,BattleLog)
++ Stat getStat()
++ double getPercent()
++ int getTurns()
+}
+
+class CleanseItem {
++ <<Create>> CleanseItem(String,String)
++ boolean isUseful(Combatant)
++ boolean use(Combatant,BattleLog)
+}
+
+class ItemType {
++ {static} ItemType ARCTIC_CHAR
++ {static} ItemType FIRE_GEL
++ {static} ItemType DRAGON_ROOT
++ {static} ItemType IRON_DUST
++ {static} ItemType DRAGON_NIP
+- int index
+- String name
+- <<Create>> ItemType(int,String)
++ {static} ItemType[] all()
++ int getIndex()
++ String getName()
++ Item create()
++ String toString()
+}
+}
+
+Item <|-- HealItem
+Item <|-- ReloadItem
+Item <|-- BuffItem
+Item <|-- CleanseItem
+HealItem -[hidden]down- BuffItem
+ReloadItem -[hidden]down- CleanseItem
+@enduml

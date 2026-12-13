@@ -1,0 +1,128 @@
+@startuml
+set separator none
+
+package httyd.battle {
+
+class Combatant.Dot {
+- double fraction
+- int turnsLeft
++ double getFraction()
++ int getTurnsLeft()
+}
+
+class Combatant {
+- Side side
+- OwnedDragon source
+- PassiveSkill passive
+- int maxHp
+- int maxShots
+- int currentHp
+- int shots
+- int ultimateCharge
+- int ownTurns
+- List<StatModifier> modifiers
+- Combatant.Dot[] dots
++ <<Create>> Combatant(Side,OwnedDragon)
++ Side getSide()
++ OwnedDragon getSource()
++ DragonSpecies getSpecies()
++ DragonClass getDragonClass()
++ String getName()
++ PassiveSkill getPassive()
++ int getMaxHp()
++ int getCurrentHp()
++ boolean isFainted()
++ int getShots()
++ int getMaxShots()
++ void spendShot()
++ int addShots(int)
++ int getUltimateCharge()
++ boolean isUltimateReady()
++ void gainCharge()
++ void resetCharge()
++ int getOwnTurns()
++ int getBaseStat(Stat)
++ double effectiveStat(Stat,Combatant,Battlefield)
++ boolean addModifier(Stat,double,int,int,boolean)
++ List<StatModifier> getModifiers()
++ void applyDot(DotType,double,int)
++ boolean hasDot(DotType)
+- boolean hasAnyDot()
++ boolean hasCleansableStatus()
++ boolean cleanse()
++ int takeDamage(int)
++ int heal(int)
++ void endOwnTurn(BattleLog)
++ Combatant.Dot[] getDots()
+}
+
+class StatModifier {
+- Stat stat
+- double percent
+- int flat
+- int turnsLeft
++ <<Create>> StatModifier(Stat,double,int,int)
++ Stat getStat()
++ double getPercent()
++ int getFlat()
++ int getTurnsLeft()
++ boolean isPermanent()
++ boolean isDebuff()
+~ boolean tick()
+}
+
+class DotType {
++ {static} DotType BURN
++ {static} DotType POISON
+- int index
+- String displayName
+- <<Create>> DotType(int,String)
++ {static} DotType[] all()
++ int getIndex()
++ String getDisplayName()
++ String toString()
+}
+
+class AttackContext {
+- Combatant attacker
+- Combatant defender
+- Move move
+- Battlefield field
+- BattleLog log
+- Random random
+- boolean dodged
+- int totalDamage
+- boolean anyCrit
++ <<Create>> AttackContext(Combatant,Combatant,Move,Battlefield,BattleLog,Random)
++ Combatant getAttacker()
++ Combatant getDefender()
++ Move getMove()
++ Battlefield getField()
++ BattleLog getLog()
++ Random getRandom()
++ boolean isDodged()
+~ void setDodged(boolean)
++ int getTotalDamage()
+~ void addDamage(int)
++ boolean isAnyCrit()
+~ void markCrit()
+}
+
+class DamageCalculator {
+- <<Create>> DamageCalculator()
++ {static} double baseDamage(double,double)
++ {static} double speedDodgePercent(double,double)
++ {static} int toDamage(double)
+}
+
+class TypeChart {
++ {static} double ADVANTAGE
++ {static} double DISADVANTAGE
++ {static} boolean beats(DragonClass,DragonClass)
+- <<Create>> TypeChart()
++ {static} double multiplier(DragonClass,DragonClass)
+}
+}
+
+
+@enduml

@@ -1,0 +1,78 @@
+@startuml
+set separator none
+
+package httyd.model.skill {
+
+abstract class AbstractPassive {
+- String name
+- String description
+# <<Create>> AbstractPassive(String,String)
++ String getName()
++ String getDescription()
++ double flatStatBonus(Combatant,Combatant,Stat)
++ double statMultiplierOnOpponent(Stat)
++ double outgoingDamageMultiplier(MoveKind)
++ double incomingDamageMultiplier(MoveKind)
++ boolean attacksIgnoreDodge()
++ boolean immuneToDebuff(Stat)
++ List<MoveEffect> extraEffects(MoveKind)
++ void onAttacked(Combatant,Combatant,int,MoveKind,BattleLog)
++ boolean preventFaint(Combatant)
+}
+
+class Passives.FasterAttack {
+- int flat
++ double flatStatBonus(Combatant,Combatant,Stat)
++ int getFlat()
+}
+
+class Passives.FlatBonus {
+- Stat stat
+- int flat
++ double flatStatBonus(Combatant,Combatant,Stat)
++ Stat getStat()
++ int getFlat()
+}
+
+class Passives.LowHpDefense {
+- int flat
+- double thresholdPercent
++ double flatStatBonus(Combatant,Combatant,Stat)
++ int getFlat()
++ double getThresholdPercent()
+}
+
+class Passives.NeverDodged {
++ boolean attacksIgnoreDodge()
+}
+
+class Passives.NoPassive {
+}
+
+class Passives.PoisonSignature {
+- double percent
+- int turns
++ List<MoveEffect> extraEffects(MoveKind)
++ double getPercent()
++ int getTurns()
+}
+
+class Passives.SurviveOnce {
+- boolean used
++ boolean preventFaint(Combatant)
++ boolean isUsed()
+}
+}
+
+PassiveSkill <|.. AbstractPassive
+AbstractPassive <|-- Passives.FasterAttack
+AbstractPassive <|-- Passives.FlatBonus
+AbstractPassive <|-- Passives.LowHpDefense
+AbstractPassive <|-- Passives.NeverDodged
+AbstractPassive <|-- Passives.NoPassive
+AbstractPassive <|-- Passives.PoisonSignature
+AbstractPassive <|-- Passives.SurviveOnce
+Passives.FasterAttack -[hidden]down- Passives.NoPassive
+Passives.FlatBonus -[hidden]down- Passives.PoisonSignature
+Passives.LowHpDefense -[hidden]down- Passives.SurviveOnce
+@enduml

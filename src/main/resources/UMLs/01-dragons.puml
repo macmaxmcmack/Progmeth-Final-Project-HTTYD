@@ -1,0 +1,115 @@
+@startuml
+set separator none
+
+package httyd.model.dragon {
+
+class DragonSpecies {
+- String id
+- String name
+- DragonClass dragonClass
+- Tier tier
+- int baseHp
+- int baseAtk
+- int baseDef
+- int baseSpd
+- double critRate
+- int shotLimit
+- Move typeless
+- Move signature
+- Move ultimate
+- String passiveName
+- String passiveDescription
+- String passiveSpec
++ <<Create>> DragonSpecies(String,String,DragonClass,Tier,int,int,int,int,double,int,Move,Move,Move,String,String,String)
++ String getId()
++ String getName()
++ String getShortName()
++ DragonClass getDragonClass()
++ Tier getTier()
++ int getBase(Stat)
++ double getCritRate()
++ int getShotLimit()
++ Move getMove(MoveKind)
++ String getPassiveName()
++ String getPassiveDescription()
++ PassiveSkill createPassive()
++ String toString()
++ int getBaseHp()
++ int getBaseAtk()
++ int getBaseDef()
++ int getBaseSpd()
++ Move getTypeless()
++ Move getSignature()
++ Move getUltimate()
++ String getPassiveSpec()
+}
+
+class OwnedDragon {
+- int id
+- DragonSpecies species
++ <<Create>> OwnedDragon(int,DragonSpecies)
++ int getId()
++ DragonSpecies getSpecies()
++ int getStat(Stat)
++ int getBattleHp()
++ int getShotLimit()
++ String toSaveString()
++ int compareTo(OwnedDragon)
++ String toString()
+}
+
+class DragonClass {
++ {static} DragonClass STRIKE
++ {static} DragonClass STOKER
++ {static} DragonClass TIDAL
+- int index
+- String name
+- int colorRgb
+- <<Create>> DragonClass(int,String,int)
++ {static} DragonClass[] all()
++ {static} DragonClass parse(String)
++ int getIndex()
++ String getEnglishName()
++ String getDisplayName()
++ int getColorRgb()
++ String toString()
++ String getName()
+}
+
+class Stat {
++ {static} Stat HP
++ {static} Stat ATK
++ {static} Stat DEF
++ {static} Stat SPD
+- int index
+- String code
+- String displayName
+- <<Create>> Stat(int,String,String)
++ {static} Stat[] all()
++ {static} Stat parse(String)
++ int getIndex()
++ String getCode()
++ String getDisplayName()
++ String toString()
+}
+
+class Tier {
++ {static} Tier C
++ {static} Tier B
++ {static} Tier A
++ {static} Tier S
+- int index
+- String label
+- int dropWeight
+- <<Create>> Tier(int,String,int)
++ {static} Tier[] all()
++ {static} Tier parse(String)
++ int getIndex()
++ String getLabel()
++ int getDropWeight()
++ String toString()
+}
+}
+
+Comparable <|.. OwnedDragon
+@enduml

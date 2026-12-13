@@ -1,0 +1,100 @@
+@startuml
+set separator none
+
+package httyd.model.skill {
+
+interface PassiveSkill {
++ String getName()
++ String getDescription()
++ double flatStatBonus(Combatant,Combatant,Stat)
++ double statMultiplierOnOpponent(Stat)
++ double outgoingDamageMultiplier(MoveKind)
++ double incomingDamageMultiplier(MoveKind)
++ boolean attacksIgnoreDodge()
++ boolean immuneToDebuff(Stat)
++ List<MoveEffect> extraEffects(MoveKind)
++ void onAttacked(Combatant,Combatant,int,MoveKind,BattleLog)
++ boolean preventFaint(Combatant)
+}
+
+abstract class AbstractPassive {
+- String name
+- String description
+# <<Create>> AbstractPassive(String,String)
++ String getName()
++ String getDescription()
++ double flatStatBonus(Combatant,Combatant,Stat)
++ double statMultiplierOnOpponent(Stat)
++ double outgoingDamageMultiplier(MoveKind)
++ double incomingDamageMultiplier(MoveKind)
++ boolean attacksIgnoreDodge()
++ boolean immuneToDebuff(Stat)
++ List<MoveEffect> extraEffects(MoveKind)
++ void onAttacked(Combatant,Combatant,int,MoveKind,BattleLog)
++ boolean preventFaint(Combatant)
+}
+
+class PassiveFactory {
+- <<Create>> PassiveFactory()
++ {static} PassiveSkill create(String,String,String)
+- {static} double num(String[],int)
+}
+
+class Passives {
+- <<Create>> Passives()
+}
+
+class Passives.Aura {
+- Stat stat
+- double percent
++ double statMultiplierOnOpponent(Stat)
++ Stat getStat()
++ double getPercent()
+}
+
+class Passives.Conductor {
+- int flat
++ void onAttacked(Combatant,Combatant,int,MoveKind,BattleLog)
++ int getFlat()
+}
+
+class Passives.DamageReduction {
+- double percent
++ double incomingDamageMultiplier(MoveKind)
++ double getPercent()
+}
+
+class Passives.DamageUp {
+- double percent
++ double outgoingDamageMultiplier(MoveKind)
++ double getPercent()
+}
+
+class Passives.DebuffImmunity {
+- Stat stat
++ boolean immuneToDebuff(Stat)
++ Stat getStat()
+}
+
+class Passives.DefStack {
+- int flat
+- int maxTotal
+- int total
++ void onAttacked(Combatant,Combatant,int,MoveKind,BattleLog)
++ int getFlat()
++ int getMaxTotal()
++ int getTotal()
+}
+}
+
+PassiveSkill <|.. AbstractPassive
+AbstractPassive <|-- Passives.Aura
+AbstractPassive <|-- Passives.Conductor
+AbstractPassive <|-- Passives.DamageReduction
+AbstractPassive <|-- Passives.DamageUp
+AbstractPassive <|-- Passives.DebuffImmunity
+AbstractPassive <|-- Passives.DefStack
+Passives.Aura -[hidden]down- Passives.DamageUp
+Passives.Conductor -[hidden]down- Passives.DebuffImmunity
+Passives.DamageReduction -[hidden]down- Passives.DefStack
+@enduml

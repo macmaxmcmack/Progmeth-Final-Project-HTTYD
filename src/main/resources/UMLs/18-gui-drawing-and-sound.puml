@@ -1,0 +1,108 @@
+@startuml
+set separator none
+
+package httyd.fx {
+
+class SpriteFactory {
++ {static} int W
++ {static} int H
+- {static} ArrayList<String> CACHE_KEYS
+- {static} ArrayList<Image> CACHE_IMAGES
+- <<Create>> SpriteFactory()
++ {static} Image dragon(DragonSpecies,int)
++ {static} void drawEgg(GraphicsContext,double,double,double,int)
+}
+
+class BackgroundFactory {
++ {static} int BASE_W
++ {static} int BASE_H
+- <<Create>> BackgroundFactory()
++ {static} void draw(GraphicsContext,BattlefieldType,double,double,double,double)
+- {static} void gradient(GraphicsContext,double,double,Color,Color)
+- {static} void sky(GraphicsContext,Color,Color,int)
+- {static} void ground(GraphicsContext,Color,Color,int)
+- {static} void platforms(GraphicsContext,Color)
+- {static} void cloud(GraphicsContext,int,int,Color)
+- {static} void plains(GraphicsContext,Random)
+- {static} void thunder(GraphicsContext,Random)
+- {static} void volcano(GraphicsContext,Random)
+- {static} void ocean(GraphicsContext,Random)
+}
+
+class Draw {
+- <<Create>> Draw()
++ {static} List<String> wrap(String,TextMeasure,double)
++ {static} double width(Font,String)
++ {static} double wrapped(GraphicsContext,String,double,double,double,double)
++ {static} void centered(GraphicsContext,String,double,double)
++ {static} void shadowed(GraphicsContext,String,double,double,Color)
++ {static} double chip(GraphicsContext,String,double,double,double,Color,Color)
++ {static} void bar(GraphicsContext,double,double,double,double,double,Color)
++ {static} void image(GraphicsContext,Image,double,double,boolean)
+}
+
+interface TextMeasure {
++ double width(String)
+}
+
+class SoundPlayer {
+- {static} double EFFECT_VOLUME
+- {static} double MUSIC_VOLUME
++ {static} int CLICK
++ {static} int HIT
++ {static} int CRIT
++ {static} int DODGE
++ {static} int HEAL
++ {static} int FAINT
++ {static} int WIN
++ {static} int LOSE
++ {static} int EGG_CRACK
++ {static} int EGG_OPEN
++ {static} int ULTIMATE
++ {static} int STATUS
+- {static} String[] FILES
+- AudioClip[] effects
+- AudioClip music
+- boolean musicPlaying
+- boolean muted
++ <<Create>> SoundPlayer()
+- {static} AudioClip load(String)
++ boolean isMuted()
++ void setMuted(boolean)
++ void play(int)
++ void startMusic()
++ void stopMusic()
++ AudioClip[] getEffects()
++ AudioClip getMusic()
++ boolean isMusicPlaying()
+}
+
+class Theme {
++ {static} Color INK
++ {static} Color PAPER
++ {static} Color PAPER_DARK
++ {static} Color ACCENT
++ {static} Color ACCENT_2
++ {static} Color GOLD
++ {static} Color HP_GOOD
++ {static} Color HP_MID
++ {static} Color HP_LOW
++ {static} Color BACKGROUND
+- {static} String SANS
+- {static} String MONO
+- {static} boolean loaded
+- <<Create>> Theme()
++ {static} Color rgb(int)
++ {static} Font font(double,boolean)
++ {static} Font mono(double)
+- {static} void loadFonts()
++ {static} Color mix(Color,Color,double)
++ {static} Color lighter(Color,double)
++ {static} Color darker(Color,double)
++ {static} Color hpColor(double)
++ {static} boolean isLoaded()
+}
+}
+
+
+@enduml

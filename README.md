@@ -37,7 +37,7 @@ JavaFX (Windows, Linux and Apple Silicon macOS) is bundled inside the jar, so no
 - [Design notes: OOP summary for the report](docs/design-notes.md)
 - [All 14 dragons with stats and moves](docs/dragons-reference.md)
 - [10-minute presentation script](docs/presentation-outline.md)
-- UML diagrams: [`docs/uml/`](docs/uml) (generated from the compiled classes by `docs/uml/make_uml.py`; needs Graphviz)
+- UML diagrams: [`src/main/resources/UMLs/`](src/main/resources/UMLs) (PlantUML `.puml` + `.png`, generated from the compiled classes by `docs/tools/make_uml.py`)
 - JavaDoc: [`docs/javadoc/index.html`](docs/javadoc/index.html). Enable GitHub Pages on the `/docs` folder and the link becomes
   `https://<user>.github.io/<repo>/javadoc/`
 

@@ -1,0 +1,140 @@
+@startuml
+set separator none
+
+package httyd.app {
+
+class Main {
+- <<Create>> Main()
++ {static} void main(String[])
+}
+}
+
+package httyd.fx {
+
+class FxApp {
++ <<Create>> FxApp()
++ void start(Stage)
++ void stop()
+}
+
+class GameWindow {
++ {static} double WIDTH
++ {static} double HEIGHT
+- Stage stage
+- GameContext context
+- StackPane area
+- MenuScreen menu
+- EggScreen egg
+- CollectionScreen collection
+- TeamSelectScreen teamSelect
+- FieldSelectScreen fieldSelect
+- BattleScreen battle
+- HowToScreen howTo
+- ScreenPane current
++ <<Create>> GameWindow(Stage,GameContext)
+- void show(ScreenPane)
++ void showMenu()
++ void showEgg()
++ void showCollection()
++ void showTeamSelect()
++ void showFieldSelect(MatchSetup)
++ void startBattle(MatchSetup,BattleSession,BattlefieldType)
++ void showHowTo()
++ void quit()
++ Stage getStage()
++ GameContext getContext()
++ StackPane getArea()
++ MenuScreen getMenu()
++ EggScreen getEgg()
++ CollectionScreen getCollection()
++ TeamSelectScreen getTeamSelect()
++ FieldSelectScreen getFieldSelect()
++ BattleScreen getBattle()
++ HowToScreen getHowTo()
++ ScreenPane getCurrent()
+}
+
+class GameContext {
+- DragonRepository repository
+- Profile profile
+- SaveManager saveManager
+- GachaService gacha
+- SoundPlayer sound
+- Random random
++ <<Create>> GameContext(DragonRepository,Profile,SaveManager,GachaService,SoundPlayer,Random)
++ {static} GameContext createDefault()
++ DragonRepository getRepository()
++ Profile getProfile()
++ GachaService getGacha()
++ SoundPlayer getSound()
++ Random getRandom()
++ void save()
++ SaveManager getSaveManager()
+}
+
+abstract class ScreenPane {
+- GameWindow window
+- GameContext context
+- BorderPane content
+# <<Create>> ScreenPane(GameWindow,GameContext)
+# <<Create>> ScreenPane(GameWindow,GameContext,boolean)
++ void onShow()
++ void onHide()
+- {static} Canvas stripes()
+# HBox header(String,String,Runnable)
++ GameWindow getWindow()
++ GameContext getContext()
++ BorderPane getContent()
+}
+
+class MatchSetup {
+- List<OwnedDragon> team
+- List<ItemType> items
+- Difficulty difficulty
++ <<Create>> MatchSetup(List<OwnedDragon>,List<ItemType>,Difficulty)
++ List<OwnedDragon> getTeam()
++ List<ItemType> getItems()
++ Difficulty getDifficulty()
+}
+
+class Dialogs {
+- <<Create>> Dialogs()
++ {static} void info(Window,String,String)
++ {static} boolean confirm(Window,String,String,String,String)
+- {static} boolean show(Window,String,String,String,String)
+}
+
+class MenuScreen {
+- {static} double[] XS
+- {static} double[] YS
+- RetroButton soundButton
+- Label info
+- Pane flyers
+- ImageView[] dragons
+- AnimationTimer animation
+- DragonSpecies[] showcase
++ <<Create>> MenuScreen(GameWindow,GameContext)
+- RetroButton button(String,Color,Runnable)
+- void toggleSound()
+- void refreshTexts()
++ void onShow()
++ void onHide()
++ RetroButton getSoundButton()
++ Label getInfo()
++ Pane getFlyers()
++ ImageView[] getDragons()
++ AnimationTimer getAnimation()
++ DragonSpecies[] getShowcase()
+}
+
+class HowToScreen {
+- {static} String TEXT
++ <<Create>> HowToScreen(GameWindow,GameContext)
+}
+}
+
+Application <|-- FxApp
+StackPane <|-- ScreenPane
+ScreenPane <|-- MenuScreen
+ScreenPane <|-- HowToScreen
+@enduml

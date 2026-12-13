@@ -1,0 +1,106 @@
+@startuml
+set separator none
+
+package httyd.fx {
+
+class RetroButton {
+- {static} double SHADOW
+- {static} Color DISABLED_FACE
+- {static} Color DISABLED_TEXT
+- Color baseColor
++ <<Create>> RetroButton(String,Color)
++ <<Create>> RetroButton(String)
++ void setColor(Color)
++ void setFixedSize(double,double)
+- void restyle()
++ Color getBaseColor()
+}
+
+class RetroPanel {
++ <<Create>> RetroPanel(Color)
++ <<Create>> RetroPanel()
+}
+
+class TileScroll {
+~ {static} int COLUMNS
+- GridPane grid
+~ <<Create>> TileScroll()
+~ void setTiles(List<? extends Node>)
++ GridPane getGrid()
+}
+
+class MessageBox {
+- {static} double PADDING
+- {static} int HISTORY_LINES
+- {static} double MILLIS_PER_CHAR
+- {static} Font HISTORY_FONT
+- {static} Font TEXT_FONT
+- List<String> history
+- List<String> historyLines
+- String text
+- List<String> wrapped
+- int totalChars
+- double revealed
+- boolean isPrompt
++ <<Create>> MessageBox(double,double)
++ void push(String)
++ void showPrompt(String)
+- void setTextInternal(String,boolean)
+- void rewrapHistory()
++ void clear()
++ void advance(double)
++ void revealAll()
++ boolean isRevealed()
++ void redraw()
++ List<String> getHistory()
++ List<String> getHistoryLines()
++ String getText()
++ List<String> getWrapped()
++ int getTotalChars()
++ boolean isPrompt()
+}
+
+class DragonTile {
++ {static} int WIDTH
++ {static} int HEIGHT
+- OwnedDragon dragon
+- boolean selected
+- boolean hovered
+- boolean dimmed
+- int badge
++ <<Create>> DragonTile(OwnedDragon,Runnable)
++ OwnedDragon getDragon()
++ void setSelected(boolean)
++ void setDimmed(boolean)
++ void setBadge(int)
+- void redraw()
++ boolean isSelected()
++ boolean isDimmed()
++ int getBadge()
++ boolean isHovered()
+}
+
+class DragonDetailPane {
+- {static} double W
+- {static} double H
+- int[] maxBase
+- OwnedDragon dragon
+- String hint
++ <<Create>> DragonDetailPane(DragonRepository)
++ void setDragon(OwnedDragon)
++ void setHint(String)
+- void redraw()
+- {static} Color barColor(Stat)
++ int[] getMaxBase()
++ OwnedDragon getDragon()
++ String getHint()
+}
+}
+
+Button <|-- RetroButton
+StackPane <|-- RetroPanel
+ScrollPane <|-- TileScroll
+Canvas <|-- MessageBox
+Canvas <|-- DragonTile
+Canvas <|-- DragonDetailPane
+@enduml

@@ -1,0 +1,58 @@
+@startuml
+set separator none
+
+package httyd.fx {
+
+abstract class ScreenPane {
+- GameWindow window
+- GameContext context
+- BorderPane content
+# <<Create>> ScreenPane(GameWindow,GameContext)
+# <<Create>> ScreenPane(GameWindow,GameContext,boolean)
++ void onShow()
++ void onHide()
+- {static} Canvas stripes()
+# HBox header(String,String,Runnable)
++ GameWindow getWindow()
++ GameContext getContext()
++ BorderPane getContent()
+}
+
+class FieldSelectScreen.ExplanationCard {
+}
+
+class FieldSelectScreen.FieldCard {
+- BattlefieldType type
+- boolean hovered
+~ void redraw()
++ BattlefieldType getType()
++ boolean isHovered()
+}
+
+class FieldSelectScreen {
+- {static} int PICKS
+- {static} double CARD_W
+- {static} double CARD_H
+- List<FieldSelectScreen.FieldCard> cards
+- List<BattlefieldType> picks
+- Label info
+- RetroButton startButton
+- MatchSetup setup
++ <<Create>> FieldSelectScreen(GameWindow,GameContext)
++ void prepare(MatchSetup)
+- void toggle(BattlefieldType)
+- void refreshState()
+- void start()
++ List<FieldSelectScreen.FieldCard> getCards()
++ List<BattlefieldType> getPicks()
++ Label getInfo()
++ RetroButton getStartButton()
++ MatchSetup getSetup()
+}
+}
+
+StackPane <|-- ScreenPane
+Canvas <|-- FieldSelectScreen.ExplanationCard
+Canvas <|-- FieldSelectScreen.FieldCard
+ScreenPane <|-- FieldSelectScreen
+@enduml

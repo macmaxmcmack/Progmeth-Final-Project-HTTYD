@@ -1,0 +1,60 @@
+@startuml
+set separator none
+
+package httyd.model.skill {
+
+class Move {
+- String name
+- String description
+- MoveKind kind
+- double power
+- boolean elemental
+- List<MoveEffect> effects
++ <<Create>> Move(String,String,MoveKind,double,boolean,List<MoveEffect>)
++ String getName()
++ String getDescription()
++ MoveKind getKind()
++ double getPower()
++ boolean isElemental()
++ List<MoveEffect> getEffects()
+}
+
+class MoveKind {
++ {static} MoveKind TYPELESS
++ {static} MoveKind SIGNATURE
++ {static} MoveKind ULTIMATE
+- int index
+- String displayName
+- <<Create>> MoveKind(int,String)
++ {static} MoveKind[] all()
++ int getIndex()
++ String getDisplayName()
++ String toString()
+}
+}
+
+package httyd.model {
+
+class GameRules {
++ {static} int HP_SCALE
++ {static} double CRIT_MULTIPLIER
++ {static} double MAX_SPEED_DODGE
++ {static} double TYPELESS_POWER
++ {static} double SIGNATURE_POWER_PLAIN
++ {static} double SIGNATURE_POWER_EFFECT
++ {static} double ULTIMATE_POWER
++ {static} int ULTIMATE_CHARGE_NEEDED
++ {static} int REST_RELOAD_SHOTS
++ {static} int DEFAULT_DEBUFF_TURNS
++ {static} int DECK_SIZE
++ {static} int BAG_SIZE
++ {static} int MAX_ACTIONS
++ {static} int TERRAIN_SHIFT_TURNS
++ {static} int EGG_PRICE
++ {static} int MULTI_EGG_COUNT
+- <<Create>> GameRules()
+}
+}
+
+
+@enduml
